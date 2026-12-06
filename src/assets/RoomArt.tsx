@@ -1,48 +1,65 @@
-﻿export function ArcadeShell() {
-  return <svg viewBox="0 0 1000 455" aria-hidden="true">
-    <ellipse cx="515" cy="429" rx="475" ry="25" fill="#60504e" opacity=".26"/>
-    <path className="building-wall" d="M55 181 932 174 965 411 919 430 68 430 34 412Z" fill="#685571" stroke="#3d354f" strokeWidth="5"/>
-    <path className="building-wall" d="M68 270h852v144H68Z" fill="#826c8b"/>
-    <path className="building-wall" d="M106 282h230v92H106Zm558 0h230v92H664Z" fill="#473e66" stroke="#e6ad9d" strokeWidth="9"/>
-    <path className="building-wall" d="M147 345h145m417 0h145M216 286v83m562-83v83" stroke="#a78cbc" strokeWidth="5"/>
-    <g className="building-roof">
-      <path d="m32 177 118-97 653-27 153 106 27 55-943 5Z" fill="#4b3e67" stroke="#3d354f" strokeWidth="5"/>
-      <path d="m32 177 118-97 653-27 153 106-78 31-738 8Z" fill="#9c7da5"/>
-      <path d="m150 80 653-27 67 49-659 22Z" fill="#b397ba"/>
-      <path d="M36 177 886 169l70-10-73 39-841 2Z" fill="#d99a9f"/>
-      <path d="m333 127 336-5 26 35-19 75-351 2-22-45Z" fill="#3b3453" stroke="#e9a698" strokeWidth="6"/>
-      <text x="500" y="195" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="55" letterSpacing="13" fill="#ffdda9">ARCADE</text>
-      <path d="m255 155 6 14 15 6-15 6-6 15-6-15-14-6 14-6Zm495 0 5 14 15 6-15 6-5 15-6-15-15-6 15-6Z" fill="#f6c49c"/>
-    </g>
-    <g className="building-door">
-      <path d="M416 426V307q84-52 168 0v119Z" fill="#393349" stroke="#f2a69f" strokeWidth="7"/>
-      <path d="M430 423V315q70-43 140 0v108Z" fill="#5d587e"/><path d="M500 295v131" stroke="#b291bd" strokeWidth="4"/>
-      <path d="M478 369h10m24 0h10" stroke="#f2cc98" strokeWidth="5" strokeLinecap="round"/>
-    </g>
-  </svg>
-}
+﻿import { buildingBounds } from '../world/regions'
 
-export function HomeArt() {
-  return <svg className="scene-art" width="1440" height="720" viewBox="0 0 1440 720" aria-hidden="true">
-    <rect width="1440" height="720" fill="#7daeb0"/>
-    <path d="M0 168 1440 156v564H0Z" fill="#8da87c"/>
-    <path d="m46 638 120-439 1040-3 177 442-114 63-1143 4Z" fill="#adbd82"/>
-    <path d="m192 276 1040-4 43 409-105 26-946-3-58-34Z" fill="#917458"/>
-    <path d="M212 290h1016l29 384-1044 10-26-24Z" fill="#e3bf89"/>
-    <path d="M195 422h1040m-1046 47h1053m-1054 56h1059m-1063 57h1071m-1075 55h1082m-1029 38 18-392m134 392 11-372m111 370 4-365m159 363v-360m152 356-13-360m157 362-20-359m166 357-31-364" fill="none" stroke="#c58d69" strokeWidth="3" opacity=".6"/>
-    <path d="M210 188h1020v153l-1020 6Z" fill="#f4dfad" stroke="#a87562" strokeWidth="6"/>
-    <path d="M210 188h1020v19H210Zm0 134 1020-6v25l-1020 6Z" fill="#b77962"/>
-    <path d="m215 190-43 35 13 430 28 28V344l9-148Zm1005 0 46 38-9 446-32 6 7-365Z" fill="#ce956d" stroke="#9b715e" strokeWidth="4"/>
-    <path d="M252 340V239h101v101m16 0V239h101v101m206-1V225h143v114" fill="#6eaaa7" stroke="#ae725d" strokeWidth="9"/>
-    <path d="M301 239v101m-49-51h101m67-50v101m-51-51h101m278-64v114m-72-57h143" stroke="#fff0c7" strokeWidth="5"/>
-    <path d="M281 392q0-30 30-34l110 5q33 3 31 33v53l-21 16-140-4-21-19Z" fill="#a06d64"/>
-    <path d="M285 406q0-31 20-31l123 4q25 0 25 20v37l-153 2Z" fill="#d28c7c"/>
-    <path d="m292 432 134 2 16 19-151 2Z" fill="#edac91"/><path d="m306 448-4 15m128-16 4 15" stroke="#895f57" strokeWidth="7"/>
-    <path d="m279 495 141-17 100 26-41 78-169 10-58-42Z" fill="#c88f83" stroke="#f4d19d" strokeWidth="7"/>
-    <path d="m773 514 267-16 72 41-76 68-243 2-55-50Z" fill="#98ada0" stroke="#f4d19d" strokeWidth="7"/>
-    <path d="m880 555 66-15 88 16-6 39-134 6Z" fill="#94684f"/><path d="m865 550 80-25 114 22-22 24-151 13Z" fill="#ce9868"/>
-    <path d="m579 214 63-1v70h-63Z" fill="#8f664f"/><path d="M586 221h49v55h-49Z" fill="#e7ac84"/><path d="m595 263 14-19 9 8 6-11 8 23Z" fill="#8fa474"/>
-    <path d="m873 256 293-10v64l-293 13Z" fill="#bb8865"/><path d="m882 264 276-9m-276 53 276-14m-219-33v43m70-46v42m73-44v39" stroke="#e7b987" strokeWidth="5"/>
-    <path d="m317 210 23 15 21-14 25 12 21-14 22 13 24-14" fill="none" stroke="#cc7864" strokeWidth="5"/>
+const { left, right, top, front, doorLeft, doorRight } = buildingBounds
+
+export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: 'floor' | 'cover' }) {
+  const home = kind === 'home'
+  const wall = home ? '#ce9c70' : '#746084'
+  const trim = home ? '#a66b53' : '#514364'
+  const roof = home ? '#c56854' : '#655278'
+  const roofLight = home ? '#e3866b' : '#a382a8'
+  const roofShade = home ? '#9b4c48' : '#4b3e68'
+  const floor = home ? '#e2bf88' : '#675a79'
+
+  return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 720" width="1440" height="720" aria-hidden="true">
+    {layer === 'floor' ? <><g className="building-interior">
+      <path d={`M${left - 16} ${front - 2}H${right + 12}l22 21-998 10-36-19Z`} fill={trim} opacity=".56"/>
+      <path d={`M${left} ${top}H${right}V${front}H${left}Z`} fill={floor} stroke={trim} strokeWidth="4"/>
+      <path d="M228 300h984m-984 43h984m-984 46h984m-984 48h984m-984 51h984M350 258l-22 287m162-287-18 287m151-287-9 287m146-287 2 287m128-287 15 287m123-287 28 287m112-287 35 287" stroke={trim} strokeWidth="2.5" fill="none" opacity=".47"/>
+      <path d={`M${left} ${top - 69}h990v92H${left}z`} fill={wall} stroke={trim} strokeWidth="5"/>
+      <path d={`M${left} ${top - 69}l20 25v${front - top + 15}l-20 10Z M${right} ${top - 69}l-20 25v${front - top + 15}l20 10Z`} fill={wall} stroke={trim} strokeWidth="4"/>
+      {home ? <g>
+        <path d="M286 207h145v59H286Zm362 0h176v59H648Z" fill="#7baca9" stroke="#9d6757" strokeWidth="5"/>
+        <path d="M359 208v57m-73-29h145m307-28v57m-90-29h176" stroke="#fff0c6" strokeWidth="5"/>
+        <path d="m914 214 232-7v52l-232 9Z" fill="#ab795c"/><path d="m924 225 209-7m-209 37 209-7m-162-25v34m59-37v35m58-37v35" stroke="#dbaf85" strokeWidth="4"/>
+        <path d="m304 455 121-15 75 23-32 52-143 8-47-32Z" fill="#d89388" stroke="#f0d09f" strokeWidth="5"/>
+        <path d="M283 357q0-30 32-31l111 5q26 0 26 28v47l-19 17-139-4-22-20Z" fill="#ab716a"/>
+        <path d="M288 375q0-25 22-24l115 3q24 0 24 19v25l-146 3Z" fill="#df9b88"/>
+        <path d="m812 463 213-34 96 23-38 66-215 9Z" fill="#99ad9a" stroke="#edd2a0" strokeWidth="5"/>
+        <path d="m902 464 56-20 95 17-13 25-132 8Z" fill="#94684f"/><path d="m887 451 68-24 106 21-24 18-134 12Z" fill="#cd9669"/>
+        <path d="M499 204h58v57h-58Z" fill="#996c57"/><path d="M505 211h46v43h-46Z" fill="#e0b18b"/><path d="m511 246 13-19 8 8 6-11 9 23Z" fill="#8da477"/>
+      </g> : <g>
+        <path d="M515 192h410l26 22-25 43H513l-25-27Z" fill="#443653" stroke="#cea3be" strokeWidth="4"/>
+        <text x="720" y="236" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="31" letterSpacing="10" fill="#f8d9a8">SALA ARCADE</text>
+        <path d="M303 216h102m632 0h102" stroke="#e6a39e" strokeWidth="5" strokeLinecap="round"/>
+        <path d="m714 479 6-15 6 15 15 6-15 6-6 15-6-15-15-6Z" fill="#b991b8"/>
+      </g>}
+      <path d={`M${left} ${front}H${doorLeft}m${doorRight-doorLeft} 0H${right}`} fill="none" stroke={trim} strokeWidth="10"/>
+    </g>
+    <path d="M662 542h116l13 20-142 4Z" fill={home ? '#bd8c68' : '#907493'} stroke={trim} strokeWidth="2"/>
+    </> : <>
+    <g className="building-facade">
+      <path d="M224 437 1216 437v101l-20 9H244l-20-11Z" fill={wall} stroke={trim} strokeWidth="5"/>
+      <path d="M318 465h129v48H318Zm677 0h129v48H995Z" fill={home ? '#629595' : '#4e446a'} stroke={home ? '#edce9d' : '#d2a6b8'} strokeWidth="6"/>
+      <path d="M382 465v48m677-48v48" stroke={home ? '#edce9d' : '#d2a6b8'} strokeWidth="4"/>
+      {home ? null : <g>
+        <path d="m595 448 252-5 16 12-14 32H597l-14-18Z" fill="#483a5d" stroke="#dfabb8" strokeWidth="3"/>
+        <text x="720" y="474" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="23" letterSpacing="6" fill="#ffe2ba">ARCADE</text>
+      </g>}
+      <g className="building-roof">
+        <path d="m202 429 145-225 759-17 133 233-23 37-989 14Z" fill={roofShade}/>
+        <path d="m203 429 145-225 392-91-14 324Z" fill={roofLight}/>
+        <path d="m740 113 366 74 133 233-513 17Z" fill={roof}/>
+        <path d="m203 429 523 8 513-17-23 25-488 21-501 3Z" fill={roofShade}/>
+        <path d="m327 238 406-88 390 75m-826 60 433-84 419 71m-879 64 458-82 451 67m-944 69 491-79 480 65" stroke={roofShade} strokeWidth="3" fill="none" opacity=".55"/>
+        <path d="m740 113-14 324" stroke={roofLight} strokeWidth="5" fill="none"/>
+      </g>
+    </g>
+    <g className="building-gate">
+      <path d="M660 546v-57q60-40 120 0v57Z" fill={home ? '#65443e' : '#3e3552'}/>
+      <path className="building-door" d="M669 546v-51q51-31 102 0v51Z" fill={home ? '#af7056' : '#87749e'} stroke={trim} strokeWidth="3"/>
+      <path className="building-door" d="M720 480v65m16-24h10" stroke="#f2cda0" strokeWidth="3" strokeLinecap="round"/>
+    </g>
+    </>}
   </svg>
 }

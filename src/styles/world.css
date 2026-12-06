@@ -1,12 +1,12 @@
-.game-frame { border: 1px solid #867768; border-radius: 13px; background: #f8f0df; box-shadow: 0 5px #c5b69d, 0 9px 19px #6f56461c; }
+﻿.game-frame { border: 1px solid #867768; border-radius: 13px; background: #f8f0df; box-shadow: 0 5px #c5b69d, 0 9px 19px #6f56461c; }
 .game-viewport { position: relative; height: clamp(410px, calc(100svh - 229px), 950px); overflow: clip; border-radius: 12px 12px 0 0; border-bottom: 1px solid #867768; background: #9bced4; isolation: isolate; }
 .world-input, .world-grain { position: absolute; inset: 0; }
-.world-input { cursor: crosshair; touch-action: manipulation; user-select: none; }
+.world-input { cursor: crosshair; touch-action: pinch-zoom; user-select: none; }
 .world-camera { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
-.world-region { position: absolute; top: 0; --camera-drift: clamp(-420px, calc(var(--camera-x, 0px) - var(--region-start, 0px)), 420px); }
+.world-region { position: absolute; top: 0; --camera-drift: clamp(-420px, calc(var(--camera-y, 0px) - var(--region-start, 0px)), 420px); }
 .scene-background, .scene-layer { position: absolute; inset: 0; pointer-events: none; }
-.scene-layer { transform: translateX(calc(var(--camera-drift, 0px) * var(--parallax, 0))); }
-.distant-art { transform: translateX(calc(var(--camera-drift, 0px) * .12)); }
+.scene-layer { transform: translateY(calc(var(--camera-drift, 0px) * var(--parallax, 0))); }
+.distant-art { transform: translateY(calc(var(--camera-drift, 0px) * .1)); }
 .world-grain { z-index: 1000; pointer-events: none; background: var(--grain) 0 0/145px; opacity: .24; mix-blend-mode: multiply; }
 .sea-waves { animation: sea-swell 6s ease-in-out infinite alternate; }
 @keyframes sea-swell { to { transform: translate(7px, 2px); opacity: .43; } }
@@ -28,7 +28,7 @@
 .object-tip strong, .object-tip small { display: block; }
 .object-tip strong { font-size: 14px; }
 .object-tip small { color: #65504e; font-size: 12px; }
-.object:hover, .object:focus-within { z-index: 850 !important; }
+.object:hover, .object:focus-within { z-index: calc(var(--region-depth, 0) + 720) !important; }
 .object:has(.object-hit:is(:hover, :focus-visible)) .object-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .object-cabinet .cabinet-screen { transition: fill .18s ease; }
 .object-cabinet:has(.object-hit:is(:hover, :focus-visible)) .cabinet-screen, .object-cabinet[data-activation='true'] .cabinet-screen { fill: #d6b5e9; }
@@ -143,3 +143,4 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-he
 @media (prefers-reduced-motion: reduce) {
   .scene-layer, .distant-art { transform: none; }
 }
+

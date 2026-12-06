@@ -1,7 +1,7 @@
 import { distance, findPath, isWalkable } from './navigation'
 import { WorldCamera } from './camera'
 import type { Facing, PlayerState, Point } from '../types/world'
-import { regionAt, spawn } from '../world/regions'
+import { regionAt, regions, spawn, toWorld, WORLD_HEIGHT } from '../world/regions'
 
 interface EngineEvents {
   frame: (engine: WorldEngine) => void
@@ -23,6 +23,7 @@ export class WorldEngine {
   private last = 0
   private jumpTime = 0
   private jumpDirection: Point = { x: 0, y: 0 }
+  private pageHop: { from: Point; to: Point; fromCameraY: number; elapsed: number } | null = null
   private paused = false
   private events: EngineEvents
 
@@ -60,7 +61,26 @@ export class WorldEngine {
     return true
   }
 
-  get locked() { return this.state === 'flying' || this.state === 'landing' || this.state === 'interacting' }
+  get hopping() { return Boolean(this.pageHop) }
+  get locked() { return this.hopping || this.state === 'flying' || this.state === 'landing' || this.state === 'interacting' }
+
+  hop(direction: -1 | 1) {
+    const index = this.region + direction
+    if (this.paused || this.locked || !regions[index]) return false
+    const destination = toWorld(regions[index].landing, index)
+    this.cancelMovement()
+    this.camera.focus = null
+    this.height = 0
+    if (this.reduced) {
+      this.stage('idle')
+      this.teleport(destination)
+      return true
+    }
+    this.pageHop = { from: this.player, to: destination, fromCameraY: this.camera.y, elapsed: 0 }
+    this.facing = direction > 0 ? 'down' : 'up'
+    this.stage('jumping')
+    return true
+  }
 
   setKey(key: string, held: boolean) {
     if (held && (this.paused || this.locked)) return
@@ -119,7 +139,7 @@ export class WorldEngine {
   }
 
   private checkRegion() {
-    const next = regionAt(this.player.x)
+    const next = regionAt(this.player.y)
     if (this.region !== next) {
       this.region = next
       this.events.region(next)
@@ -127,6 +147,25 @@ export class WorldEngine {
   }
 
   private updatePlayer(delta: number) {
+    const hop = this.pageHop
+    if (hop) {
+      hop.elapsed += delta
+      const t = Math.min(hop.elapsed / 0.64, 1)
+      const eased = t * t * (3 - 2 * t)
+      const viewHeight = this.camera.height / this.camera.scale
+      const targetPage = regionAt(hop.to.y) * WORLD_HEIGHT + (WORLD_HEIGHT - viewHeight) / 2
+      this.camera.pageY = hop.fromCameraY + (targetPage - hop.fromCameraY) * eased
+      this.player = { x: hop.from.x + (hop.to.x - hop.from.x) * eased, y: hop.from.y + (hop.to.y - hop.from.y) * eased }
+      this.height = Math.sin(t * Math.PI) * 65
+      if (t === 1) {
+        this.player = hop.to
+        this.pageHop = null
+        this.height = 0
+        this.camera.pageY = null
+        this.state = 'idle'
+      }
+      return
+    }
     if (this.paused || this.locked) return
     const input = this.inputDirection()
     const running = this.keys.has('shift')

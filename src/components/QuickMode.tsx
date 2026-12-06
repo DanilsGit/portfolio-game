@@ -1,7 +1,7 @@
 ﻿import { contacts, experiences, personal, profile, projects, skills } from '../data/portfolio'
 import { regionIcons } from '../data/presentation'
 import type { Action, InteractiveObject } from '../types/world'
-import { exteriorIndex, regions } from '../world/regions'
+import { regions } from '../world/regions'
 import { Icon } from './Icon'
 
 function excerpt(action: Action) {
@@ -12,13 +12,11 @@ function excerpt(action: Action) {
     case 'experience': return experiences.find(item => item.id === action.id)?.role
     case 'project': return projects.find(item => item.id === action.id)?.description
     case 'contact': return contacts.find(item => item.id === action.id)?.destination
-    case 'door': return action.region === 'home' ? 'Visita la casa y conoce a mis mascotas.' : 'Entra para descubrir los proyectos en las máquinas.'
     case 'route': return undefined
   }
 }
 
 const stops = regions.map((region, index) => ({ region, index }))
-  .sort((a, b) => exteriorIndex(a.index) - exteriorIndex(b.index) || Number(Boolean(b.region.roomOf)) - Number(Boolean(a.region.roomOf)))
 
 export function QuickMode({ onVisit }: { onVisit: (object: InteractiveObject, index: number) => void }) {
   return <nav className="quick-scroll" aria-label="Contenido del portafolio">

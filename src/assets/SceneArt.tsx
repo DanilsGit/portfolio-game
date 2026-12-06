@@ -1,6 +1,5 @@
-import type { Region } from '../types/world'
-import { HomeArt } from './RoomArt'
-import { regions, REGION_WIDTH, WORLD_HEIGHT } from '../world/regions'
+﻿import type { Region } from '../types/world'
+import { REGION_WIDTH, TRANSIT_WIDTH, WORLD_HEIGHT, regions } from '../world/regions'
 
 const palettes = {
   island: { sky: '#a1d5df', far: '#83bdc2', middle: '#6bacae', near: '#509a9e', ground: '#a5b86b', edge: '#b38961', road: '#f0d497', dash: '#bdaa76' },
@@ -95,42 +94,7 @@ function ArcadeRoom() {
   </>
 }
 
-function RenderBridge({ side, wooden }: { side: 'left' | 'right'; wooden: boolean }) {
-  const start = side === 'left' ? 0 : 1124
-  const end = side === 'left' ? 183 : 1440
-  const planks = Array.from({ length: Math.floor((end - start) / 19) }, (_, i) => start + 12 + i * 19)
-  return <g>
-    <path d={`M${start} 480H${end}v68H${start}Z`} fill={wooden ? '#875d4d' : '#847466'}/>
-    <path d={`M${start} 480H${end}v58H${start}Z`} fill={wooden ? '#d6a174' : '#c6a489'}/>
-    {planks.map((x, i) => <path key={x} d={`M${x} 481v55`} stroke={i % 3 ? '#ab815f' : '#f2cd9c'} strokeWidth="2" opacity=".78"/>)}
-    <path d={`M${start} 481H${end}M${start} 537H${end}`} stroke="#e6bd86" strokeWidth="3"/>
-    {wooden ? planks.filter((_, i) => i % 4 === 1).map(x => <path key={x} d={`M${x - 3} 482v-17h8v18m-8 55v10h8v-13`} fill="#8b644d" stroke="#c99264" strokeWidth="2"/>) : null}
-  </g>
-}
-
-function RegionSeam({ index }: { index: number }) {
-  const previous = regions[index - 1].theme
-  const palette = palettes[previous]
-  const colors = previous === 'island' ? ['#a1d5df', '#70bfc6', '#73bec1'] : [palette.sky, palette.middle, palette.near]
-  const fill = `seam-colors-${index}`
-  const fade = `seam-fade-${index}`
-  const mask = `seam-mask-${index}`
-  return <>
-    <defs>
-      <linearGradient id={fill} x2="0" y2="1">
-        <stop stopColor={colors[0]}/><stop offset=".32" stopColor={colors[0]}/>
-        <stop offset=".36" stopColor={colors[1]}/><stop offset=".52" stopColor={colors[1]}/>
-        <stop offset=".55" stopColor={colors[2]}/><stop offset="1" stopColor={colors[2]}/>
-      </linearGradient>
-      <linearGradient id={fade}><stop stopColor="#fff"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></linearGradient>
-      <mask id={mask}><rect width="154" height={WORLD_HEIGHT} fill={`url(#${fade})`}/></mask>
-    </defs>
-    <rect width="154" height={WORLD_HEIGHT} fill={`url(#${fill})`} mask={`url(#${mask})`}/>
-  </>
-}
-
-export function SceneArt({ region, index, last }: { region: Region; index: number; last: boolean }) {
-  if (region.id === 'home') return <HomeArt/>
+export function SceneArt({ region, index }: { region: Region; index: number }) {
   const palette = palettes[region.theme]
   const polygon = region.walkable[0].map(({ x, y }) => `${x},${y}`).join(' ')
   const route = region.path.map(({ x, y }) => `${x},${y}`).join(' ')
@@ -145,12 +109,19 @@ export function SceneArt({ region, index, last }: { region: Region; index: numbe
       <path d="m201 490 211-127 102 33-135 15-160 93Zm697-104 216 0 138 109-150-66-121-16Z" fill="#efdab3" opacity=".17"/>
       <path d="m220 630 145-39 184 56 126-13 78 86H249Zm678-16 140-35 192 39-77 102H853Z" fill="#3a3450" opacity=".12"/>
     </g>}
-    {index > 0 && !region.roomOf ? <RegionSeam index={index}/> : null}
+    {regions[index].transit.map((path, i) => {
+      const points = path.map(({ x, y }) => `${x},${y}`).join(' ')
+      return <g key={i} strokeLinejoin="round" strokeLinecap="round">
+        <polyline points={points} fill="none" stroke={palette.edge} strokeWidth={TRANSIT_WIDTH + 84}/>
+        <polyline points={points} fill="none" stroke={palette.ground} strokeWidth={TRANSIT_WIDTH + 64}/>
+        <polyline points={points} fill="none" stroke="#ab916f" strokeWidth={TRANSIT_WIDTH + 8}/>
+        <polyline points={points} fill="none" stroke="#ddbc8a" strokeWidth={TRANSIT_WIDTH}/>
+        <polyline points={points} fill="none" stroke="#b39873" strokeWidth="2.8" strokeDasharray="5 11"/>
+      </g>
+    })}
     <polyline points={route} fill="none" stroke={palette.edge} strokeWidth={arcade ? 68 : 78} opacity=".44" strokeLinejoin="round" strokeLinecap="round"/>
     <polyline points={route} fill="none" stroke={palette.road} strokeWidth={arcade ? 61 : 68} strokeLinejoin="round" strokeLinecap="round"/>
     <polyline points={route} fill="none" stroke={palette.dash} strokeWidth="2.6" strokeLinejoin="round" strokeDasharray="5 11" opacity=".64"/>
-    {index > 0 && !region.roomOf ? <RenderBridge side="left" wooden={index === 1}/> : null}
-    {!last && island ? <RenderBridge side="right" wooden/> : null}
-    {!island && !last ? <path d="M1408 480h32v62h-32" fill="none" stroke={palette.road} strokeWidth="2"/> : null}
   </svg>
 }
+

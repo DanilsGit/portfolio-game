@@ -31,8 +31,9 @@
 .portfolio-index li button:hover { background: #f2e2c5; }
 .portfolio-index li button svg { opacity: .66; }
 
-.map-layout { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(185px, 1fr); gap: 17px; align-items: start; }
-.atlas-large { border: 2px solid #6f8378; border-radius: 7px; box-shadow: 0 3px #556e6544; }
+.map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(185px, 1fr); gap: 17px; align-items: start; }
+.map-chart { justify-self: center; width: min(100%, 247px); }
+.atlas-large { aspect-ratio: 285/530; border: 2px solid #6f8378; border-radius: 7px; box-shadow: 0 3px #556e6544; }
 .atlas-large .atlas-player { width: 12px; height: 12px; margin-left: 13px; margin-top: 9px; }
 .map-pin { position: absolute; z-index: 2; transform: translate(-50%, -50%); display: grid; place-items: center; min-width: 33px; min-height: 33px; padding: 3px; border-radius: 6px; border: 1px solid #6f645b; background: var(--pin); box-shadow: 0 2px #4d5b55; color: #39313a; }
 .map-pin[aria-pressed='true'] { z-index: 3; outline: 2px solid #fff2d3; outline-offset: 2px; }
@@ -53,6 +54,7 @@
 .map-travel button { flex: none; }
 @media (max-width: 620px) {
   .map-layout { grid-template-columns: 1fr; gap: 9px; }
+  .map-chart { width: min(100%, 153px); }
   .map-destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .map-destinations strong { font-size: .79rem; }
   .map-pin { min-width: 28px; min-height: 28px; }

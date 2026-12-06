@@ -1,9 +1,9 @@
 import type { Point, Polygon } from '../types/world'
-import { regions, REGION_WIDTH, WORLD_HEIGHT, worldWidth, regionAt } from '../world/regions'
+import { regions, REGION_WIDTH, WORLD_HEIGHT, worldHeight, regionAt } from '../world/regions'
 
 const step = 16
-const columns = Math.ceil(worldWidth / step)
-const rows = Math.ceil(WORLD_HEIGHT / step)
+const columns = Math.ceil(REGION_WIDTH / step)
+const rows = Math.ceil(worldHeight / step)
 const cellStatus = new Uint8Array(columns * rows)
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]]
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
@@ -19,10 +19,10 @@ function contains(polygon: Polygon, point: Point) {
 }
 
 export function isWalkable(point: Point) {
-  if (point.x < 0 || point.x >= worldWidth || point.y < 0 || point.y >= WORLD_HEIGHT) return false
-  const index = regionAt(point.x)
+  if (point.x < 0 || point.x >= REGION_WIDTH || point.y < 0 || point.y >= worldHeight) return false
+  const index = regionAt(point.y)
   const region = regions[index]
-  const local = { x: point.x - index * REGION_WIDTH, y: point.y }
+  const local = { x: point.x, y: point.y - index * WORLD_HEIGHT }
   return region.walkable.some(area => contains(area, local)) && !region.obstacles.some(area => contains(area, local))
 }
 

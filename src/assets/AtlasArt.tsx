@@ -10,6 +10,7 @@ const hills = [[225, 77], [315, 61], [346, 85], [418, 151], [386, 206], [248, 12
 export function AtlasArt() {
   return <svg className="atlas-art" width={ATLAS_WIDTH} height={ATLAS_HEIGHT} viewBox={`0 0 ${ATLAS_WIDTH} ${ATLAS_HEIGHT}`} aria-hidden="true">
     <rect width={ATLAS_WIDTH} height={ATLAS_HEIGHT} fill="#8cbbc1"/>
+    <g transform={`translate(${ATLAS_WIDTH} 0) rotate(90)`}>
     <path d="M0 32h530M0 65h530M0 98h530M0 131h530M0 164h530M0 197h530M0 230h530M0 263h530M16 0v285M49 0v285M82 0v285M115 0v285M148 0v285M181 0v285M214 0v285M247 0v285M280 0v285M313 0v285M346 0v285M379 0v285M412 0v285M445 0v285M478 0v285M511 0v285" stroke="#e6e4cb" opacity=".29"/>
     <path d="M0 189 20 169l31-4 8-23 28-14 7-27 48-13 13-19 40-15 12-26 39 1 20-16 53 1 27 15 39 4 24 25 27 11 4 34 24 20 12 29 21 25-2 43-29 27-43 13-44-8-20-23-34 3-29-24-40 9-28-24-34 8-25-14-15 14-23 7 7 34-13 21-36 11-35-8-32-17-4-27-22-4L0 212Z" fill="none" stroke="#deeadb" opacity=".63"/>
     <path d={mainland} fill="#6e9d92" stroke="#76a99c" strokeWidth="14" strokeLinejoin="round"/>
@@ -28,7 +29,8 @@ export function AtlasArt() {
     {destinations.map(({ region }) => <rect key={region.id} x={region.map.x - 7} y={region.map.y - 7} width="14" height="14" rx="3" fill={region.color} stroke="#4e655d" strokeWidth="2.4"/>)}
     <path d="M45 38v30M30 53h30m-26-10 22 22m0-22L34 65" stroke="#517f83" strokeWidth="1.3" opacity=".79"/>
     <path d="m45 36 4 16-4 17-4-17Z" fill="#f7edd1"/><path d="m45 36 4 16h-8Z" fill="#d37765"/>
-    <text x="45" y="26" fontFamily="monospace" fontSize="9" fontWeight="bold" textAnchor="middle" fill="#3b6b72">N</text>
+    <text x="45" y="26" transform="rotate(-90 45 26)" fontFamily="monospace" fontSize="9" fontWeight="bold" textAnchor="middle" fill="#3b6b72">N</text>
     <path d="M24 84h17m11 10h25m394 23h23m-9 14h19M26 241h26m138-27h23m236 54h43m-24-9h19" stroke="#e3ebd5" strokeWidth="1.5" opacity=".85" strokeLinecap="round"/>
+    </g>
   </svg>
 }

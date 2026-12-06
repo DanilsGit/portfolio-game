@@ -1,6 +1,6 @@
 ﻿# Paper Trails
 
-Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. El mundo ocupa toda la ventana. Recorre las regiones a pie, entra en los edificios o viaja desde el atlas regional.
+Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. El mundo ocupa toda la ventana. Las regiones se organizan de arriba abajo. Recorre el mundo a pie, salta entre paradas con la rueda o viaja desde el atlas regional.
 
 ## Ejecutar el proyecto
 
@@ -16,6 +16,7 @@ Abre la dirección que indique Vite. La compilación queda en `dist/`.
 
 ## Controles
 
+- Usa la rueda, desliza verticalmente sobre el mundo o pulsa Re Pág y Av Pág para encuadrar la parada anterior o siguiente. El salto respeta la preferencia de movimiento reducido.
 - Haz clic o toca el suelo para darle un destino al personaje. Si pulsas otro punto, el personaje recalcula su camino.
 - Usa WASD o las flechas para caminar, Mayús para correr y Espacio para saltar.
 - Pulsa un objeto para caminar hasta él y activar su interacción. Puedes seleccionarlo con Tab y activarlo con Intro.
@@ -37,7 +38,7 @@ Abre la dirección que indique Vite. La compilación queda en `dist/`.
 | `src/data/` | Perfil, habilidades, experiencia, proyectos y enlaces de contacto. |
 | `src/types/` | Contratos de configuración. |
 
-Las puertas usan acciones `door` para trasladar al personaje dentro del mismo motor. Las regiones con `roomOf` son interiores y el atlas las ubica en su región exterior. El pergamino usa el punto de interacción de cada objeto como destino. El mundo usa coordenadas lógicas. Cada región mide 1440 × 720 unidades y su origen horizontal depende de su posición en `regions`. La búsqueda de rutas usa una cuadrícula con A* y suaviza el trayecto con comprobaciones de visibilidad. El teclado y el ratón usan la misma geometría de colisiones. Los elementos que se superponen se ordenan por su punto de apoyo, con un ajuste opcional por objeto.
+La casa y el arcade comparten coordenadas con su entorno. Los objetos interiores se ordenan por profundidad, las paredes delimitan el paso y el umbral controla la puerta y el techo. El pergamino usa el punto de interacción de cada objeto como destino. El mundo usa coordenadas lógicas. Cada región mide 1440 × 720 unidades y su origen vertical depende de su posición en `regions`. Los tramos en `trails` comparten los extremos de cada frontera. La búsqueda de rutas usa una cuadrícula con A* y suaviza el trayecto con comprobaciones de visibilidad. El teclado y el ratón usan la misma geometría de colisiones. Los elementos que se superponen se ordenan por su punto de apoyo, con un ajuste opcional por objeto.
 
 El motor interpola la cámara y publica las posiciones mediante transformaciones DOM. React responde a los cambios de región, diálogo e interacción. Las escenas se montan alrededor de la región activa. El vuelo usa una línea de tiempo para coordinar el despegue, el cambio de posición, las nubes y el aterrizaje.
 
@@ -52,7 +53,7 @@ El motor interpola la cámara y publica las posiciones mediante transformaciones
 
 Edita `src/world/regions.ts`. Cada entrada contiene el tema, el punto de aterrizaje, la posición en el atlas, el camino dibujado, los polígonos transitables y los obstáculos. `path` describe el camino visual y `walkable` determina por dónde se puede caminar.
 
-Para insertar una región, coloca su entrada en el orden de recorrido. Mantén un corredor transitable entre los bordes vecinos a la altura de los caminos o actualiza ambos extremos. Define el marcador `map` y, si hace falta, modifica los puntos intermedios en `src/world/atlas.ts` y el relieve en `AtlasArt.tsx`.
+Para insertar una región, coloca su entrada en el orden de recorrido. Mantén el mismo valor de X en el extremo inferior de una región y el extremo superior de la siguiente al editar `trails`. Define el marcador `map` y, si hace falta, modifica los puntos intermedios en `src/world/atlas.ts` y el relieve en `AtlasArt.tsx`.
 
 Para agregar un objeto interactivo, incorpora una entrada a `objects` con:
 
@@ -70,5 +71,7 @@ Agrega el proyecto en `src/data/portfolio.ts` y vincula una pieza de tipo `cabin
 Para una runa, añade o edita la entrada en `contacts` y vincula una pieza de tipo `rune` mediante `action: { type: 'contact', id }`. La runa se activa al llegar y ofrece un enlace directo en el diálogo, con una pulsación del visitante para abrir el destino.
 
 El CV descargable es el PDF configurado en `profile.cv`. El perfil recoge información de los CV de Daniel y vincula sus proyectos y contactos.
+
+
 
 

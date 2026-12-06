@@ -1,13 +1,10 @@
-import { Icon, type IconName } from '../components/Icon'
+﻿import { Icon, type IconName } from '../components/Icon'
 import type { Scenery } from '../types/world'
-import { ArcadeShell } from './RoomArt'
 
 const platforms: Record<string, IconName> = { gmail: 'gmail', linkedin: 'linkedin', github: 'github', whatsapp: 'whatsapp' }
 
 export function PropArt({ kind, color, detail }: Pick<Scenery, 'kind' | 'color' | 'detail'>) {
   switch (kind) {
-    case 'arcade-door': return <ArcadeShell/>
-    case 'exit': return <svg viewBox="0 0 120 60" aria-hidden="true"><path d="m9 24 98-2 9 22-110 7Z" fill="#8e695e"/><path d="m9 18 98-2 9 22-110 7Z" fill={color ?? '#d4ad83'} stroke="#f0cf9f" strokeWidth="2"/><text x="59" y="33" textAnchor="middle" fill="#493848" fontFamily="system-ui" fontWeight="bold" fontSize="13">{detail} ↓</text></svg>
     case 'dog': return <svg viewBox="0 0 165 92" aria-hidden="true">
       <ellipse cx="82" cy="73" rx="69" ry="12" fill="#9b7067" opacity=".3"/><path d="M122 59q23 0 32-17 3-4 5 1-4 22-32 26Z" fill="#bc8f65" stroke="#fff0d6" strokeWidth="3"/>
       <path d="M45 45q19-11 63-8 29 2 34 22 2 16-17 18l-56-3q-30 2-32-14Z" fill="#d7ac7d" stroke="#fff0d6" strokeWidth="4"/>
@@ -83,3 +80,4 @@ export function PropArt({ kind, color, detail }: Pick<Scenery, 'kind' | 'color' 
     case 'lantern': return <svg viewBox="0 0 55 85" aria-hidden="true"><ellipse cx="27" cy="78" rx="23" ry="6" fill="#55465c" opacity=".35"/><path d="M22 45h12v33H22Z" fill="#755a59"/><path d="m11 19 6-10 24 1 6 10-7 31H16Z" fill={color ?? '#e59a83'}/><path d="m16 23 24-1-4 22H19Z" fill="#ffdfac"/><path d="M27 24v20m-16 6 33-1M9 20l38-1-7-9-11-5-12 5Z" stroke="#6d5362" strokeWidth="3" fill="none"/></svg>
   }
 }
+

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { AtlasArt } from '../assets/AtlasArt'
 import { regionIcons } from '../data/presentation'
-import { ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
+import { atlasCoordinates, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 import { destinations, regions } from '../world/regions'
 import { Icon } from './Icon'
 
@@ -12,7 +12,10 @@ export function WorldMap({ active, selected, onSelect, onFly }: { active: number
       <div className="map-chart">
         <div className="atlas atlas-large">
           <AtlasArt/>
-          {destinations.map(({ region, index: i }) => <button key={region.id} type="button" className="map-pin" aria-label={region.name} aria-pressed={i === selected} title={region.name} onClick={() => onSelect(i)} style={{ left: `${region.map.x / ATLAS_WIDTH * 100}%`, top: `${region.map.y / ATLAS_HEIGHT * 100}%`, '--pin': region.color } as CSSProperties}><Icon name={region.id === 'arcade' ? 'game' : regionIcons[region.theme]} size={17}/></button>)}
+          {destinations.map(({ region, index: i }) => {
+            const { x, y } = atlasCoordinates(region.map)
+            return <button key={region.id} type="button" className="map-pin" aria-label={region.name} aria-pressed={i === selected} title={region.name} onClick={() => onSelect(i)} style={{ left: `${x / ATLAS_WIDTH * 100}%`, top: `${y / ATLAS_HEIGHT * 100}%`, '--pin': region.color } as CSSProperties}><Icon name={region.id === 'arcade' ? 'game' : regionIcons[region.theme]} size={17}/></button>
+          })}
           <i className="atlas-player"/>
         </div>
         <p className="map-legend"><i/> Tu ubicación <span/> Ruta terrestre</p>
