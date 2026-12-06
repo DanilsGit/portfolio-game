@@ -1,14 +1,17 @@
 import type { IconName } from '../components/Icon'
 import type { Panel } from '../hooks/useWorld'
 import type { RegionTheme } from '../types/world'
-import { contacts, experiences, profile, projects, skills } from './portfolio'
+import { contacts, experiences, personal, profile, projects, skills } from './portfolio'
 
 export const regionIcons: Record<RegionTheme, IconName> = { island: 'house', village: 'pagoda', trail: 'flag', arcade: 'game', shrine: 'gem' }
 
 export function contentHeading(panel: Panel): { title: string; section: string; icon: IconName } {
   switch (panel.type) {
     case 'map': return { title: 'Mapa regional', section: 'Atlas de Paper Trails', icon: 'map' }
-    case 'index': return { title: 'Índice del portafolio', section: 'Cuaderno de viaje', icon: 'book' }
+    case 'index': return { title: 'Modo rápido', section: 'Pergamino', icon: 'book' }
+    case 'welcome': return { title: 'Bienvenido a mi mundo', section: 'Paper Trails', icon: 'compass' }
+    case 'controls': return { title: 'Controles', section: 'Paper Trails', icon: 'game' }
+    case 'personal': return { title: personal[panel.id].title, section: panel.id === 'interests' ? 'Sendero de intereses' : 'Casa de la costa', icon: 'house' }
     case 'profile': return { title: profile.name, section: 'Isla de bienvenida', icon: 'house' }
     case 'skill': return { title: skills.find(skill => skill.id === panel.id)?.title ?? 'Habilidades', section: 'Pergamino de habilidades', icon: 'pagoda' }
     case 'experience': return { title: experiences.find(experience => experience.id === panel.id)?.company ?? 'Experiencia', section: 'Bitácora profesional', icon: 'flag' }

@@ -14,7 +14,10 @@ export function Dialogue({ title, section, icon, wide, onClose, children }: { ti
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true })
     }
   }, [])
-  useLayoutEffect(() => { titleRef.current?.focus({ preventScroll: true }) }, [title])
+  useLayoutEffect(() => {
+    if (ref.current) ref.current.scrollTop = 0
+    titleRef.current?.focus({ preventScroll: true })
+  }, [title])
 
   return <dialog ref={ref} className={`dialogue${wide ? ' dialogue-wide' : ''}`} aria-labelledby="dialogue-title" onCancel={event => { event.preventDefault(); onClose() }} onClick={event => { if (event.target === event.currentTarget) onClose() }}>
     <div className="dialog-paper">

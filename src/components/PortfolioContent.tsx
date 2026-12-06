@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { contacts, experiences, profile, projects, skills, type Project } from '../data/portfolio'
-import { regionIcons } from '../data/presentation'
+import { contacts, experiences, personal, profile, projects, skills, type Project } from '../data/portfolio'
+import { PropArt } from '../assets/PropArt'
 import type { Panel } from '../hooks/useWorld'
-import { regions } from '../world/regions'
 import { Icon } from './Icon'
 
 function Technologies({ items }: { items: string[] }) {
@@ -32,17 +31,15 @@ function ProjectViewer({ project }: { project: Project }) {
   </div>
 }
 
-export function PortfolioContent({ panel, onOpen }: { panel: Exclude<Panel, { type: 'map' }>; onOpen: (panel: Panel) => void }) {
-  if (panel.type === 'index') return <nav className="portfolio-index" aria-label="Secciones del portafolio">
-    {regions.map(region => <section key={region.id}>
-      <h3><span className="destination-icon" style={{ backgroundColor: region.color }}><Icon name={regionIcons[region.theme]} size={17}/></span>{region.section}</h3>
-      <ul>{region.objects.flatMap(object => {
-        const action = object.action
-        return action.type === 'route' || object.id === 'welcome-sign' ? [] : [<li key={object.id}><button type="button" onClick={() => onOpen(action)}>{action.type === 'profile' ? 'Presentación profesional' : object.label}<Icon name="arrow" size={16}/></button></li>]
-      })}</ul>
-    </section>)}
-  </nav>
-  if (panel.type === 'profile') return <div className="dialog-content"><h3>{profile.role}</h3><p>{profile.intro}</p><a className="primary-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={17}/> Descargar CV de ejemplo</a></div>
+export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map' | 'index' | 'welcome' | 'controls' }> }) {
+  if (panel.type === 'profile') return <div className="dialog-content"><h3>{profile.role}</h3><p>{profile.intro}</p><a className="primary-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={17}/> Descargar CV</a></div>
+  if (panel.type === 'personal') {
+    const item = personal[panel.id]
+    return <div className="dialog-content">
+      {item.kind !== 'sign' ? <div className="personal-illustration" role="img" aria-label={item.title}><PropArt kind={item.kind}/></div> : null}
+      <p>{item.text}</p>
+    </div>
+  }
   if (panel.type === 'skill') {
     const item = skills.find(skill => skill.id === panel.id)
     return item ? <div className="dialog-content"><p>{item.summary}</p><Technologies items={item.technologies}/></div> : null

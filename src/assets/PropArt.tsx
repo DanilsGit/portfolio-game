@@ -1,10 +1,36 @@
 import { Icon, type IconName } from '../components/Icon'
 import type { Scenery } from '../types/world'
+import { ArcadeShell } from './RoomArt'
 
 const platforms: Record<string, IconName> = { gmail: 'gmail', linkedin: 'linkedin', github: 'github', whatsapp: 'whatsapp' }
 
 export function PropArt({ kind, color, detail }: Pick<Scenery, 'kind' | 'color' | 'detail'>) {
   switch (kind) {
+    case 'arcade-door': return <ArcadeShell/>
+    case 'exit': return <svg viewBox="0 0 120 60" aria-hidden="true"><path d="m9 24 98-2 9 22-110 7Z" fill="#8e695e"/><path d="m9 18 98-2 9 22-110 7Z" fill={color ?? '#d4ad83'} stroke="#f0cf9f" strokeWidth="2"/><text x="59" y="33" textAnchor="middle" fill="#493848" fontFamily="system-ui" fontWeight="bold" fontSize="13">{detail} ↓</text></svg>
+    case 'dog': return <svg viewBox="0 0 165 92" aria-hidden="true">
+      <ellipse cx="82" cy="73" rx="69" ry="12" fill="#9b7067" opacity=".3"/><path d="M122 59q23 0 32-17 3-4 5 1-4 22-32 26Z" fill="#bc8f65" stroke="#fff0d6" strokeWidth="3"/>
+      <path d="M45 45q19-11 63-8 29 2 34 22 2 16-17 18l-56-3q-30 2-32-14Z" fill="#d7ac7d" stroke="#fff0d6" strokeWidth="4"/>
+      <path d="M57 60q25-12 45-6m-40 17q12-5 27-3m16 3q11-8 24-5" stroke="#bd946b" fill="none" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M20 41q5-16 22-17 14-1 22 15 7 26-8 29l-36-1Q4 66 5 58l13-8Z" fill="#e4bf95" stroke="#fff0d6" strokeWidth="4"/>
+      <path d="M46 29q15-8 26 18l-1 15q-12 14-18 3l-8-26Z" fill="#aa805c"/><path d="M10 56q7-2 9 4-3 6-10 4Z" fill="#4d3e3b"/><path d="M29 47q4 3 8-1" stroke="#594640" fill="none" strokeWidth="2.5" strokeLinecap="round"/>
+    </svg>
+    case 'cat': return <svg viewBox="0 0 90 95" aria-hidden="true">
+      <ellipse cx="46" cy="84" rx="36" ry="7" fill="#85656b" opacity=".31"/>
+      <path d="M56 74q20 1 22-10t-3-17q13 3 12 20-2 18-29 17Z" fill="#292833" stroke="#fff2d6" strokeWidth="3"/>
+      <path d="m30 48 25-1q13 15 11 32l-11 5-33-2q-8-16 8-34Z" fill="#32303a" stroke="#fff2d6" strokeWidth="3"/>
+      <path d="M33 52q6 4 16 0l4 15-11 10-11-8Z" fill="#fff3df"/>
+      <path d="m19 30 3-20 16 12 11-1 15-13 5 26q2 18-23 22-25-1-27-26Z" fill="#2b2a34" stroke="#fff2d6" strokeWidth="3"/>
+      <path d="m25 18 8 8-8 2Zm36-1-7 9 8 2Z" fill="#ad7884"/><path d="M29 36h9m12 0h9" stroke="#d6c177" strokeWidth="3" strokeLinecap="round"/><path d="m41 44 4 3 5-3Z" fill="#dca1a3"/>
+    </svg>
+    case 'kitchen': return <svg viewBox="0 0 295 124" aria-hidden="true">
+      <path d="m10 52 269-17 12 19-9 59-266 6Z" fill="#8d695c"/>
+      <path d="m12 40 264-16 15 29-275 15Z" fill="#f3d4a8" stroke="#b48a73" strokeWidth="3"/>
+      <path d="m20 67 259-14-2 53-255 8Z" fill="#92aba0"/>
+      <path d="m65 66 1 46m55-48 1 46m70-51v49m48-52v50" stroke="#5d7d75" strokeWidth="3"/>
+      <path d="m27 51 83-6 6-13-78 4Z" fill="#655e66"/><path d="m52 31 38-2-4 13-29 1Z" fill="#c46c62"/><ellipse cx="71" cy="28" rx="21" ry="5" fill="#e18e74"/><path d="M56 28q13-6 32-1m-28 3 16-4" fill="none" stroke="#f4ce7c" strokeWidth="2"/>
+      <ellipse cx="166" cy="44" rx="28" ry="9" fill="#fff0cc"/><path d="M144 44q13-14 32-4l13-6-4 10 4 7-13-5q-22 8-32-2Z" fill="#779e9e"/><circle cx="151" cy="43" r="1.7" fill="#413942"/><path d="m226 28 44-3-1 16-47 3Z" fill="#9db1ad"/><path d="M249 31v-9q0-8 8-7" stroke="#6d7e7d" strokeWidth="3" fill="none"/>
+    </svg>
     case 'house': return <svg viewBox="0 0 250 215" aria-hidden="true">
       <path d="m34 168 139-27 69 39-24 21-145 10-55-17Z" fill="#677344" opacity=".36"/>
       <path d="m43 177 139-11 46 12-6 14-155 14-30-15Z" fill="#9c7855"/>

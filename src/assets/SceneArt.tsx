@@ -1,4 +1,5 @@
 import type { Region } from '../types/world'
+import { HomeArt } from './RoomArt'
 import { regions, REGION_WIDTH, WORLD_HEIGHT } from '../world/regions'
 
 const palettes = {
@@ -129,6 +130,7 @@ function RegionSeam({ index }: { index: number }) {
 }
 
 export function SceneArt({ region, index, last }: { region: Region; index: number; last: boolean }) {
+  if (region.id === 'home') return <HomeArt/>
   const palette = palettes[region.theme]
   const polygon = region.walkable[0].map(({ x, y }) => `${x},${y}`).join(' ')
   const route = region.path.map(({ x, y }) => `${x},${y}`).join(' ')
@@ -143,11 +145,11 @@ export function SceneArt({ region, index, last }: { region: Region; index: numbe
       <path d="m201 490 211-127 102 33-135 15-160 93Zm697-104 216 0 138 109-150-66-121-16Z" fill="#efdab3" opacity=".17"/>
       <path d="m220 630 145-39 184 56 126-13 78 86H249Zm678-16 140-35 192 39-77 102H853Z" fill="#3a3450" opacity=".12"/>
     </g>}
-    {index > 0 ? <RegionSeam index={index}/> : null}
+    {index > 0 && !region.roomOf ? <RegionSeam index={index}/> : null}
     <polyline points={route} fill="none" stroke={palette.edge} strokeWidth={arcade ? 68 : 78} opacity=".44" strokeLinejoin="round" strokeLinecap="round"/>
     <polyline points={route} fill="none" stroke={palette.road} strokeWidth={arcade ? 61 : 68} strokeLinejoin="round" strokeLinecap="round"/>
     <polyline points={route} fill="none" stroke={palette.dash} strokeWidth="2.6" strokeLinejoin="round" strokeDasharray="5 11" opacity=".64"/>
-    {index > 0 ? <RenderBridge side="left" wooden={index === 1}/> : null}
+    {index > 0 && !region.roomOf ? <RenderBridge side="left" wooden={index === 1}/> : null}
     {!last && island ? <RenderBridge side="right" wooden/> : null}
     {!island && !last ? <path d="M1408 480h32v62h-32" fill="none" stroke={palette.road} strokeWidth="2"/> : null}
   </svg>

@@ -1,7 +1,7 @@
 export type Point = Readonly<{ x: number; y: number }>
 export type Polygon = readonly Point[]
 export type RegionTheme = 'island' | 'village' | 'trail' | 'arcade' | 'shrine'
-export type PropKind = 'house' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'rock' | 'lantern' | 'flowers' | 'direction'
+export type PropKind = 'house' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'rock' | 'lantern' | 'flowers' | 'direction' | 'arcade-door' | 'exit' | 'dog' | 'cat' | 'kitchen'
 export type PlayerState = 'idle' | 'walking' | 'running' | 'jumping' | 'interacting' | 'flying' | 'landing'
 export type Facing = 'left' | 'right' | 'up' | 'down'
 
@@ -28,6 +28,8 @@ export type Action =
   | { type: 'experience'; id: string }
   | { type: 'project'; id: string }
   | { type: 'contact'; id: string }
+  | { type: 'personal'; id: 'dog' | 'cat' | 'kitchen' | 'interests' }
+  | { type: 'door'; region: string; arrival?: Point }
   | { type: 'route'; region: string }
 
 export interface InteractiveObject extends Scenery {
@@ -56,5 +58,7 @@ export interface Region {
   props: readonly Scenery[]
   objects: readonly InteractiveObject[]
   background?: Graphic
+  roomOf?: string
+  connector?: boolean
   layers?: readonly { graphic: Graphic; parallax?: number; foreground?: boolean }[]
 }

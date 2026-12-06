@@ -1,5 +1,6 @@
 ﻿@import './styles/world.css';
 @import './styles/dialogue.css';
+@import './styles/fullscreen.css';
 
 :root {
   font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
@@ -83,4 +84,5 @@ svg { display: block; flex: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
 

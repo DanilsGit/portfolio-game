@@ -1,4 +1,4 @@
-import { memo, type CSSProperties, type MouseEvent, type RefObject } from 'react'
+﻿import { memo, type CSSProperties, type MouseEvent, type RefObject } from 'react'
 import { PropArt } from '../assets/PropArt'
 import { SceneArt } from '../assets/SceneArt'
 import { Player } from '../characters/Player'
@@ -40,13 +40,14 @@ const WorldRegion = memo(function WorldRegion({ region, index, enabled, activati
     {region.layers?.map((layer, layerIndex) => <div key={layerIndex} className="scene-layer" style={{ zIndex: layer.foreground ? 900 : 1, '--parallax': layer.parallax ?? 0 } as CSSProperties}><Sprite graphic={layer.graphic}/></div>)}
     {region.props.map(prop => <div className={`prop scenery scenery-${prop.kind}`} style={propStyle(prop)} key={prop.id}><div className="prop-visual"><Sprite graphic={prop.graphic} fallback={<PropArt {...prop}/>}/></div></div>)}
     {region.objects.map(object => <InteractiveObject key={object.id} object={object} index={index} enabled={enabled} activating={activating === `${index}-${object.id}`} targeted={targetObject === `${index}-${object.id}`} onChoose={onChoose}/>)}
+    {region.roomOf ? <div className={'room-reveal ' + (region.theme === 'arcade' ? 'arcade-reveal' : 'home-reveal')} aria-hidden="true"><PropArt kind={region.theme === 'arcade' ? 'arcade-door' : 'house'}/></div> : null}
   </div>
 })
 
 export function World({ active, busy, activating, targetObject, sceneRef, playerRef, markerRef, onGroundClick, onObjectClick }: WorldProps) {
   return <div className="world-input" onClick={onGroundClick}>
     <div className="world-camera" ref={sceneRef}>
-      {regions.map((region, index) => Math.abs(index - active) <= 1 ? <WorldRegion key={region.id} region={region} index={index} enabled={index === active && !busy} activating={activating} targetObject={targetObject} onChoose={onObjectClick}/> : null)}
+      {regions.map((region, index) => (index === active || (!regions[active].roomOf && !region.roomOf && Math.abs(index - active) <= 1)) ? <WorldRegion key={region.id} region={region} index={index} enabled={index === active && !busy} activating={activating} targetObject={targetObject} onChoose={onObjectClick}/> : null)}
       <div className="ground-marker" ref={markerRef} aria-hidden="true"/>
       <Player playerRef={playerRef}/>
     </div>

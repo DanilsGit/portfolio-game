@@ -1,5 +1,5 @@
 import type { Point } from '../types/world'
-import { regions, toWorld } from './regions'
+import { destinations, exteriorIndex, regions, regionAt, toWorld } from './regions'
 
 export const ATLAS_WIDTH = 530
 export const ATLAS_HEIGHT = 285
@@ -12,8 +12,9 @@ const bends: Record<string, Point[]> = {
   arcade: [{ x: 389, y: 154 }, { x: 398, y: 174 }, { x: 388, y: 194 }],
 }
 
-const connections = regions.slice(1).map((region, i) => {
-  const previous = regions[i]
+const stops = destinations.map(({ region }) => region)
+const connections = stops.slice(1).map((region, i) => {
+  const previous = stops[i]
   const points = [previous.map, ...(bends[previous.id] ?? []), region.map]
   const segments = points.slice(1).map((b, j) => {
     const a = points[j]
@@ -25,12 +26,14 @@ const connections = regions.slice(1).map((region, i) => {
 export const atlasRoute = [regions[0].map, ...connections.flatMap(connection => connection.points.slice(1))]
   .map(point => `${point.x},${point.y}`).join(' ')
 
-const anchors = regions.map((region, i) => toWorld(region.landing, i).x)
+const anchors = destinations.map(({ region, index }) => toWorld(region.landing, index).x)
 
 export function atlasPosition(worldX: number): Point {
+  const current = regionAt(worldX)
+  if (regions[current].roomOf) return regions[exteriorIndex(current)].map
   const end = anchors.findIndex(anchor => anchor > worldX)
-  if (end === 0) return regions[0].map
-  if (end === -1) return regions[regions.length - 1].map
+  if (end === 0) return stops[0].map
+  if (end === -1) return stops[stops.length - 1].map
   const connection = connections[end - 1]
   let remaining = connection.length * (worldX - anchors[end - 1]) / (anchors[end] - anchors[end - 1])
   for (const { a, b, length } of connection.segments) {
@@ -40,5 +43,5 @@ export function atlasPosition(worldX: number): Point {
     }
     remaining -= length
   }
-  return regions[end].map
+  return stops[end].map
 }

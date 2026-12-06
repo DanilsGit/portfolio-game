@@ -5,7 +5,7 @@ import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 import { regions, toWorld } from '../world/regions'
 
-export type Panel = { type: 'map' } | { type: 'index' } | Exclude<Action, { type: 'route' }>
+export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | Exclude<Action, { type: 'route' | 'door' }>
 
 const movementKeys: Record<string, string> = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', shift: 'shift' }
 
@@ -17,11 +17,11 @@ export function useWorld() {
   const markerRef = useRef<HTMLDivElement>(null)
   const curtainRef = useRef<HTMLDivElement>(null)
   const engineRef = useRef<WorldEngine | null>(null)
-  const panelRef = useRef<Panel | null>(null)
+  const panelRef = useRef<Panel | null>({ type: 'welcome' })
   const flightCleanup = useRef<(() => void) | undefined>(undefined)
   const interactionTimer = useRef<number | undefined>(undefined)
   const [region, setRegion] = useState(0)
-  const [panel, setPanel] = useState<Panel | null>(null)
+  const [panel, setPanel] = useState<Panel | null>({ type: 'welcome' })
   const [flying, setFlying] = useState(false)
   const [activating, setActivating] = useState<string | null>(null)
   const [targetObject, setTargetObject] = useState<string | null>(null)
@@ -78,6 +78,7 @@ export function useWorld() {
       },
     })
     engineRef.current = engine
+    engine.setPaused(Boolean(panelRef.current))
     const motion = () => { engine.reduced = prefs.matches; engine.wake() }
     motion()
     const resize = () => engine.resize(viewport.clientWidth, viewport.clientHeight)
@@ -149,6 +150,19 @@ export function useWorld() {
         if (next !== -1) engine.walk(toWorld(regions[next].landing, next))
         return
       }
+      if (action.type === 'door') {
+        const next = regions.findIndex(region => region.id === action.region)
+        if (next < 0) return
+        engine.stage('interacting')
+        setActivating(objectKey)
+        interactionTimer.current = window.setTimeout(() => {
+          engine.teleport(toWorld(action.arrival ?? regions[next].landing, next))
+          engine.stage('idle')
+          setActivating(null)
+          viewportRef.current?.focus({ preventScroll: true })
+        }, engine.reduced ? 0 : 310)
+        return
+      }
       engine.stage('interacting')
       setActivating(objectKey)
       if (object.cameraFocus) engine.camera.focus = toWorld(object.cameraFocus, index)
@@ -160,6 +174,15 @@ export function useWorld() {
     })) setNotice('No hay un camino transitable hasta este punto.')
     else { setTargetObject(objectKey); setNotice('') }
   }, [openPanel])
+
+  const visit = useCallback((object: InteractiveObject, index: number) => {
+    const engine = engineRef.current
+    const action = object.action
+    if (!engine || engine.locked || action.type === 'route') return
+    closePanel()
+    engine.teleport(toWorld(object.approach, index))
+    if (action.type !== 'door') openPanel(action)
+  }, [closePanel, openPanel])
 
   const travel = useCallback((index: number) => {
     const engine = engineRef.current
@@ -188,5 +211,5 @@ export function useWorld() {
     })
   }, [])
 
-  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, panel, flying, activating, targetObject, notice, openPanel, closePanel, travel, onGroundClick, onObjectClick }
+  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, panel, flying, activating, targetObject, notice, openPanel, closePanel, travel, visit, onGroundClick, onObjectClick }
 }

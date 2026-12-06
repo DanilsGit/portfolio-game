@@ -1,6 +1,6 @@
 ﻿# Paper Trails
 
-Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. Explora cinco regiones conectadas a pie o viaja entre ellas desde el mapa regional.
+Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. El mundo ocupa toda la ventana. Recorre las regiones a pie, entra en los edificios o viaja desde el atlas regional.
 
 ## Ejecutar el proyecto
 
@@ -19,8 +19,8 @@ Abre la dirección que indique Vite. La compilación queda en `dist/`.
 - Haz clic o toca el suelo para darle un destino al personaje. Si pulsas otro punto, el personaje recalcula su camino.
 - Usa WASD o las flechas para caminar, Mayús para correr y Espacio para saltar.
 - Pulsa un objeto para caminar hasta él y activar su interacción. Puedes seleccionarlo con Tab y activarlo con Intro.
-- Abre el minimapa o pulsa M, elige una región y selecciona **Volar aquí**. Los cinco destinos están disponibles desde el inicio.
-- Abre **Índice** para consultar el contenido profesional directamente. Cierra los diálogos con Escape o con el botón de cierre.
+- Abre **Mapa** o pulsa M, elige una región y selecciona **Volar aquí**. Los cinco destinos están disponibles desde el inicio.
+- Abre **Modo rápido** para consultar el pergamino y viajar al objeto de cada tarjeta. Usa **Controles** para ver los atajos. Cierra los diálogos con Escape o con el botón de cierre.
 - Con la preferencia de movimiento reducido, el viaje rápido cambia de región sin la transición de nubes.
 
 ## Arquitectura
@@ -34,10 +34,10 @@ Abre la dirección que indique Vite. La compilación queda en `dist/`.
 | `src/characters/` | Selección visual de animación por estado y orientación. |
 | `src/effects/` | Transición de vuelo y carga diferida de GSAP. CSS maneja el movimiento ambiental y los efectos de interacción. |
 | `src/assets/` | Arte SVG provisional del atlas, los escenarios y la utilería. |
-| `src/data/` | Perfil, habilidades, experiencia, proyectos y enlaces de contacto de ejemplo. |
+| `src/data/` | Perfil, habilidades, experiencia, proyectos y enlaces de contacto. |
 | `src/types/` | Contratos de configuración. |
 
-El mundo usa coordenadas lógicas. Cada región mide 1440 × 720 unidades y su origen horizontal depende de su posición en `regions`. La búsqueda de rutas usa una cuadrícula con A* y suaviza el trayecto con comprobaciones de visibilidad. El teclado y el ratón usan la misma geometría de colisiones. Los elementos que se superponen se ordenan por su punto de apoyo, con un ajuste opcional por objeto.
+Las puertas usan acciones `door` para trasladar al personaje dentro del mismo motor. Las regiones con `roomOf` son interiores y el atlas las ubica en su región exterior. El pergamino usa el punto de interacción de cada objeto como destino. El mundo usa coordenadas lógicas. Cada región mide 1440 × 720 unidades y su origen horizontal depende de su posición en `regions`. La búsqueda de rutas usa una cuadrícula con A* y suaviza el trayecto con comprobaciones de visibilidad. El teclado y el ratón usan la misma geometría de colisiones. Los elementos que se superponen se ordenan por su punto de apoyo, con un ajuste opcional por objeto.
 
 El motor interpola la cámara y publica las posiciones mediante transformaciones DOM. React responde a los cambios de región, diálogo e interacción. Las escenas se montan alrededor de la región activa. El vuelo usa una línea de tiempo para coordinar el despegue, el cambio de posición, las nubes y el aterrizaje.
 
@@ -69,5 +69,6 @@ Agrega el proyecto en `src/data/portfolio.ts` y vincula una pieza de tipo `cabin
 
 Para una runa, añade o edita la entrada en `contacts` y vincula una pieza de tipo `rune` mediante `action: { type: 'contact', id }`. La runa se activa al llegar y ofrece un enlace directo en el diálogo, con una pulsación del visitante para abrir el destino.
 
-El contenido profesional es ficticio. Sustituye el perfil y `profile.cv` por tus datos y tu archivo. El CV incluido es un HTML descargable con estilos de impresión.
+El CV descargable es el PDF configurado en `profile.cv`. El perfil recoge información de los CV de Daniel y vincula sus proyectos y contactos.
+
 

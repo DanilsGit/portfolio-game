@@ -1,4 +1,4 @@
-import { regions } from '../world/regions'
+import { destinations } from '../world/regions'
 import { atlasRoute, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 
 const mainland = 'M59 193 68 170 102 154 116 133 146 122 159 93 195 79 217 55 254 56 273 37 311 37 338 53 368 56 385 75 407 85 412 111 439 132 447 155 470 178 466 210 449 225 422 236 390 231 371 207 336 205 311 182 275 188 247 165 213 174 192 156 171 169 144 178 128 202 91 216 64 210Z'
@@ -25,7 +25,7 @@ export function AtlasArt() {
     {hills.map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d="m-10 4 8-13 8 11 4-6 8 9Z" fill="#8e9a7f" stroke="#e5d7ae" strokeWidth="1.4" strokeLinejoin="round"/>)}
     <polyline points={atlasRoute} fill="none" stroke="#617b68" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
     <polyline points={atlasRoute} fill="none" stroke="#f5e4b2" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/>
-    {regions.map(region => <rect key={region.id} x={region.map.x - 7} y={region.map.y - 7} width="14" height="14" rx="3" fill={region.color} stroke="#4e655d" strokeWidth="2.4"/>)}
+    {destinations.map(({ region }) => <rect key={region.id} x={region.map.x - 7} y={region.map.y - 7} width="14" height="14" rx="3" fill={region.color} stroke="#4e655d" strokeWidth="2.4"/>)}
     <path d="M45 38v30M30 53h30m-26-10 22 22m0-22L34 65" stroke="#517f83" strokeWidth="1.3" opacity=".79"/>
     <path d="m45 36 4 16-4 17-4-17Z" fill="#f7edd1"/><path d="m45 36 4 16h-8Z" fill="#d37765"/>
     <text x="45" y="26" fontFamily="monospace" fontSize="9" fontWeight="bold" textAnchor="middle" fill="#3b6b72">N</text>
