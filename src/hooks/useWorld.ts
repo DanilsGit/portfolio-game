@@ -1,9 +1,10 @@
 ﻿import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { setPlayerPose } from '../characters/playerPose'
 import { WorldEngine } from '../engine/WorldEngine'
+import { clearNavigationCache } from '../engine/navigation'
 import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
-import { buildingPresence, regions, toWorld, regionStarts, worldHeight } from '../world/regions'
+import { buildingPresence, regions, toWorld, regionStarts, setMobileLayout, worldHeight } from '../world/regions'
 
 export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | Exclude<Action, { type: 'route' }>
 
@@ -23,6 +24,7 @@ export function useWorld() {
   const nearbyRef = useRef<{ object: InteractiveObject; index: number } | null>(null)
   const interactRef = useRef<(object: InteractiveObject, index: number) => void>(() => {})
   const [nearby, setNearby] = useState<{ object: InteractiveObject; index: number } | null>(null)
+  const [mobile, setMobile] = useState(false)
   const [region, setRegion] = useState(0)
   const [presence, setPresence] = useState<ReturnType<typeof buildingPresence>>('outside')
   const [panel, setPanel] = useState<Panel | null>({ type: 'welcome' })
@@ -117,7 +119,14 @@ export function useWorld() {
     engine.setPaused(Boolean(panelRef.current))
     const motion = () => { engine.reduced = prefs.matches; engine.wake() }
     motion()
-    const resize = () => engine.resize(viewport.clientWidth, viewport.clientHeight)
+    const resize = () => {
+      const width = viewport.clientWidth
+      if (!width) return
+      const narrow = width <= 600
+      if (setMobileLayout(narrow)) { clearNavigationCache(); engine.cancelMovement() }
+      setMobile(narrow)
+      engine.resize(width, viewport.clientHeight)
+    }
     const observer = new ResizeObserver(resize)
     observer.observe(viewport)
     resize()
@@ -150,7 +159,7 @@ export function useWorld() {
       const direction = movementKeys[event.key.toLowerCase()]
       if (direction) engine.setKey(direction, false)
     }
-    const blur = () => { engine.keys.clear(); engine.wake() }
+    const blur = () => { engine.keys.clear(); engine.setStick(0, 0) }
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.metaKey || panelRef.current || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
       event.preventDefault()
@@ -253,6 +262,18 @@ export function useWorld() {
 
   useLayoutEffect(() => { interactRef.current = onObjectClick }, [onObjectClick])
 
+  const moveStick = useCallback((x: number, y: number) => {
+    const engine = engineRef.current
+    if (!engine || (panelRef.current && (x || y))) return
+    if (x || y) { setTargetObject(null); setNotice('') }
+    engine.setStick(x, y)
+  }, [])
+
+  const interactNearby = useCallback(() => {
+    const candidate = nearbyRef.current
+    if (candidate && !panelRef.current) interactRef.current(candidate.object, candidate.index)
+  }, [])
+
   const travel = useCallback((index: number, object?: InteractiveObject) => {
     const engine = engineRef.current
     const curtain = curtainRef.current
@@ -285,6 +306,6 @@ export function useWorld() {
     if (object.action.type !== 'route') travel(index, object)
   }, [travel])
 
-  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, presence, panel, flying, activating, targetObject, nearby, notice, openPanel, closePanel, step, travel, visit, onGroundClick, onObjectClick }
+  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, mobile, region, presence, panel, flying, activating, targetObject, nearby, notice, openPanel, closePanel, step, travel, visit, moveStick, interactNearby, onGroundClick, onObjectClick }
 }
 

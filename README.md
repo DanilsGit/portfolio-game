@@ -79,3 +79,13 @@ El CV descargable es el PDF configurado en `profile.cv`. El perfil recoge inform
 Las imágenes temporales del sendero están en `public/interests/`. Puedes sustituir `anime.svg`, `travel.svg` y `food.svg` o cambiar sus rutas en `src/world/regions.ts`. El retrato de la casa se configura en `public/portrait-frame.svg`.
 
 
+
+## Despliegue en Vercel
+
+El proyecto es una aplicación estática de Vite. Antes de publicarlo, ejecuta `npm run build` y revisa las fotos, los datos y el CV que se incluirán en el sitio público.
+
+1. Sube el repositorio a GitHub y luego importa ese repositorio desde Vercel.
+2. Selecciona el preset **Vite**, Node.js 24, el directorio raíz del proyecto, `npm run build` como comando de compilación y `dist` como directorio de salida. Vercel normalmente detecta estos valores automáticamente.
+3. Revisa primero la vista previa en ordenador y celular. Cuando esté lista, publica desde la rama de producción.
+
+No se requieren variables de entorno para el portafolio actual. Las imágenes en `public/` y el CV también se publican con el sitio.

@@ -130,3 +130,17 @@
 .object-id-kitchen .prop-visual { position: relative; }
 .kitchen-memory { position: absolute; left: 86%; bottom: 35%; width: 68px; height: 85px; padding: 4px; border: 3px solid #a8795c; border-radius: 4px; background: #ffeed2; object-fit: cover; object-position: top; transform: rotate(4deg); box-shadow: 2px 3px #684e3b55; }
 .kitchen-dialog-photo { display: block; max-width: 100%; max-height: 55svh; width: auto; height: auto; margin: 0 auto 16px; border-radius: 8px; }
+.touch-controls { display: none; position: absolute; z-index: 1002; right: max(16px, env(safe-area-inset-right)); bottom: max(74px, calc(env(safe-area-inset-bottom) + 64px)); align-items: flex-end; gap: 10px; pointer-events: none; }
+.touch-joystick { position: relative; width: 112px; height: 112px; border: 2px solid #fff4d5; border-radius: 50%; background: #68564c88; box-shadow: 0 3px 8px #3c323044; touch-action: none; pointer-events: auto; user-select: none; }
+.touch-joystick-knob { position: absolute; left: 50%; top: 50%; width: 49px; height: 49px; border: 2px solid #a47858; border-radius: 50%; background: #ffeac2; box-shadow: 0 3px #654b3c66; transform: translate(-50%, -50%); pointer-events: none; }
+.touch-interact { min-width: 83px; min-height: 46px; padding: 7px 10px; border: 1px solid #916e5b; border-radius: 7px; background: #fff1d3; color: #453736; font-weight: 750; box-shadow: 0 3px #6250476b; pointer-events: auto; }
+.touch-interact:disabled { opacity: .45; }
+@media (pointer: coarse) { .touch-controls { display: flex; } }
+.game-viewport[data-mobile-layout='true'] .experience-sign { left: 50%; top: 83%; transform: translateX(-50%); width: 170px; padding: 5px 6px; font-size: 9px; line-height: 1.2; }
+.game-viewport[data-mobile-layout='true'] .experience-sign strong { font-size: 10px; }
+.game-viewport[data-mobile-layout='true'] :is(.object-id-friends,.object-id-food,.object-id-travel,.object-id-events,.object-id-sports,.object-id-anime) .sprite { padding-bottom: 78px; }
+.game-viewport[data-mobile-layout='true'] :is(.object-id-friends,.object-id-food,.object-id-travel,.object-id-events,.object-id-sports,.object-id-anime) .interest-label { font-size: 13px; bottom: 7px; }
+.game-viewport[data-mobile-layout='true'] .interest-label small { font-size: 10px; line-height: 1.2; }
+.game-viewport[data-mobile-layout='true'] .object-garden .skill-sign { width: 105px; }
+.game-viewport[data-mobile-layout='true'] .object-garden .skill-sign strong { font-size: 10px; }
+.game-viewport[data-mobile-layout='true'] .object-garden .skill-sign span { font-size: 7px; }

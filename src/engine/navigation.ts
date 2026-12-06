@@ -5,6 +5,7 @@ const step = 16
 const columns = Math.ceil(REGION_WIDTH / step)
 const rows = Math.ceil(worldHeight / step)
 const cellStatus = new Uint8Array(columns * rows)
+export const clearNavigationCache = () => cellStatus.fill(0)
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]]
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 

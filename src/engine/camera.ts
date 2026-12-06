@@ -13,7 +13,7 @@ export class WorldCamera {
   pageY: number | null = null
 
   follow(player: Point, delta: number, snap: boolean) {
-    const scale = Math.max(this.height / WORLD_HEIGHT, this.width / REGION_WIDTH) * (this.focus ? 1.15 : 1)
+    const scale = (this.width <= 600 ? this.width / 540 : Math.max(this.height / WORLD_HEIGHT, this.width / REGION_WIDTH)) * (this.focus ? 1.15 : 1)
     const p = this.focus ?? player
     const x = clamp(p.x - this.width / scale / 2, 0, REGION_WIDTH - this.width / scale)
     const viewHeight = this.height / scale

@@ -142,7 +142,7 @@ const heights = [720, 900, 1008, 1224, 720] as const
 export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
 const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
 
-export const regions = orderedMaps.map((region, index) => {
+const desktopRegions = orderedMaps.map((region, index) => {
   const factor = heights[index] / WORLD_HEIGHT
   const scalePolygon = (polygon: readonly Point[]) => polygon.map(point => scalePoint(point, factor))
   const transit = trails[index].map(points).map(scalePolygon)
@@ -158,6 +158,49 @@ export const regions = orderedMaps.map((region, index) => {
     obstacles: region.building ? region.obstacles : region.obstacles.map(scalePolygon),
   }
 })
+
+// Keep the world coordinates and navigation targets in sync when narrowing the layout.
+const mobileRegions = desktopRegions.map(region => {
+  if (region.id === 'interests') return {
+    ...region,
+    objects: region.objects.map((item, index) => {
+      const x = index % 2 ? 850 : 590
+      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: [190, 225] as const }
+    }),
+  }
+  if (region.id === 'village') return {
+    ...region,
+    objects: region.objects.map(item => {
+      const x = item.action.type === 'experience' ? 860 : item.at.x < 500 ? 515 : 625
+      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
+    }),
+  }
+  if (region.id === 'arcade') {
+    const objects = region.objects.map((item, index) => {
+      const x = 515 + index * 100
+      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, cameraFocus: item.cameraFocus ? { ...item.cameraFocus, x } : undefined, size: [100, 165] as const }
+    })
+    return { ...region, objects, obstacles: [...buildingWalls, ...objects.map(item => rectangle(item.at.x - 32, item.at.y - 60, 64, 56))] }
+  }
+  if (region.id === 'shrine') {
+    const objects = region.objects.map((item, index) => {
+      const x = 540 + index * 120
+      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x } }
+    })
+    return { ...region, objects, obstacles: objects.map(item => rectangle(item.at.x - 35, item.at.y - 23, 70, 23)) }
+  }
+  return region
+})
+
+export const regions = desktopRegions.slice()
+let mobileLayout = false
+export function setMobileLayout(mobile: boolean) {
+  if (mobile === mobileLayout) return false
+  mobileLayout = mobile
+  const source = mobile ? mobileRegions : desktopRegions
+  source.forEach((region, index) => { regions[index] = region })
+  return true
+}
 
 export const destinations = regions.flatMap((region, index) => region.connector ? [] : [{ region, index }])
 export const worldHeight = heights.reduce<number>((sum, height) => sum + height, 0)

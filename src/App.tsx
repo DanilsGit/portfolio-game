@@ -5,6 +5,7 @@ import { WorldMap } from './components/Map'
 import { PortfolioContent } from './components/PortfolioContent'
 import { QuickMode } from './components/QuickMode'
 import { World } from './components/World'
+import { TouchControls } from './components/TouchControls'
 import { contentHeading } from './data/presentation'
 import { profile } from './data/portfolio'
 import { LanguageContext, translate, type Language } from './data/language'
@@ -18,7 +19,7 @@ function RegionalMap({ active, onTravel }: { active: number; onTravel: (index: n
 }
 
 function App() {
-  const { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, notice, onGroundClick, onObjectClick, panel, flying, activating, targetObject, nearby, openPanel, closePanel, step, travel, visit, presence, region: active } = useWorld()
+  const { mobile, shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, notice, onGroundClick, onObjectClick, panel, flying, activating, targetObject, nearby, openPanel, closePanel, step, travel, visit, moveStick, interactNearby, presence, region: active } = useWorld()
   const mapRef = useRef<HTMLButtonElement>(null)
   const [highlight, setHighlight] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
@@ -41,7 +42,7 @@ function App() {
   const openMap = () => { setHighlight(false); openPanel({ type: 'map' }) }
 
   return <LanguageContext.Provider value={{ language, setLanguage }}><main className="fullscreen-game" ref={shellRef}>
-    <div className="game-viewport" ref={viewportRef} role="region" tabIndex={-1} aria-label={language === 'en' ? 'Explorable world' : 'Mundo explorable'}>
+    <div className="game-viewport" data-mobile-layout={mobile} ref={viewportRef} role="region" tabIndex={-1} aria-label={language === 'en' ? 'Explorable world' : 'Mundo explorable'}>
       <World active={active} presence={presence} busy={busy || Boolean(panel)} activating={activating} targetObject={targetObject} nearbyObject={!panel && !busy && nearby ? `${nearby.index}-${nearby.object.id}` : null} sceneRef={sceneRef} playerRef={playerRef} markerRef={markerRef} onGroundClick={onGroundClick} onObjectClick={onObjectClick}/>
       <nav className="game-tools" aria-label={language === 'en' ? 'Game tools' : 'Herramientas del juego'}>
         <a className="hud-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={19}/> <span>{t('Descargar CV')}</span></a>
@@ -56,12 +57,13 @@ function App() {
         <button className="hud-button route-arrow" type="button" aria-label={t('Parada anterior')} disabled={busy || (active === 0 && presence === 'inside')} onClick={() => step(-1)}><Icon name="arrow" size={18}/></button>
         <button className="hud-button route-arrow" type="button" aria-label={t('Siguiente parada')} disabled={busy || active === regions.length - 1} onClick={() => step(1)}><Icon name="arrow" size={18}/></button>
       </nav>
+      {!panel && !busy ? <TouchControls onMove={moveStick} onInteract={interactNearby} canInteract={Boolean(nearby)}/> : null}
       <FastTravel curtainRef={curtainRef}/>
     </div>
     <p className="sr-only" role="status" aria-live="polite">{t(notice)}</p>
     {panel ? <Dialogue {...contentHeading(panel)} title={t(contentHeading(panel).title)} section={t(contentHeading(panel).section)} wide={['map', 'project', 'experience', 'index'].includes(panel.type)} project={panel.type === 'project' || panel.type === 'experience'} onClose={dismiss}>
       {panel.type === 'welcome' ? <div className="welcome-content">
-        <p>{language === 'en' ? 'I’m Daniel, a systems engineer and full-stack developer. Scroll or swipe to explore on a flying cloud. Click anywhere to land and explore.' : 'Soy Daniel, ingeniero de sistemas y desarrollador full stack. Usa la rueda o desliza para explorar sobre una nube. Haz clic para aterrizar y recorrer el lugar.'}</p>
+        <p>{language === 'en' ? 'I’m Daniel, a systems engineer and full-stack developer. Scroll or swipe to fly on a cloud. Use WASD or the arrow keys to walk, and Space to interact. On mobile, use the joystick or tap an object.' : 'Soy Daniel, ingeniero de sistemas y desarrollador full stack. Usa el scroll o desliza para volar en una nube. Camina con WASD o las flechas e interactúa con Espacio. En celular, usa el control o toca un objeto.'}</p>
         <div className="dialog-actions"><button className="primary-button" onClick={dismiss}><Icon name="compass" size={18}/> {t('Explorar')}</button><button className="secondary-button" onClick={openMap}><Icon name="map" size={18}/> {t('Modo rápido')}</button></div>
       </div> : panel.type === 'settings' ? <div className="dialog-content"><h3>{t('Idioma')}</h3><div className="dialog-actions"><button className="secondary-button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button><button className="secondary-button" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>Español</button></div></div>
       : panel.type === 'controls' ? <dl className="controls-list">

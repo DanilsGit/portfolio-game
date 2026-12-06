@@ -17,11 +17,10 @@ function excerpt(action: Action) {
   }
 }
 
-const stops = regions.map((region, index) => ({ region, index }))
-
 export function QuickMode({ onVisit }: { onVisit: (object: InteractiveObject, index: number) => void }) {
   const { language } = useLanguage()
   const t = (value: string) => translate(language, value)
+  const stops = regions.map((region, index) => ({ region, index }))
   return <nav className="quick-scroll" aria-label="Contenido del portafolio">
     <p>{t('Elige una tarjeta para ir directamente a su lugar en el mundo.')}</p>
     {stops.map(({ region, index }) => {

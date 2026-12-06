@@ -17,6 +17,7 @@ export class WorldEngine {
   reduced = false
   readonly camera = new WorldCamera()
   readonly keys = new Set<string>()
+  private stick: Point = { x: 0, y: 0 }
   private path: Point[] = []
   private onArrival: (() => void) | undefined
   private frame = 0
@@ -52,6 +53,7 @@ export class WorldEngine {
     this.onArrival = undefined
     this.fastWalk = false
     this.keys.clear()
+    this.stick = { x: 0, y: 0 }
     this.cloudDestination = null
     if (this.state === 'walking' || this.state === 'running') this.state = 'idle'
   }
@@ -128,6 +130,16 @@ export class WorldEngine {
     this.wake()
   }
 
+  setStick(x: number, y: number) {
+    const length = Math.hypot(x, y)
+    if (length && (this.paused || this.locked)) return
+    if (length && this.cloud && !this.land()) return
+    const divisor = Math.max(1, length)
+    this.stick = { x: x / divisor, y: y / divisor }
+    if (length) { this.path = []; this.onArrival = undefined; this.fastWalk = false }
+    this.wake()
+  }
+
   jump() {
     if (this.paused || this.locked || this.state === 'jumping') return
     if (this.cloud && !this.land()) return
@@ -166,9 +178,9 @@ export class WorldEngine {
   destroy() { cancelAnimationFrame(this.frame) }
 
   private inputDirection(): Point {
-    const x = Number(this.keys.has('right')) - Number(this.keys.has('left'))
-    const y = Number(this.keys.has('down')) - Number(this.keys.has('up'))
-    const length = Math.hypot(x, y) || 1
+    const x = Number(this.keys.has('right')) - Number(this.keys.has('left')) + this.stick.x
+    const y = Number(this.keys.has('down')) - Number(this.keys.has('up')) + this.stick.y
+    const length = Math.max(1, Math.hypot(x, y))
     return { x: x / length, y: y / length }
   }
 
