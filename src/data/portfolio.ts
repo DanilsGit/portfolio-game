@@ -38,7 +38,7 @@ export const experiences = [
 ]
 
 export const projects: Project[] = [
-  { cover: local('projects/parchat/logo.png'), repository: 'https://github.com/Parchat/frontend', id: 'parchat', title: 'Parchat', description: 'Salas de chat en tiempo real. Implementé la interfaz a partir de Figma y trabajé en la infraestructura y la entrega continua.', technologies: ['Next.js', 'Go', 'GCP', 'WebSockets'], note: 'Desarrollo frontend y DevOps.' },
+  { cover: local('projects/parchat/home.png'), screenshots: [{ src: local('projects/parchat/home.png'), alt: 'Página de inicio de Parchat' }, { src: local('projects/parchat/chats.png'), alt: 'Conversaciones y salas grupales de Parchat' }], repository: 'https://github.com/Parchat/frontend', id: 'parchat', title: 'Parchat', description: 'Salas de chat en tiempo real. Implementé la interfaz a partir de Figma y trabajé en la infraestructura y la entrega continua.', technologies: ['Next.js', 'Go', 'GCP', 'WebSockets'], note: 'Desarrollo frontend y DevOps.' },
   { id: 'gym-stats', title: 'GymStats', description: 'Una aplicación web para registrar el progreso en el gimnasio y crear y guardar rutinas de entrenamiento.', technologies: ['Vue.js', 'Go', 'PostgreSQL', 'Docker', 'AWS'], note: 'Permite personalizar ejercicios, series y notas, y explorar rutinas de la comunidad.', repository: 'https://github.com/DanilsGit/gym-stats', cover: local('projects/gym-stats/preview.png'), screenshots: [{ src: local('projects/gym-stats/preview.png'), alt: 'Vista de GymStats' }] },
   { cover: local('projects/rippio/a1.png'), id: 'rippio', title: 'Rippio Food', description: 'Una aplicación web que conecta personas con restaurantes y reúne sus comidas favoritas en un solo lugar.', technologies: ['React', 'Express.js', 'GraphQL', 'Firebase'], note: 'Desarrollo full stack y liderazgo del proyecto.', repository: 'https://github.com/DanilsGit/Rippio', demo: 'https://rippio.joanmj.com/', screenshots: [
     { src: local('projects/rippio/a1.png'), alt: 'Búsqueda de restaurantes y platos en Rippio' },
@@ -71,7 +71,7 @@ export const contacts = [
 export const personal = {
   dog: { image: local('memories/27.jpg'), title: 'Mi perro', text: 'Mi perro es de color beige y le encanta descansar en su rincón de la sala.', kind: 'dog' },
   cat: { title: 'Mi gata', text: 'Mi gata es negra y tiene el pecho blanco. En la casa de papel la encuentras junto a la ventana.', kind: 'cat' },
-  kitchen: { title: 'Mi cocina', text: 'Me gusta cocinar espaguetis y preparar comida de mar.', kind: 'kitchen' },
+  kitchen: { title: 'Mi cocina', text: 'Me gusta cocinar en general: desde empanadas hasta espaguetis y comida de mar.', kind: 'kitchen', image: local('memories/01.jpg') },
   interests: { title: 'Mis intereses', text: 'Me gusta el anime, viajar y descubrir comida. El sendero reúne estos intereses junto a espacios para los amigos y el gimnasio.', kind: 'sign' },
   friends: { title: 'Amigos', text: 'Momentos compartidos con amigos y personas importantes.', kind: 'sign', photos: [3, 9, 14, 20] },
   events: { title: 'Encuentros', text: 'Encuentros académicos y profesionales, proyectos y comunidad.', kind: 'sign', photos: [2, 5, 15, 19] },

@@ -1,6 +1,5 @@
 ﻿import type { Point, Region } from '../types/world'
 import { REGION_WIDTH, TRANSIT_WIDTH, WORLD_HEIGHT, regions } from '../world/regions'
-import { useLanguage } from '../data/language'
 
 const islandColors = {
   island: { land: '#a8bd77', rim: '#e9cf99', shadow: '#718f75' },
@@ -20,13 +19,11 @@ function roundedCoast(points: readonly Point[]) {
 }
 
 export function SceneArt({ region, index }: { region: Region; index: number }) {
-  const { language } = useLanguage()
   const palette = islandColors[region.theme]
   const coast = roundedCoast(region.walkable[0])
   const height = regions[index].height
   const factor = height / WORLD_HEIGHT
   const ritual = region.theme === 'shrine'
-  const village = region.id === 'village'
   return <svg className="scene-art" width={REGION_WIDTH} height={height} viewBox={`0 0 ${REGION_WIDTH} ${height}`} aria-hidden="true">
     <defs>
       <linearGradient id="ritual-arrival" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#85c5ca"/><stop offset=".32" stopColor="#514d6e"/><stop offset="1" stopColor="#282339"/></linearGradient>
@@ -46,7 +43,6 @@ export function SceneArt({ region, index }: { region: Region; index: number }) {
         <polyline points={route} stroke={ritual ? '#d9bfdf' : '#b89972'} strokeWidth="3" strokeDasharray="5 13"/>
       </g>
     })}
-    {village ? <g fill="#5d5948" fontFamily="system-ui" fontWeight="800" fontSize="22" textAnchor="middle" letterSpacing="2"><text x="475" y="100">{language === 'en' ? 'TECH GARDEN' : 'JARDÍN DE TECNOLOGÍA'}</text><text x="1030" y="100">{language === 'en' ? 'LEARNING HOUSES' : 'CASAS DE APRENDIZAJE'}</text></g> : null}
     {ritual ? <g fill="#e8d6f1" opacity=".75">{[[100,190],[250,300],[420,155],[1120,200],[1220,390],[270,520],[1350,620]].map(([x,y]) => <path key={x} transform={`translate(${x} ${y})`} d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>)}</g> : null}
   </svg>
 }

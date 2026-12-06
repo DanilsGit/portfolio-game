@@ -42,14 +42,13 @@ function App() {
 
   return <LanguageContext.Provider value={{ language, setLanguage }}><main className="fullscreen-game" ref={shellRef}>
     <div className="game-viewport" ref={viewportRef} role="region" tabIndex={-1} aria-label={language === 'en' ? 'Explorable world' : 'Mundo explorable'}>
-      <World active={active} presence={presence} busy={busy || Boolean(panel)} activating={activating} targetObject={targetObject} sceneRef={sceneRef} playerRef={playerRef} markerRef={markerRef} onGroundClick={onGroundClick} onObjectClick={onObjectClick}/>
+      <World active={active} presence={presence} busy={busy || Boolean(panel)} activating={activating} targetObject={targetObject} nearbyObject={!panel && !busy && nearby ? `${nearby.index}-${nearby.object.id}` : null} sceneRef={sceneRef} playerRef={playerRef} markerRef={markerRef} onGroundClick={onGroundClick} onObjectClick={onObjectClick}/>
       <nav className="game-tools" aria-label={language === 'en' ? 'Game tools' : 'Herramientas del juego'}>
         <a className="hud-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={19}/> <span>{t('Descargar CV')}</span></a>
         <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'settings' })}>🌐 {t('Idioma')}</button>
         <button ref={mapRef} className="hud-button" type="button" data-highlight={highlight} disabled={busy} onClick={openMap}><Icon name="map" size={19}/> {t('Mapa')}</button>
       </nav>
       <div className="field-tools">
-        {nearby && !panel && !busy ? <p className="field-hint nearby-hint"><kbd>{language === 'en' ? 'Space' : 'Espacio'}</kbd> {language === 'en' ? 'Interact with' : 'Interactuar con'} {t(nearby.object.label)}</p> : null}
         <p className="field-hint"><Icon name="star" size={16}/>{presence === 'inside' ? (region.building === 'home' ? (language === 'en' ? 'Explore the house and meet my pets.' : 'Explora la casa y saluda a mis mascotas.') : (language === 'en' ? 'Explore the arcade machines.' : 'Explora las máquinas arcade.')) : t(region.description)}</p>
       </div>
       <nav className="route-tools" aria-label={language === 'en' ? 'Journey stops' : 'Paradas del recorrido'}>
@@ -69,7 +68,7 @@ function App() {
         <dt>{language === 'en' ? 'Fly on the cloud' : 'Volar en la nube'}</dt><dd>{language === 'en' ? 'Scroll, swipe, Page Up or Page Down' : 'Rueda, desliza, Re Pág o Av Pág'}</dd>
         <dt>{language === 'en' ? 'Walk' : 'Explorar a pie'}</dt><dd>{language === 'en' ? 'Click, tap, arrows or WASD' : 'Clic, toque, flechas o WASD'}</dd>
         <dt>{language === 'en' ? 'Interact' : 'Interactuar'}</dt><dd>{language === 'en' ? 'Click an object or press Space nearby' : 'Haz clic en un objeto o pulsa Espacio al acercarte'}</dd>
-        <dt>{language === 'en' ? 'Run or jump' : 'Correr o saltar'}</dt><dd>{language === 'en' ? 'Shift to run, Space to jump when no object is nearby' : 'Mayús para correr; Espacio salta cuando no hay objetos cerca'}</dd>
+        <dt>{language === 'en' ? 'Run' : 'Correr'}</dt><dd>{language === 'en' ? 'Hold Shift while moving' : 'Mantén Mayús mientras te mueves'}</dd>
         <dt>{language === 'en' ? 'Open map' : 'Abrir mapa'}</dt><dd><kbd>M</kbd></dd><dt>{language === 'en' ? 'Close' : 'Cerrar'}</dt><dd><kbd>Esc</kbd></dd>
       </dl> : panel.type === 'map' || panel.type === 'index' ? <><QuickMode onVisit={visit}/><hr className="map-divider"/><RegionalMap active={active} onTravel={travel}/></> : <PortfolioContent panel={panel}/>}
     </Dialogue> : null}

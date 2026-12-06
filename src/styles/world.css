@@ -144,3 +144,7 @@ kbd { display: inline-flex; align-items: center; justify-content: center; min-he
   .scene-layer, .distant-art { transform: none; }
 }
 
+.object[data-nearby='true'] .prop-visual {
+  filter: drop-shadow(2px 0 #fff6c8) drop-shadow(-2px 0 #fff6c8) drop-shadow(0 2px #fff6c8) drop-shadow(0 -2px #fff6c8) drop-shadow(0 3px 4px #795a3c88);
+}
+.world-region[data-active='true'] .object[data-nearby='true'] .prop-visual { animation: none; }

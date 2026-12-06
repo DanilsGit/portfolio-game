@@ -91,7 +91,7 @@ export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map
   if (panel.type === 'personal') {
     const item = personal[panel.id]
     return <div className="dialog-content">
-      {'image' in item ? <img className="profile-photo" src={item.image} alt={t(item.title)}/> : item.kind !== 'sign' ? <div className="personal-illustration" role="img" aria-label={t(item.title)}><PropArt kind={item.kind}/></div> : null}
+      {'image' in item ? <img className={panel.id === 'kitchen' ? 'kitchen-dialog-photo' : 'profile-photo'} src={item.image} alt={t(item.title)}/> : item.kind !== 'sign' ? <div className="personal-illustration" role="img" aria-label={t(item.title)}><PropArt kind={item.kind}/></div> : null}
       <p>{t(item.text)}</p>
       {'photos' in item ? <MemoryGallery key={panel.id} title={t(item.title)} photos={item.photos} onSelect={setSelectedImage}/> : null}
     </div>

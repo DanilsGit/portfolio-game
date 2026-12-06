@@ -45,7 +45,7 @@ const homeObjects = [
   object({ ...scenery('about', 'sign', 521, 402, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
   object({ ...scenery('dog', 'dog', 351, 450, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
   object(scenery('cat', 'cat', 741, 361, 80, 84), 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 29),
-  object(scenery('kitchen', 'kitchen', 1021, 388, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26),
+  { ...object(scenery('kitchen', 'kitchen', 1021, 388, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26), hitArea: { x: 0, y: -20, width: 290, height: 125 } },
 ]
 
 export function buildingPresence(local: Point): 'inside' | 'near' | 'outside' {
@@ -116,8 +116,8 @@ const maps: Region[] = [
 // Each pair shares an endpoint at the boundary between two stages.
 const trails = [
   [[[720, 626], [720, 720]]],
-  [[[720, 0], [720, 370], [680, 470], [550, 540], [350, 600], [205, 640], [145, 675], [130, 720]]],
-  [[[130, 0], [130, 380], [200, 460], [720, 465], [720, 720]]],
+  [[[720, 0], [720, 660], [130, 660], [130, 720]]],
+  [[[130, 0], [130, 465], [720, 465], [720, 720]]],
   [[[720, 0], [720, 720]]],
   [[[720, 0], [720, 550]]],
 ] as const

@@ -130,11 +130,10 @@ export function useWorld() {
       const key = event.key.toLowerCase()
       if (key === 'pagedown' || key === 'pageup') { event.preventDefault(); if (!event.repeat) step(key === 'pagedown' ? 1 : -1); return }
       if (key === 'm') { event.preventDefault(); openPanel({ type: 'map' }); return }
-      if (key === ' ' && !event.repeat && !(target instanceof HTMLElement && target.closest('button, a'))) {
+      if (key === ' ' && !event.repeat && !(target instanceof HTMLElement && target.closest('button:not(.object-hit), a'))) {
         event.preventDefault()
         const candidate = nearbyRef.current
         if (candidate && !engine.cloud) interactRef.current(candidate.object, candidate.index)
-        else { setTargetObject(null); engine.jump() }
         return
       }
       const direction = movementKeys[key]
@@ -142,7 +141,7 @@ export function useWorld() {
         event.preventDefault()
         if (direction !== 'shift' && !event.repeat) {
           setTargetObject(null); setNotice('')
-          if (target instanceof HTMLElement && target.closest('.game-tools, .route-tools')) target.blur()
+          if (target instanceof HTMLElement && target.closest('.game-tools, .route-tools, .object-hit')) target.blur()
         }
         engine.setKey(direction, true)
       }
