@@ -28,7 +28,7 @@
 .object-tip strong, .object-tip small { display: block; }
 .object-tip strong { font-size: 14px; }
 .object-tip small { color: #65504e; font-size: 12px; }
-.object:hover, .object:focus-within { z-index: calc(var(--region-depth, 0) + 720) !important; }
+.object:hover, .object:focus-within { z-index: calc(var(--region-depth, 0) + var(--region-height, 720)) !important; }
 .object:has(.object-hit:is(:hover, :focus-visible)) .object-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .object-cabinet .cabinet-screen { transition: fill .18s ease; }
 .object-cabinet:has(.object-hit:is(:hover, :focus-visible)) .cabinet-screen, .object-cabinet[data-activation='true'] .cabinet-screen { fill: #d6b5e9; }

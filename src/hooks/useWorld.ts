@@ -3,7 +3,7 @@ import { setPlayerPose } from '../characters/playerPose'
 import { WorldEngine } from '../engine/WorldEngine'
 import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
-import { buildingPresence, regions, toWorld, WORLD_HEIGHT, worldHeight } from '../world/regions'
+import { buildingPresence, regions, toWorld, regionStarts, worldHeight } from '../world/regions'
 
 export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | Exclude<Action, { type: 'route' }>
 
@@ -20,6 +20,9 @@ export function useWorld() {
   const panelRef = useRef<Panel | null>({ type: 'welcome' })
   const flightCleanup = useRef<(() => void) | undefined>(undefined)
   const interactionTimer = useRef<number | undefined>(undefined)
+  const nearbyRef = useRef<{ object: InteractiveObject; index: number } | null>(null)
+  const interactRef = useRef<(object: InteractiveObject, index: number) => void>(() => {})
+  const [nearby, setNearby] = useState<{ object: InteractiveObject; index: number } | null>(null)
   const [region, setRegion] = useState(0)
   const [presence, setPresence] = useState<ReturnType<typeof buildingPresence>>('outside')
   const [panel, setPanel] = useState<Panel | null>({ type: 'welcome' })
@@ -30,7 +33,7 @@ export function useWorld() {
 
   const openPanel = useCallback((next: Panel) => {
     const engine = engineRef.current
-    if (!engine || engine.hopping || engine.state === 'flying' || engine.state === 'landing') return
+    if (!engine || engine.state === 'flying' || engine.state === 'landing') return
     if (next.type === 'map' || next.type === 'index') {
       window.clearTimeout(interactionTimer.current)
       engine.camera.focus = null
@@ -56,7 +59,7 @@ export function useWorld() {
   const step = useCallback((direction: -1 | 1) => {
     const engine = engineRef.current
     if (!engine || panelRef.current) return false
-    if (!engine.hop(direction)) return false
+    if (!engine.scroll(direction * 320)) return false
     setTargetObject(null)
     setNotice('')
     return true
@@ -71,20 +74,35 @@ export function useWorld() {
     const prefs = window.matchMedia('(prefers-reduced-motion: reduce)')
     let lastMapY = NaN
     let lastPresence: ReturnType<typeof buildingPresence> = 'outside'
+    let lastNearby = ''
     const engine = new WorldEngine({
       region: setRegion,
-      frame: ({ camera, player: point, state, facing, height, region: index, hopping }) => {
-        const nextPresence = regions[index].building && state !== 'flying' && !hopping
-          ? buildingPresence({ x: point.x, y: point.y - index * WORLD_HEIGHT })
+      frame: ({ camera, player: point, state, facing, height, region: index, cloud }) => {
+        const nextPresence = regions[index].building && state !== 'flying'
+          ? buildingPresence({ x: point.x, y: point.y - regionStarts[index] })
           : 'outside'
         if (nextPresence !== lastPresence) {
           lastPresence = nextPresence
           setPresence(nextPresence)
         }
+        let nearest: { object: InteractiveObject; index: number } | null = null
+        let closest = 105
+        if (!cloud && !panelRef.current && state !== 'flying' && state !== 'landing' && state !== 'interacting') {
+          for (const object of regions[index].objects) {
+            if (regions[index].building && nextPresence !== 'inside' && buildingPresence(object.approach) === 'inside') continue
+            const target = toWorld(object.approach, index)
+            const distance = Math.hypot(target.x - point.x, target.y - point.y)
+            if (distance < closest) { closest = distance; nearest = { object, index } }
+          }
+        }
+        const nearbyKey = nearest ? index + '-' + nearest.object.id : ''
+        nearbyRef.current = nearest
+        if (nearbyKey !== lastNearby) { lastNearby = nearbyKey; setNearby(nearest) }
         scene.style.transform = `translate3d(${-camera.x * camera.scale}px, ${-camera.y * camera.scale}px, 0) scale(${camera.scale})`
         scene.style.setProperty('--camera-y', `${camera.y}px`)
         player.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`
-        player.style.zIndex = String(hopping ? worldHeight + 100 : Math.round(point.y))
+        player.style.zIndex = String(cloud ? worldHeight + 100 : Math.round(point.y))
+        player.dataset.cloud = String(cloud)
         player.style.setProperty('--lift', `${-height}px`)
         setPlayerPose(player, state, facing)
         if (Math.abs(point.y - lastMapY) > 3 || Number.isNaN(lastMapY)) {
@@ -112,11 +130,20 @@ export function useWorld() {
       const key = event.key.toLowerCase()
       if (key === 'pagedown' || key === 'pageup') { event.preventDefault(); if (!event.repeat) step(key === 'pagedown' ? 1 : -1); return }
       if (key === 'm') { event.preventDefault(); openPanel({ type: 'map' }); return }
-      if (key === ' ' && !event.repeat && !(target instanceof HTMLElement && target.closest('button, a'))) { event.preventDefault(); setTargetObject(null); engine.jump(); return }
+      if (key === ' ' && !event.repeat && !(target instanceof HTMLElement && target.closest('button, a'))) {
+        event.preventDefault()
+        const candidate = nearbyRef.current
+        if (candidate && !engine.cloud) interactRef.current(candidate.object, candidate.index)
+        else { setTargetObject(null); engine.jump() }
+        return
+      }
       const direction = movementKeys[key]
       if (direction) {
         event.preventDefault()
-        if (direction !== 'shift' && !event.repeat) { setTargetObject(null); setNotice('') }
+        if (direction !== 'shift' && !event.repeat) {
+          setTargetObject(null); setNotice('')
+          if (target instanceof HTMLElement && target.closest('.game-tools, .route-tools')) target.blur()
+        }
         engine.setKey(direction, true)
       }
     }
@@ -125,27 +152,11 @@ export function useWorld() {
       if (direction) engine.setKey(direction, false)
     }
     const blur = () => { engine.keys.clear(); engine.wake() }
-    let wheelDistance = 0
-    let wheelDirection = 0
-    let wheelTime = -Infinity
-    let wheelUsed = false
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || event.metaKey || panelRef.current || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
       event.preventDefault()
-      const direction = event.deltaY > 0 ? 1 : -1
-      if (event.timeStamp - wheelTime > 240 || direction !== wheelDirection) {
-        wheelDistance = 0
-        wheelUsed = false
-      }
-      wheelTime = event.timeStamp
-      wheelDirection = direction
-      if (wheelUsed) return
       const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? viewport.clientHeight : 1
-      wheelDistance += Math.abs(event.deltaY) * unit
-      if (wheelDistance >= 35) {
-        wheelUsed = engine.hopping || step(direction)
-        wheelDistance = 0
-      }
+      engine.scroll(event.deltaY * unit / engine.camera.scale)
     }
     let touch: { id: number; x: number; y: number } | null = null
     let suppressTapUntil = -Infinity
@@ -154,14 +165,18 @@ export function useWorld() {
       touch = { id: event.pointerId, x: event.clientX, y: event.clientY }
       suppressTapUntil = -Infinity
     }
-    const pointerEnd = (event: PointerEvent) => {
+    const pointerMove = (event: PointerEvent) => {
       if (touch?.id !== event.pointerId) return
       const dy = touch.y - event.clientY
       const dx = touch.x - event.clientX
-      touch = null
-      if (event.type === 'pointercancel' || Math.abs(dy) < 46 || Math.abs(dx) > Math.abs(dy)) return
+      if (Math.abs(dy) < 6 || Math.abs(dx) > Math.abs(dy)) return
+      touch = { ...touch, x: event.clientX, y: event.clientY }
       suppressTapUntil = performance.now() + 350
-      step(dy > 0 ? 1 : -1)
+      engine.scroll(dy / engine.camera.scale)
+    }
+    const pointerEnd = (event: PointerEvent) => {
+      if (touch?.id !== event.pointerId) return
+      touch = null
     }
     const suppressTap = (event: Event) => {
       if (performance.now() > suppressTapUntil) return
@@ -174,6 +189,7 @@ export function useWorld() {
     window.addEventListener('blur', blur)
     viewport.addEventListener('wheel', wheel, { passive: false })
     viewport.addEventListener('pointerdown', pointerDown)
+    viewport.addEventListener('pointermove', pointerMove)
     viewport.addEventListener('pointerup', pointerEnd)
     viewport.addEventListener('pointercancel', pointerEnd)
     viewport.addEventListener('click', suppressTap, true)
@@ -185,6 +201,7 @@ export function useWorld() {
       window.removeEventListener('blur', blur)
       viewport.removeEventListener('wheel', wheel)
       viewport.removeEventListener('pointerdown', pointerDown)
+      viewport.removeEventListener('pointermove', pointerMove)
       viewport.removeEventListener('pointerup', pointerEnd)
       viewport.removeEventListener('pointercancel', pointerEnd)
       viewport.removeEventListener('click', suppressTap, true)
@@ -231,9 +248,11 @@ export function useWorld() {
         setActivating(null)
         openPanel(action)
       }, delay)
-    })) setNotice('No hay un camino transitable hasta este punto.')
+    }, true)) setNotice('No hay un camino transitable hasta este punto.')
     else { setTargetObject(objectKey); setNotice('') }
   }, [openPanel])
+
+  useLayoutEffect(() => { interactRef.current = onObjectClick }, [onObjectClick])
 
   const travel = useCallback((index: number, object?: InteractiveObject) => {
     const engine = engineRef.current
@@ -267,6 +286,6 @@ export function useWorld() {
     if (object.action.type !== 'route') travel(index, object)
   }, [travel])
 
-  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, presence, panel, flying, activating, targetObject, notice, openPanel, closePanel, step, travel, visit, onGroundClick, onObjectClick }
+  return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, presence, panel, flying, activating, targetObject, nearby, notice, openPanel, closePanel, step, travel, visit, onGroundClick, onObjectClick }
 }
 

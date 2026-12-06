@@ -1,5 +1,5 @@
 import type { Point } from '../types/world'
-import { REGION_WIDTH, WORLD_HEIGHT, regionAt, worldHeight } from '../world/regions'
+import { REGION_WIDTH, WORLD_HEIGHT, regionAt, regionStarts, regions, worldHeight } from '../world/regions'
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), Math.max(min, max))
 
@@ -17,9 +17,10 @@ export class WorldCamera {
     const p = this.focus ?? player
     const x = clamp(p.x - this.width / scale / 2, 0, REGION_WIDTH - this.width / scale)
     const viewHeight = this.height / scale
-    const page = regionAt(player.y) * WORLD_HEIGHT
+    const regionIndex = regionAt(player.y)
+    const page = regionStarts[regionIndex]
     const trackY = this.focus ? p.y - viewHeight * 0.7
-      : clamp(page + (WORLD_HEIGHT - viewHeight) / 2, player.y - viewHeight * 0.91, player.y - viewHeight * 0.22)
+      : clamp(page + (regions[regionIndex].height - viewHeight) / 2, player.y - viewHeight * 0.91, player.y - viewHeight * 0.22)
     const y = clamp(this.pageY ?? trackY, 0, worldHeight - viewHeight)
     const ease = snap ? 1 : 1 - Math.exp(-delta * 7)
     const active = Math.abs(x - this.x) + Math.abs(y - this.y) > 0.25 || Math.abs(scale - this.scale) > 0.001

@@ -4,12 +4,12 @@ const { left, right, top, front, doorLeft, doorRight } = buildingBounds
 
 export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: 'floor' | 'cover' }) {
   const home = kind === 'home'
-  const wall = home ? '#ce9c70' : '#746084'
-  const trim = home ? '#a66b53' : '#514364'
-  const roof = home ? '#c56854' : '#655278'
-  const roofLight = home ? '#e3866b' : '#a382a8'
-  const roofShade = home ? '#9b4c48' : '#4b3e68'
-  const floor = home ? '#e2bf88' : '#675a79'
+  const wall = home ? '#ce9c70' : '#d4ad7b'
+  const trim = home ? '#a66b53' : '#85664b'
+  const roof = home ? '#c56854' : '#71965d'
+  const roofLight = home ? '#e3866b' : '#a5bb70'
+  const roofShade = home ? '#9b4c48' : '#55784e'
+  const floor = home ? '#e2bf88' : '#d9b984'
 
   return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 720" width="1440" height="720" aria-hidden="true">
     {layer === 'floor' ? <><g className="building-interior">

@@ -4,10 +4,10 @@ import { SceneArt } from '../assets/SceneArt'
 import { BuildingArt } from '../assets/RoomArt'
 import { Player } from '../characters/Player'
 import type { InteractiveObject as ObjectDefinition, Region, Scenery } from '../types/world'
-import { buildingPresence, REGION_WIDTH, WORLD_HEIGHT, regions } from '../world/regions'
+import { buildingPresence, REGION_WIDTH, regionStarts, regions } from '../world/regions'
 import { Sprite } from './Sprite'
 import { translate, useLanguage } from '../data/language'
-import { skills } from '../data/portfolio'
+import { personal, skills } from '../data/portfolio'
 
 interface WorldProps {
   active: number
@@ -22,7 +22,7 @@ interface WorldProps {
   onObjectClick: (object: ObjectDefinition, index: number) => void
 }
 
-const propStyle = (prop: Scenery, index: number) => ({ left: prop.at.x, top: prop.at.y, width: prop.size[0], height: prop.size[1], zIndex: index * WORLD_HEIGHT + Math.round(prop.depth ?? prop.at.y), '--prop-color': prop.color }) as CSSProperties
+const propStyle = (prop: Scenery, index: number) => ({ left: prop.at.x, top: prop.at.y, width: prop.size[0], height: prop.size[1], zIndex: regionStarts[index] + Math.round(prop.depth ?? prop.at.y), '--prop-color': prop.color }) as CSSProperties
 const englishSigns: Record<string, string> = { 'SOBRE MÍ': 'ABOUT', AFICIONES: 'INTERESTS', RUTA: 'TRAIL', AMIGOS: 'FRIENDS', GIMNASIO: 'GYM', VIAJES: 'TRAVEL' }
 
 function InteractiveObject({ object, index, enabled, activating, targeted, onChoose }: { object: ObjectDefinition; index: number; enabled: boolean; activating: boolean; targeted: boolean; onChoose: WorldProps['onObjectClick'] }) {
@@ -33,21 +33,22 @@ function InteractiveObject({ object, index, enabled, activating, targeted, onCho
   const id = `${index}-${object.id}`
   const hitArea = object.hitArea
   const hitStyle = hitArea ? { left: hitArea.x, top: hitArea.y, width: hitArea.width, height: hitArea.height, right: 'auto', bottom: 'auto' } : undefined
-  return <div className={`prop object object-${object.kind}`} data-activation={activating} data-targeted={targeted} data-hover={object.hover ?? 'lift'} style={propStyle(object, index)}>
+  return <div className={`prop object object-${object.kind} object-id-${object.id}`} data-activation={activating} data-targeted={targeted} data-hover={object.hover ?? 'lift'} style={propStyle(object, index)}>
     <div className="prop-visual"><Sprite graphic={object.graphic} fallback={<PropArt {...object} detail={language === 'en' ? englishSigns[object.detail ?? ''] ?? object.detail : object.detail}/>}/></div>
     <button className="object-hit" type="button" style={hitStyle} data-object={object.id} tabIndex={enabled ? 0 : -1} aria-label={t(object.label)} aria-describedby={`hint-${id}`} onClick={event => { event.stopPropagation(); onChoose(object, index) }}/>
     <span className="object-dot" aria-hidden="true"><i/></span>
     <span className="object-tip" id={`hint-${id}`}><strong>{t(object.label)}</strong><small>{t(object.hint)}</small></span>
-    {group ? <div className="skill-sign" aria-hidden="true"><strong>{t(group.title)}</strong><span>{group.technologies.join(' · ')}</span></div> : null}
-    {action.type === 'personal' && ['anime', 'travel', 'food'].includes(action.id) ? <span className="interest-label" aria-hidden="true">{t(object.label)}</span> : null}
+    {object.action.type === 'experience' ? <div className="skill-sign experience-sign" aria-hidden="true"><strong>{object.label}</strong><span>{object.id === 'eduxperia' ? 'Oxfolio' : object.id === 'webcloster' ? 'Invessoft' : 'Universidad del Valle'}</span></div> : null}
+    {group ? <div className="skill-sign" aria-hidden="true"><strong>{t(group.title)}</strong><span>{group.technologies.slice(0, 3).map(t).join(' · ')}</span></div> : null}
+    {action.type === 'personal' && ['anime', 'travel', 'food', 'friends', 'events', 'sports'].includes(action.id) ? <span className="interest-label" aria-hidden="true"><strong>{t(object.label)}</strong><small>{t(personal[action.id].text)}</small></span> : null}
     {object.kind === 'rune' ? <div className="magic-particles" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div> : null}
   </div>
 }
 
 const WorldRegion = memo(function WorldRegion({ region, index, enabled, presence, activating, targetObject, onChoose }: { region: Region; index: number; enabled: boolean; presence: WorldProps['presence']; activating: string | null; targetObject: string | null; onChoose: WorldProps['onObjectClick'] }) {
   const { language } = useLanguage()
-  const start = index * WORLD_HEIGHT
-  return <div className="world-region" style={{ top: start, width: REGION_WIDTH, height: WORLD_HEIGHT, '--region-depth': start, '--region-start': `${start}px` } as CSSProperties} data-region={region.id} data-active={enabled} data-building-presence={region.building ? presence : undefined}>
+  const start = regionStarts[index]
+  return <div className="world-region" style={{ top: start, width: REGION_WIDTH, height: regions[index].height, '--region-depth': start, '--region-height': regions[index].height, '--region-start': `${start}px` } as CSSProperties} data-region={region.id} data-active={enabled} data-building-presence={region.building ? presence : undefined}>
     <div className="scene-background"><Sprite graphic={region.background} fallback={<SceneArt region={region} index={index}/>}/></div>
     {region.layers?.map((layer, layerIndex) => <div key={layerIndex} className="scene-layer" style={{ zIndex: layer.foreground ? 900 : 1, '--parallax': layer.parallax ?? 0 } as CSSProperties}><Sprite graphic={layer.graphic}/></div>)}
     {region.building ? <BuildingArt kind={region.building} layer="floor"/> : null}

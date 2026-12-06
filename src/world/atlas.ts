@@ -7,10 +7,10 @@ export const atlasCoordinates = (point: Point): Point => ({ x: ATLAS_WIDTH - poi
 
 // Cartographic bends between settlement markers, in the order travelled on foot.
 const bends: Record<string, Point[]> = {
-  island: [{ x: 125, y: 201 }, { x: 135, y: 181 }, { x: 162, y: 174 }, { x: 166, y: 149 }],
-  village: [{ x: 205, y: 132 }, { x: 215, y: 107 }, { x: 235, y: 101 }, { x: 252, y: 84 }],
-  trail: [{ x: 309, y: 84 }, { x: 334, y: 103 }, { x: 334, y: 129 }],
-  arcade: [{ x: 389, y: 154 }, { x: 398, y: 174 }, { x: 388, y: 194 }],
+  island: [{ x: 135, y: 195 }, { x: 162, y: 174 }, { x: 166, y: 149 }],
+  village: [{ x: 215, y: 126 }, { x: 245, y: 95 }],
+  arcade: [{ x: 305, y: 92 }, { x: 325, y: 135 }],
+  interests: [{ x: 370, y: 188 }, { x: 395, y: 204 }],
 }
 
 const stops = destinations.map(({ region }) => region)

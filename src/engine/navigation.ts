@@ -1,5 +1,5 @@
 import type { Point, Polygon } from '../types/world'
-import { regions, REGION_WIDTH, WORLD_HEIGHT, worldHeight, regionAt } from '../world/regions'
+import { regions, REGION_WIDTH, regionStarts, worldHeight, regionAt } from '../world/regions'
 
 const step = 16
 const columns = Math.ceil(REGION_WIDTH / step)
@@ -22,7 +22,7 @@ export function isWalkable(point: Point) {
   if (point.x < 0 || point.x >= REGION_WIDTH || point.y < 0 || point.y >= worldHeight) return false
   const index = regionAt(point.y)
   const region = regions[index]
-  const local = { x: point.x, y: point.y - index * WORLD_HEIGHT }
+  const local = { x: point.x, y: point.y - regionStarts[index] }
   return region.walkable.some(area => contains(area, local)) && !region.obstacles.some(area => contains(area, local))
 }
 
@@ -114,6 +114,30 @@ export function findPath(start: Point, end: Point): Point[] | null {
       parent.set(next, current)
       open.set(next, nextCost + distance(candidate, end))
     }
+  }
+  return null
+}
+
+export function landingNear(target: Point): Point | null {
+  if (isWalkable(target)) return target
+  for (let radius = step; radius <= 480; radius += step) {
+    let closest: Point | null = null
+    let best = Infinity
+    for (let dx = -radius; dx <= radius; dx += step) {
+      for (const dy of [-radius, radius]) {
+        const point = { x: target.x + dx, y: target.y + dy }
+        const d = distance(point, target)
+        if (d < best && isWalkable(point)) { best = d; closest = point }
+      }
+    }
+    for (let dy = -radius + step; dy < radius; dy += step) {
+      for (const dx of [-radius, radius]) {
+        const point = { x: target.x + dx, y: target.y + dy }
+        const d = distance(point, target)
+        if (d < best && isWalkable(point)) { best = d; closest = point }
+      }
+    }
+    if (closest) return closest
   }
   return null
 }

@@ -1,4 +1,4 @@
-﻿import { contacts, experiences, projects, skills } from '../data/portfolio'
+﻿import { contacts, experiences, personal, projects, skills } from '../data/portfolio'
 import type { InteractiveObject, Point, Region, Scenery } from '../types/world'
 
 export const REGION_WIDTH = 1440
@@ -21,19 +21,14 @@ function object(prop: Scenery, label: string, hint: string, action: InteractiveO
 }
 
 const coast = points([[45, 544], [137, 462], [285, 401], [408, 353], [599, 364], [752, 393], [905, 380], [1036, 427], [1138, 495], [1124, 571], [1064, 659], [1000, 720], [55, 720], [23, 625]])
-const villageGround = points([[100, 468], [234, 366], [387, 314], [904, 323], [1100, 369], [1330, 450], [1390, 589], [1250, 720], [229, 720], [104, 621]])
-const trailGround = points([[93, 456], [251, 375], [561, 346], [740, 376], [986, 335], [1208, 379], [1354, 454], [1375, 591], [1300, 720], [173, 720], [79, 595]])
-const shrineGround = points([[103, 461], [279, 348], [564, 339], [729, 366], [928, 334], [1117, 368], [1295, 428], [1350, 538], [1279, 677], [1050, 720], [267, 720], [119, 634]])
 
-const villageGate = object(scenery('south-sign', 'direction', 939, 663, 98, 76, '#f4c676', 'RUTA'), 'Sendero de intereses', 'Sigue el sendero hacia abajo', { type: 'route', region: 'interests' })
+const villageGate = object(scenery('south-sign', 'direction', 939, 663, 98, 76, '#f4c676', 'RUTA'), 'Aldea de habilidades y experiencia', 'Sigue el sendero hacia abajo', { type: 'route', region: 'village' })
 
-const skillPositions = [[322, 449], [490, 415], [654, 452], [817, 411], [984, 449], [1150, 467]] as const
-const experiencePositions = [[367, 468], [717, 453], [1057, 469]] as const
-const projectPositions = [[365, 440], [537, 417], [711, 399], [885, 417], [1057, 440]] as const
+const skillPositions = [[390, 250], [560, 250], [390, 420], [560, 420], [390, 590], [560, 590]] as const
+const experiencePositions = [[1030, 245], [1030, 420], [1030, 590]] as const
+const projectPositions = [[330, 430], [520, 415], [710, 405], [900, 415], [1090, 430]] as const
 const runePositions = [[383, 479], [602, 431], [823, 431], [1047, 479]] as const
-const plazaGround = rectangle(104, 360, 1232, 360)
-const interestsPath = [[0, 511], [161, 511], [326, 397], [474, 392], [620, 489], [748, 610], [909, 602], [1072, 448], [1230, 431], [1380, 511], [1440, 511]] as const
-const connectorGround = points([[0, 472], [142, 472], [291, 354], [483, 334], [664, 445], [775, 555], [893, 549], [1052, 394], [1262, 378], [1393, 467], [1440, 467], [1440, 553], [1362, 553], [1221, 480], [1103, 498], [933, 660], [721, 671], [587, 538], [454, 439], [346, 449], [185, 551], [0, 551]])
+const islandGround = points([[180, 180], [340, 100], [615, 76], [850, 85], [1120, 115], [1260, 205], [1320, 390], [1240, 590], [1075, 655], [760, 670], [430, 650], [210, 575], [120, 395]])
 
 export const buildingBounds = { left: 225, right: 1215, top: 254, front: 546, doorLeft: 660, doorRight: 780 }
 const { left, right, top, front, doorLeft, doorRight } = buildingBounds
@@ -47,8 +42,8 @@ const buildingWalls = [
 ]
 const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
-  object({ ...scenery('about', 'sign', 521, 402, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}portrait-frame.svg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
-  object(scenery('dog', 'dog', 351, 450, 151, 79), 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
+  object({ ...scenery('about', 'sign', 521, 402, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
+  object({ ...scenery('dog', 'dog', 351, 450, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
   object(scenery('cat', 'cat', 741, 361, 80, 84), 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 29),
   object(scenery('kitchen', 'kitchen', 1021, 388, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26),
 ]
@@ -75,55 +70,43 @@ const maps: Region[] = [
     ],
   },
   {
-    id: 'interests', name: 'Sendero de intereses', section: 'Intereses', theme: 'trail', color: '#dbb374', map: { x: 137, y: 181 },
-    connector: true, description: 'Descubre mis intereses mientras recorres el sendero.', landing: { x: 619, y: 494 },
-    path: points(interestsPath), walkable: [connectorGround], obstacles: [],
-    objects: [
-      ...(['anime', 'travel', 'food'] as const).map((id, i) => ({
-        ...object(scenery(id, 'sign', [355, 845, 1015][i], [415, 572, 500][i], 170, 155), ['Anime', 'Viajes', 'Comida'][i], 'Descubre más', { type: 'personal', id }, 28),
-        graphic: { src: `${import.meta.env.BASE_URL}interests/${id}.svg` },
-      })),
-    ],
+    id: 'interests', name: 'Sendero de intereses', section: 'Intereses', theme: 'trail', color: '#dbb374', map: { x: 350, y: 180 },
+    description: 'Descubre mis intereses mientras recorres el sendero.', landing: { x: 680, y: 480 },
+    path: [], walkable: [islandGround], obstacles: [],
+    objects: (['friends', 'food', 'travel', 'events', 'sports', 'anime'] as const).map((id, i) => ({
+      ...object(scenery(id, 'sign', [420, 1020][i % 2], 190 + Math.floor(i / 2) * 205, 305, 225), personal[id].title, 'Descubre más', { type: 'personal', id }, 30),
+      graphic: { src: import.meta.env.BASE_URL + 'memories/' + String(personal[id].photos[0]).padStart(2, '0') + '.jpg' },
+    })),
     props: [
-      scenery('friends', 'sign', 175, 506, 106, 78, '#e3bc83', 'AMIGOS'),
-      scenery('gym', 'sign', 716, 573, 105, 78, '#dba893', 'GIMNASIO'),
-      scenery('trips', 'sign', 1107, 449, 105, 78, '#e3bc83', 'VIAJES'),
-      ...[[128, 443], [262, 412], [401, 364], [548, 418], [1037, 412], [1280, 447]].map(([x, y], i) => scenery(`c-pine-${i}`, 'pine', x, y, 136, 184, '#829362')),
-      ...[[300, 486], [544, 518], [806, 664], [1007, 589], [1222, 501]].map(([x, y], i) => scenery(`c-flowers-${i}`, 'flowers', x, y, 91, 48, '#ed9e75')),
+      scenery('palm-a', 'palm', 135, 330, 120, 150), scenery('palm-b', 'palm', 1320, 350, 125, 165),
+      scenery('rock-a', 'rock', 245, 625, 80, 48), scenery('rock-b', 'rock', 1220, 625, 76, 45),
+      scenery('flower-a', 'flowers', 260, 400, 80, 42, '#e99a89'), scenery('flower-b', 'flowers', 1180, 450, 80, 42, '#f8cf76'),
     ],
   },
   {
-    id: 'village', name: 'Aldea de habilidades', section: 'Habilidades', theme: 'village', color: '#eb9b9f', map: { x: 186, y: 136 },
-    description: 'Seis talleres guardan los pergaminos de tecnologías.', landing: { x: 685, y: 553 },
-    path: points([[0, 511], [180, 511], [335, 542], [566, 524], [685, 553], [842, 523], [1117, 532], [1298, 511], [1440, 511]]),
-    walkable: [villageGround, rectangle(0, 479, 193, 64), rectangle(1290, 479, 150, 64)],
-    obstacles: skillPositions.map(([x, y]) => rectangle(x - 48, y - 57, 96, 54)),
-    objects: skills.map((skill, i) => object(scenery(skill.id, 'pagoda', skillPositions[i][0], skillPositions[i][1], 145, 169, ['#c86165', '#af736f', '#cc835f', '#a6749f', '#c76b78', '#ad8263'][i]), skill.title, 'Abre el pergamino', { type: 'skill', id: skill.id })),
-    props: [scenery('v-pine-west', 'pine', 186, 453, 171, 219, '#868c6c'), scenery('v-pine-east', 'pine', 1250, 475, 142, 188, '#868c6c'), scenery('v-pine-south', 'pine', 144, 708, 227, 231, '#a67c86'), scenery('v-pine-southeast', 'pine', 1268, 710, 242, 250, '#a67c86'), ...[290, 470, 660, 862, 1030, 1170].map((x, i) => scenery(`v-lantern-${i}`, 'lantern', x, 590 + i % 2 * 37, 52, 82, '#ee8e7d'))],
+    id: 'village', name: 'Aldea de habilidades y experiencia', section: 'Habilidades y experiencia', theme: 'village', color: '#eb9b9f', map: { x: 186, y: 136 },
+    description: 'Tecnologías y experiencias comparten un mismo camino.', landing: { x: 720, y: 390 },
+    path: [], walkable: [islandGround], obstacles: [],
+    objects: [
+      ...skills.map((skill, i) => object(scenery(skill.id, 'garden', skillPositions[i][0], skillPositions[i][1], 135, 130, ['#c86165', '#af736f', '#cc835f', '#a6749f', '#c76b78', '#ad8263'][i], skill.id), skill.title, 'Abre el pergamino', { type: 'skill', id: skill.id }, 35)),
+      ...experiences.map((experience, i) => object({ ...scenery(experience.id, 'station', experiencePositions[i][0], experiencePositions[i][1], 205, 160, ['#ba775b', '#a8746b', '#8b8662'][i]), screen: experience.image }, experience.company, 'Lee la bitácora', { type: 'experience', id: experience.id }, 35)),
+    ],
+    props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
   },
   {
-    id: 'trail', name: 'Camino de aventuras', section: 'Experiencia', theme: 'trail', color: '#efbb67', map: { x: 282, y: 75 },
-    description: 'Tres estaciones cuentan el recorrido profesional.', landing: { x: 685, y: 548 },
-    path: points([[0, 511], [161, 511], [341, 547], [510, 567], [685, 548], [853, 529], [1057, 535], [1270, 511], [1440, 511]]),
-    walkable: [trailGround, rectangle(0, 479, 195, 64), rectangle(1270, 479, 170, 64)],
-    obstacles: experiencePositions.map(([x, y]) => rectangle(x - 50, y - 45, 100, 41)),
-    objects: experiences.map((experience, i) => object(scenery(experience.id, 'station', experiencePositions[i][0], experiencePositions[i][1], 159, 169, ['#ba775b', '#a8746b', '#8b8662'][i], String(i + 1).padStart(2, '0')), experience.company, 'Lee la bitácora', { type: 'experience', id: experience.id })),
-    props: [scenery('t-west', 'pine', 191, 448, 157, 235, '#788859'), scenery('t-north', 'pine', 535, 413, 101, 149, '#779362'), scenery('t-east', 'pine', 1186, 443, 170, 243, '#788859'), scenery('t-south', 'pine', 927, 730, 215, 271, '#6f7751'), ...[278, 460, 645, 1080, 1240].map((x, i) => scenery(`t-flower-${i}`, 'flowers', x, 619 + i % 2 * 45, 86, 45, '#f8b65e'))],
-  },
-  {
-    id: 'arcade', name: 'Arcade', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 357, y: 147 },
-    description: 'Camina por la puerta del arcade para ver las máquinas.', landing: { x: 720, y: 626 }, building: 'arcade',
+    id: 'arcade', name: 'Arcade', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
+    description: 'Camina por la puerta para entrar al arcade tropical.', landing: { x: 720, y: 626 }, building: 'arcade',
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
-    walkable: [plazaGround, buildingFloor, buildingEntry, rectangle(0, 479, 180, 64), rectangle(1250, 479, 190, 64)],
+    walkable: [islandGround, buildingFloor, buildingEntry],
     obstacles: [...buildingWalls, ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
-    objects: projects.map((project, i) => object(scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 145, 186, ['#e47b88', '#8ca9e9', '#8ec9bc', '#cfa0e2', '#eda976'][i], ['OXFOLIO', 'PARCHAT', 'RIPPIO', 'LIRYCA', 'ÓRBITA'][i]), project.title, 'Abre la máquina', { type: 'project', id: project.id })),
-    props: [scenery('a-west', 'pine', 139, 478, 170, 225, '#858d64'), scenery('a-east', 'pine', 1306, 474, 165, 215, '#858d64')],
+    objects: projects.map((project, i) => object({ ...scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 180, 215, ['#8ca9e9', '#e47b88', '#8ec9bc', '#cfa0e2', '#dba776'][i], project.title.toUpperCase()), screen: project.cover }, project.title, 'Abre la máquina', { type: 'project', id: project.id })),
+    props: [scenery('a-west', 'palm', 125, 470, 145, 195), scenery('a-east', 'palm', 1320, 480, 145, 195), scenery('a-flowers', 'flowers', 215, 625, 80, 42, '#e99a89'), scenery('a-rock', 'rock', 1230, 650, 80, 48)],
   },
   {
     id: 'shrine', name: 'Santuario de runas', section: 'Contacto', theme: 'shrine', color: '#b4a6ed', map: { x: 414, y: 220 },
     description: 'Activa una runa para encontrar un canal de contacto.', landing: { x: 685, y: 551 },
     path: points([[0, 511], [158, 511], [381, 545], [685, 551], [1011, 545], [1160, 580], [1230, 598]]),
-    walkable: [shrineGround, rectangle(0, 479, 194, 64)],
+    walkable: [rectangle(0, 0, 1440, 720)],
     obstacles: runePositions.map(([x, y]) => rectangle(x - 35, y - 23, 70, 23)),
     objects: contacts.map((contact, i) => object(scenery(contact.id, 'rune', runePositions[i][0], runePositions[i][1], 128, 157, contact.color, contact.id), contact.platform, contact.destination, { type: 'contact', id: contact.id })),
     props: [scenery('s-west', 'pine', 230, 456, 158, 219, '#827aa6'), scenery('s-east', 'pine', 1209, 438, 169, 226, '#827aa6'), scenery('s-south', 'pine', 1049, 742, 228, 265, '#746490'), ...[258, 488, 901, 1170].map((x, i) => scenery(`s-lantern-${i}`, 'lantern', x, 566 + i % 2 * 39, 55, 87, '#cdb9ff'))],
@@ -132,12 +115,11 @@ const maps: Region[] = [
 
 // Each pair shares an endpoint at the boundary between two stages.
 const trails = [
-  [[[820, 623], [887, 671], [920, 720]]],
-  [[[920, 0], [851, 119], [741, 219], [655, 345], [619, 494]], [[748, 610], [613, 654], [510, 720]]],
-  [[[510, 0], [462, 108], [429, 236], [397, 370], [385, 501]], [[842, 523], [936, 598], [1010, 655], [1030, 720]]],
-  [[[1030, 0], [972, 114], [900, 202], [869, 367], [853, 529]], [[510, 567], [458, 632], [380, 720]]],
-  [[[380, 0], [252, 96], [177, 215], [166, 379], [182, 496], [278, 582]], [[1003, 608], [1048, 654], [1120, 720]]],
-  [[[1120, 0], [1059, 125], [1010, 227], [964, 381], [949, 537]]],
+  [[[720, 626], [720, 720]]],
+  [[[720, 0], [720, 370], [680, 470], [550, 540], [350, 600], [205, 640], [145, 675], [130, 720]]],
+  [[[130, 0], [130, 380], [200, 460], [720, 465], [720, 720]]],
+  [[[720, 0], [720, 720]]],
+  [[[720, 0], [720, 550]]],
 ] as const
 
 export const TRANSIT_WIDTH = 94
@@ -154,20 +136,37 @@ function transitAreas(path: readonly Point[]) {
   })
 }
 
-export const regions = maps.map((region, index) => {
-  const transit = trails[index].map(points)
+const orderedMaps = [maps[0], maps[2], maps[3], maps[1], maps[4]]
+
+const heights = [720, 900, 1008, 1224, 720] as const
+export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
+const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
+
+export const regions = orderedMaps.map((region, index) => {
+  const factor = heights[index] / WORLD_HEIGHT
+  const scalePolygon = (polygon: readonly Point[]) => polygon.map(point => scalePoint(point, factor))
+  const transit = trails[index].map(points).map(scalePolygon)
   return {
     ...region,
+    height: heights[index],
+    landing: region.building ? region.landing : scalePoint(region.landing, factor),
+    props: region.props.map(prop => ({ ...prop, at: scalePoint(prop.at, factor) })),
+    objects: region.objects.map(item => region.building ? item : ({ ...item, at: scalePoint(item.at, factor), approach: scalePoint(item.approach, factor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, factor) : undefined })),
     transit,
-    path: region.path.filter(point => point.x > 0 && point.x < REGION_WIDTH),
-    walkable: [...region.walkable, ...transit.flatMap(transitAreas)],
+    path: [],
+    walkable: [...region.walkable.map((polygon, i) => region.building && i > 0 ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
+    obstacles: region.building ? region.obstacles : region.obstacles.map(scalePolygon),
   }
 })
 
 export const destinations = regions.flatMap((region, index) => region.connector ? [] : [{ region, index }])
-export const worldHeight = WORLD_HEIGHT * regions.length
-export const regionAt = (y: number) => Math.max(0, Math.min(regions.length - 1, Math.floor(y / WORLD_HEIGHT)))
-export const toWorld = (point: Point, regionIndex: number): Point => ({ x: point.x, y: point.y + regionIndex * WORLD_HEIGHT })
+export const worldHeight = heights.reduce<number>((sum, height) => sum + height, 0)
+export const regionAt = (y: number) => {
+  for (let i = regionStarts.length - 1; i >= 0; i--) if (y >= regionStarts[i]) return i
+  return 0
+}
+export const toWorld = (point: Point, regionIndex: number): Point => ({ x: point.x, y: point.y + regionStarts[regionIndex] })
 export const spawn = toWorld({ x: 720, y: 480 }, 0)
+
 
 

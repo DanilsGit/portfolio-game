@@ -1,6 +1,6 @@
 ﻿# Paper Trails
 
-Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. El mundo ocupa toda la ventana. Las regiones se organizan de arriba abajo. Recorre el mundo a pie, salta entre paradas con la rueda o viaja desde el atlas regional.
+Portafolio interactivo de una sola página, construido con React, TypeScript, Vite, CSS y GSAP. El mundo ocupa toda la ventana. Las regiones se organizan de arriba abajo. Recorre el mundo a pie, desplázate continuamente sobre una nube con la rueda o viaja desde el atlas regional.
 
 ## Ejecutar el proyecto
 
@@ -16,7 +16,7 @@ Abre la dirección que indique Vite. La compilación queda en `dist/`.
 
 ## Controles
 
-- Usa la rueda, desliza verticalmente sobre el mundo o pulsa Re Pág y Av Pág para encuadrar la parada anterior o siguiente. El salto respeta la preferencia de movimiento reducido.
+- Usa la rueda, desliza verticalmente sobre el mundo o pulsa Re Pág y Av Pág para moverte sobre la nube. Haz clic en el suelo o un objeto para aterrizar en un punto transitable. La preferencia de movimiento reducido elimina la interpolación.
 - Haz clic o toca el suelo para darle un destino al personaje. Si pulsas otro punto, el personaje recalcula su camino.
 - Usa WASD o las flechas para caminar, Mayús para correr y Espacio para saltar.
 - Pulsa un objeto para caminar hasta él y activar su interacción. Puedes seleccionarlo con Tab y activarlo con Intro.
@@ -66,7 +66,7 @@ Los botones, el desplazamiento y la llegada funcionan con la configuración. Par
 
 ## Agregar proyectos, contacto y CV
 
-Agrega el proyecto en `src/data/portfolio.ts` y vincula una pieza de tipo `cabinet` mediante `action: { type: 'project', id }`. Evita duplicar identificadores de proyecto. Puedes configurar una demo, capturas, repositorio y sitio del proyecto. El iframe se crea al abrir la máquina. Para sitios que bloquean iframes, configura `embed: false` y define una captura o presentación y el enlace de la demo.
+Agrega el proyecto en `src/data/portfolio.ts` y vincula una pieza de tipo `cabinet` mediante `action: { type: 'project', id }`. Evita duplicar identificadores de proyecto. Puedes configurar una demo, capturas, repositorio y sitio del proyecto. El iframe se crea al seleccionar la pestaña Demo de una máquina. Para sitios que bloquean iframes, configura `embed: false` y define una captura o presentación y el enlace de la demo.
 
 Para una runa, añade o edita la entrada en `contacts` y vincula una pieza de tipo `rune` mediante `action: { type: 'contact', id }`. La runa se activa al llegar y ofrece un enlace directo en el diálogo, con una pulsación del visitante para abrir el destino.
 
@@ -77,3 +77,5 @@ El CV descargable es el PDF configurado en `profile.cv`. El perfil recoge inform
 
 
 Las imágenes temporales del sendero están en `public/interests/`. Puedes sustituir `anime.svg`, `travel.svg` y `food.svg` o cambiar sus rutas en `src/world/regions.ts`. El retrato de la casa se configura en `public/portrait-frame.svg`.
+
+

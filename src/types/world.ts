@@ -1,7 +1,7 @@
 export type Point = Readonly<{ x: number; y: number }>
 export type Polygon = readonly Point[]
 export type RegionTheme = 'island' | 'village' | 'trail' | 'arcade' | 'shrine'
-export type PropKind = 'house' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'rock' | 'lantern' | 'flowers' | 'direction' | 'dog' | 'cat' | 'kitchen'
+export type PropKind = 'house' | 'garden' | 'chest' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'rock' | 'lantern' | 'flowers' | 'direction' | 'dog' | 'cat' | 'kitchen'
 export type PlayerState = 'idle' | 'walking' | 'running' | 'jumping' | 'interacting' | 'flying' | 'landing'
 export type Facing = 'left' | 'right' | 'up' | 'down'
 
@@ -18,6 +18,7 @@ export interface Scenery {
   size: readonly [width: number, height: number]
   color?: string
   detail?: string
+  screen?: string
   graphic?: Graphic
   depth?: number
 }
@@ -28,7 +29,7 @@ export type Action =
   | { type: 'experience'; id: string }
   | { type: 'project'; id: string }
   | { type: 'contact'; id: string }
-  | { type: 'personal'; id: 'dog' | 'cat' | 'kitchen' | 'interests' | 'anime' | 'travel' | 'food' }
+  | { type: 'personal'; id: 'dog' | 'cat' | 'kitchen' | 'interests' | 'anime' | 'travel' | 'food' | 'friends' | 'events' | 'sports' }
   | { type: 'route'; region: string }
 
 export interface InteractiveObject extends Scenery {

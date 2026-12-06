@@ -18,7 +18,7 @@ function RegionalMap({ active, onTravel }: { active: number; onTravel: (index: n
 }
 
 function App() {
-  const { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, notice, onGroundClick, onObjectClick, panel, flying, activating, targetObject, openPanel, closePanel, step, travel, visit, presence, region: active } = useWorld()
+  const { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, notice, onGroundClick, onObjectClick, panel, flying, activating, targetObject, nearby, openPanel, closePanel, step, travel, visit, presence, region: active } = useWorld()
   const mapRef = useRef<HTMLButtonElement>(null)
   const [highlight, setHighlight] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
@@ -45,11 +45,11 @@ function App() {
       <World active={active} presence={presence} busy={busy || Boolean(panel)} activating={activating} targetObject={targetObject} sceneRef={sceneRef} playerRef={playerRef} markerRef={markerRef} onGroundClick={onGroundClick} onObjectClick={onObjectClick}/>
       <nav className="game-tools" aria-label={language === 'en' ? 'Game tools' : 'Herramientas del juego'}>
         <a className="hud-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={19}/> <span>{t('Descargar CV')}</span></a>
-        <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'settings' })}>⚙ {t('Ajustes')}</button>
-        <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'controls' })}><Icon name="game" size={19}/> {t('Controles')}</button>
+        <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'settings' })}>🌐 {t('Idioma')}</button>
         <button ref={mapRef} className="hud-button" type="button" data-highlight={highlight} disabled={busy} onClick={openMap}><Icon name="map" size={19}/> {t('Mapa')}</button>
       </nav>
       <div className="field-tools">
+        {nearby && !panel && !busy ? <p className="field-hint nearby-hint"><kbd>{language === 'en' ? 'Space' : 'Espacio'}</kbd> {language === 'en' ? 'Interact with' : 'Interactuar con'} {t(nearby.object.label)}</p> : null}
         <p className="field-hint"><Icon name="star" size={16}/>{presence === 'inside' ? (region.building === 'home' ? (language === 'en' ? 'Explore the house and meet my pets.' : 'Explora la casa y saluda a mis mascotas.') : (language === 'en' ? 'Explore the arcade machines.' : 'Explora las máquinas arcade.')) : t(region.description)}</p>
       </div>
       <nav className="route-tools" aria-label={language === 'en' ? 'Journey stops' : 'Paradas del recorrido'}>
@@ -60,16 +60,16 @@ function App() {
       <FastTravel curtainRef={curtainRef}/>
     </div>
     <p className="sr-only" role="status" aria-live="polite">{t(notice)}</p>
-    {panel ? <Dialogue {...contentHeading(panel)} title={t(contentHeading(panel).title)} section={t(contentHeading(panel).section)} wide={['map', 'project', 'index'].includes(panel.type)} onClose={dismiss}>
+    {panel ? <Dialogue {...contentHeading(panel)} title={t(contentHeading(panel).title)} section={t(contentHeading(panel).section)} wide={['map', 'project', 'experience', 'index'].includes(panel.type)} project={panel.type === 'project' || panel.type === 'experience'} onClose={dismiss}>
       {panel.type === 'welcome' ? <div className="welcome-content">
-        <p>{language === 'en' ? 'I’m Daniel, a systems engineer and full-stack developer. Scroll or swipe to explore, or open the map for quick access.' : 'Soy Daniel, ingeniero de sistemas y desarrollador full stack. Usa la rueda o desliza para explorar, o abre el mapa para acceder rápidamente.'}</p>
+        <p>{language === 'en' ? 'I’m Daniel, a systems engineer and full-stack developer. Scroll or swipe to explore on a flying cloud. Click anywhere to land and explore.' : 'Soy Daniel, ingeniero de sistemas y desarrollador full stack. Usa la rueda o desliza para explorar sobre una nube. Haz clic para aterrizar y recorrer el lugar.'}</p>
         <div className="dialog-actions"><button className="primary-button" onClick={dismiss}><Icon name="compass" size={18}/> {t('Explorar')}</button><button className="secondary-button" onClick={openMap}><Icon name="map" size={18}/> {t('Modo rápido')}</button></div>
       </div> : panel.type === 'settings' ? <div className="dialog-content"><h3>{t('Idioma')}</h3><div className="dialog-actions"><button className="secondary-button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button><button className="secondary-button" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>Español</button></div></div>
       : panel.type === 'controls' ? <dl className="controls-list">
-        <dt>{language === 'en' ? 'Change stop' : 'Cambiar de parada'}</dt><dd>{language === 'en' ? 'Scroll, swipe, Page Up or Page Down' : 'Rueda, desliza, Re Pág o Av Pág'}</dd>
+        <dt>{language === 'en' ? 'Fly on the cloud' : 'Volar en la nube'}</dt><dd>{language === 'en' ? 'Scroll, swipe, Page Up or Page Down' : 'Rueda, desliza, Re Pág o Av Pág'}</dd>
         <dt>{language === 'en' ? 'Walk' : 'Explorar a pie'}</dt><dd>{language === 'en' ? 'Click, tap, arrows or WASD' : 'Clic, toque, flechas o WASD'}</dd>
-        <dt>{language === 'en' ? 'Interact' : 'Interactuar'}</dt><dd>{language === 'en' ? 'Click or tap an object, or use Tab and Enter' : 'Toca un objeto o usa Tab e Intro'}</dd>
-        <dt>{language === 'en' ? 'Run or jump' : 'Correr o saltar'}</dt><dd>{language === 'en' ? 'Shift to run, Space to jump' : 'Mayús para correr, Espacio para saltar'}</dd>
+        <dt>{language === 'en' ? 'Interact' : 'Interactuar'}</dt><dd>{language === 'en' ? 'Click an object or press Space nearby' : 'Haz clic en un objeto o pulsa Espacio al acercarte'}</dd>
+        <dt>{language === 'en' ? 'Run or jump' : 'Correr o saltar'}</dt><dd>{language === 'en' ? 'Shift to run, Space to jump when no object is nearby' : 'Mayús para correr; Espacio salta cuando no hay objetos cerca'}</dd>
         <dt>{language === 'en' ? 'Open map' : 'Abrir mapa'}</dt><dd><kbd>M</kbd></dd><dt>{language === 'en' ? 'Close' : 'Cerrar'}</dt><dd><kbd>Esc</kbd></dd>
       </dl> : panel.type === 'map' || panel.type === 'index' ? <><QuickMode onVisit={visit}/><hr className="map-divider"/><RegionalMap active={active} onTravel={travel}/></> : <PortfolioContent panel={panel}/>}
     </Dialogue> : null}

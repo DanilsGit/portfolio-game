@@ -3,7 +3,7 @@ import type { Scenery } from '../types/world'
 
 const platforms: Record<string, IconName> = { gmail: 'gmail', linkedin: 'linkedin', github: 'github', whatsapp: 'whatsapp' }
 
-export function PropArt({ kind, color, detail }: Pick<Scenery, 'kind' | 'color' | 'detail'>) {
+export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 'color' | 'detail' | 'screen'>) {
   switch (kind) {
     case 'dog': return <svg viewBox="0 0 165 92" aria-hidden="true">
       <ellipse cx="82" cy="73" rx="69" ry="12" fill="#9b7067" opacity=".3"/><path d="M122 59q23 0 32-17 3-4 5 1-4 22-32 26Z" fill="#bc8f65" stroke="#fff0d6" strokeWidth="3"/>
@@ -74,8 +74,40 @@ export function PropArt({ kind, color, detail }: Pick<Scenery, 'kind' | 'color' 
     case 'direction': return <svg viewBox="0 0 110 100" aria-hidden="true"><ellipse cx="54" cy="93" rx="24" ry="5" fill="#586c42" opacity=".32"/><path d="m49 28 13 1-2 64-11-2Z" fill="#9a633f"/><path d="m49 30 5-2-1 63h-4Z" fill="#d2a36c"/><path d={kind === 'direction' ? 'M9 31 70 19 104 38 79 65 11 68Z' : 'M9 24 99 17 104 64 14 72Z'} fill="#79563d"/><path d={kind === 'direction' ? 'M7 26 69 15 103 34 77 59 9 62Z' : 'M8 18 98 12 102 58 12 66Z'} fill={color ?? '#e0ac71'}/><path d="m15 24 79-5m-78 41 81-6" stroke="#f9dc9e" strokeWidth="2" opacity=".7"/><circle cx="20" cy="37" r="2.3" fill="#996542"/><circle cx="87" cy="35" r="2.3" fill="#996542"/><text x="55" y="45" textAnchor="middle" fill="#5e4136" fontSize={kind === 'direction' ? 12 : 16} fontWeight="900" fontFamily="system-ui" transform="rotate(-4 55 39)">{detail}</text></svg>
     case 'pine': return <svg viewBox="0 0 165 225" aria-hidden="true"><ellipse cx="89" cy="211" rx="58" ry="12" fill="#3e4240" opacity=".2"/><path d="m73 118 19-2 9 94-32 4Z" fill="#936955"/><path d="m85 11 45 60-17 3 37 49-19 7 31 38-74 15-83-12 31-43-16-2 33-51-16 4Z" fill={color ?? '#799368'}/><path d="m85 11 10 61 35-1-17 3 37 49-48 7 29 0 31 38-74 15 4-50-30 2 23-57-31-3Z" fill="#33314d" opacity=".21"/><path d="m54 75-17 4 48-68-9 47Zm-18 53-16-2 33-51 11 18ZM5 171l31-43 22 7-25 33Z" fill="#f2daaa" opacity=".19"/></svg>
     case 'pagoda': return <svg viewBox="0 0 150 176" aria-hidden="true"><ellipse cx="78" cy="161" rx="62" ry="11" fill="#5b5245" opacity=".29"/><path d="M29 84h94v71l-91 7Z" fill="#eed8ad"/><path d="m106 89 17-5v71l-17 2Z" fill="#b28573"/><path d="m17 151 109-4 14 9-116 12Z" fill="#a07b66"/><path d="M43 99h10v51H43Zm55-4h8v51h-8ZM62 104h24v47H62Z" fill="#69505b"/><path d="M66 108h16v33H66Z" fill="#aa7877"/><path d="m23 82 15-10 12-22 48-3 15 23 26 7-17 13-88 10-24-7Z" fill="#73555b"/><path d="m12 85 30-22 9-15 48-4 16 19 28 8-22 12-85 10Z" fill={color}/><path d="m33 51 18-11 22-32 24 26 25 11-22 9-50 8Z" fill="#765361"/><path d="m31 45 17-10 24-29 27 23 26 9-25 10-50 8Z" fill={color}/><path d="m34 44 33-11m-58 52 54-12m36-28 23-6" stroke="#f8c6a0" strokeWidth="2"/><circle cx="57" cy="120" r="5" fill="#ed9974"/><circle cx="91" cy="117" r="5" fill="#ed9974"/></svg>
-    case 'station': return <svg viewBox="0 0 160 170" aria-hidden="true"><ellipse cx="83" cy="155" rx="67" ry="11" fill="#745744" opacity=".3"/><path d="m15 146 125-8 12 12-19 10-108 3Z" fill="#928375"/><path d="m40 146 3-101 78-6 4 100-13 9Z" fill="#9c8d7a"/><path d="M43 45 66 13l45 10 10 16-8 97-73 10Z" fill={color}/><path d="m43 45 23-32 45 10 10 16-61 8Z" fill="#e0bb91"/><path d="m48 70 64-7-2 46-63 7Z" fill="#f2d7a6"/><path d="m53 76 53-5-1 33-53 6Z" fill="none" stroke="#be936b" strokeWidth="2"/><text x="80" y="100" textAnchor="middle" fontFamily="monospace" fontSize="23" fontWeight="bold" fill="#6e5347">{detail}</text><path d="m25 144 113-9 4 11-110 11Z" fill="#bfaa90"/></svg>
-    case 'cabinet': return <svg viewBox="0 0 170 220" aria-hidden="true"><ellipse cx="85" cy="204" rx="69" ry="13" fill="#191f38" opacity=".5"/><path d="m29 33 21-18 96 5 14 39v135l-34 14-98-7Z" fill="#332d4d"/><path d="m128 32 18-12 14 39v135l-34 14Z" fill="#26243e"/><path d="m35 33 91 3 6 22-4 143-98-7 4-59-17-18 16-27Z" fill={color}/><path d="m41 45 77 2v21l-77-2Z" fill="#3e3457"/><text x="80" y="60" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="13" fill="#fff0ce">{detail}</text><path d="m39 75 82 1-5 45-81-3Z" fill="#29263e"/><path className="cabinet-screen" d="m45 82 68 1-4 31-68-2Z" fill="#7792ae"/><path d="m52 104 12-11 12 13 12-7 13 8" fill="none" stroke="#e9c4ef" strokeWidth="2.5"/><path d="m32 124 89 3 8 15-99-4-13-10Z" fill="#f1b58e"/><path d="m48 128 2-9m44 12h8m-18-2h5" stroke="#68435d" strokeWidth="4" strokeLinecap="round"/><circle cx="50" cy="117" r="4" fill="#e26477"/><path d="m51 153 56 2-2 36-56-3Z" fill="#4f4266"/><path d="M68 162h21m-21 5h21" stroke="#c99ecb" strokeWidth="2"/></svg>
+    case 'garden': {
+      const logos: Record<string, string[]> = {
+        frontend: ['javascript', 'typescript', 'react'], backend: ['springboot', 'nestjs', 'graphql'],
+        database: ['postgresql', 'firebase'], ai: [], cloud: ['docker', 'googlecloud', 'githubactions'], tools: ['git', 'jira'],
+      }
+      return <svg viewBox="0 0 150 145" aria-hidden="true">
+        <ellipse cx="75" cy="132" rx="68" ry="10" fill="#59794e" opacity=".25"/>
+        <path d="M11 111q9-20 23-11 7-22 23-8 9-19 24-5 14-12 23 3 16-11 26 13l10 15q-50 23-129 0Z" fill="#83a65e" stroke="#e5e4b9" strokeWidth="4"/>
+        <path d="M34 102 38 55m36 48V42m33 62-2-48" stroke="#5d8a53" strokeWidth="5"/>
+        <path d="M35 84q-23-22-27-5 4 17 26 17m43-13q19-26 26-10-3 18-26 23" fill="#70a15e" stroke="#5d8a53" strokeWidth="3"/>
+        {(logos[detail ?? ''] ?? []).length ? (logos[detail ?? ''] ?? []).map((logo, i, all) => <g key={logo} transform={'translate(' + (all.length === 2 ? 42 + i * 60 : 35 + i * 40) + ' ' + (i === 1 ? 40 : 53) + ')'}><circle r="20" fill="#fff9e9" stroke="#e6d3ae" strokeWidth="3"/><image href={import.meta.env.BASE_URL + 'tech/' + logo + '.svg'} x="-13" y="-13" width="26" height="26"/></g>) : <g><circle cx="75" cy="43" r="21" fill="#f9e8f1" stroke="#e5d1ad" strokeWidth="3"/><text x="75" y="50" textAnchor="middle" fontSize="20" fontWeight="bold" fill="#895b89">AI</text></g>}
+        <circle cx="20" cy="107" r="5" fill="#f5bbaf"/><circle cx="129" cy="108" r="6" fill="#f5d986"/>
+      </svg>
+    }
+    case 'chest': return <svg viewBox="0 0 130 110" aria-hidden="true"><ellipse cx="65" cy="99" rx="58" ry="8" fill="#4e6047" opacity=".25"/><path d="M15 52h100v42H15z" fill="#925f46" stroke="#f4d5a5" strokeWidth="5"/><path d="M15 52Q16 16 65 16t50 36Z" fill="#d99a5f" stroke="#f4d5a5" strokeWidth="5"/><path d="M27 36h76M15 58h100M33 24v67M97 24v67" stroke="#684d47" strokeWidth="5"/><rect x="55" y="50" width="20" height="25" rx="3" fill="#f4d37d" stroke="#78543d" strokeWidth="3"/><circle cx="65" cy="61" r="3" fill="#684d47"/></svg>
+    case 'station': return <svg viewBox="0 0 250 180" aria-hidden="true">
+      <ellipse cx="125" cy="166" rx="105" ry="9" fill="#745744" opacity=".3"/>
+      <path d="M36 77 125 25l89 52v80H36Z" fill="#f2d6a8" stroke="#956b5f" strokeWidth="5"/>
+      <path d="M20 78 125 15l106 63-11 13-95-49-93 49Z" fill={color} stroke="#fff0d4" strokeWidth="4" strokeLinejoin="round"/>
+      <path d="M45 86h91v58H45Z" fill="#755764" stroke="#c59572" strokeWidth="4"/>
+      {screen ? <image href={screen} x="49" y="90" width="83" height="50" preserveAspectRatio="xMidYMid slice"/> : null}
+      <path d="M157 105q0-17 17-17t17 17v52h-34Z" fill="#8a605a"/><circle cx="183" cy="131" r="2.5" fill="#f5d68d"/>
+      <path d="M25 158h200v10H25Z" fill="#aa8c78"/><circle cx="125" cy="61" r="10" fill="#9bb2a2" stroke="#fff1d6" strokeWidth="3"/>
+    </svg>
+    case 'cabinet': return <svg viewBox="0 0 170 220" aria-hidden="true">
+      <ellipse cx="85" cy="207" rx="72" ry="11" fill="#191f38" opacity=".5"/>
+      <path d="M16 20 32 10h111l12 13v172l-22 14H17Z" fill="#332d4d"/>
+      <path d="M25 22h120v174H25Z" fill={color}/><path d="M31 28h108v23H31Z" fill="#3e3457"/>
+      <text x="85" y="44" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="12" fill="#fff0ce">{detail}</text>
+      <rect x="30" y="56" width="110" height="88" rx="4" fill="#29263e"/>
+      {screen ? <image href={screen} x="35" y="61" width="100" height="78" preserveAspectRatio="xMidYMid slice"/> : <rect x="35" y="61" width="100" height="78" fill="#7792ae"/>}
+      <path d="m20 149 127 0 9 17H14Z" fill="#f1b58e"/><path d="m45 153 2-8m56 11h12m-25 0h6" stroke="#68435d" strokeWidth="4" strokeLinecap="round"/><circle cx="47" cy="143" r="5" fill="#e26477"/>
+      <path d="M42 171h86v25H42Z" fill="#4f4266"/><path d="M72 180h26m-26 5h26" stroke="#c99ecb" strokeWidth="2"/>
+    </svg>
     case 'rune': return <svg viewBox="0 0 128 158" aria-hidden="true"><ellipse cx="65" cy="142" rx="52" ry="12" fill="#342951" opacity=".55"/><ellipse className="rune-ring" cx="64" cy="134" rx="56" ry="16" fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 3"/><path d="m22 123 31-15 42 5 16 17-27 14-46-4Z" fill="#50436f"/><path d="m22 123 31-15 42 5 16 17-34 4-43-3Z" fill="#8c7aaa"/><path className="rune-gem" d="m63 9 39 33-8 42-31 23-32-23-8-42Z" fill={color} stroke="#fbe3ff" strokeWidth="2"/><path d="m63 9 39 33-8 42-31 23 11-42Z" fill="#302646" opacity=".21"/><g transform="translate(46 41) scale(1.45)" color="#302845"><Icon name={platforms[detail ?? ''] ?? 'gem'} size={24}/></g><path d="m21 63-6 8-4-8 4-9Zm92 13-5 6-4-6 4-7ZM105 27l-5 5-4-5 4-7Z" className="rune-sparks" fill={color}/></svg>
     case 'lantern': return <svg viewBox="0 0 55 85" aria-hidden="true"><ellipse cx="27" cy="78" rx="23" ry="6" fill="#55465c" opacity=".35"/><path d="M22 45h12v33H22Z" fill="#755a59"/><path d="m11 19 6-10 24 1 6 10-7 31H16Z" fill={color ?? '#e59a83'}/><path d="m16 23 24-1-4 22H19Z" fill="#ffdfac"/><path d="M27 24v20m-16 6 33-1M9 20l38-1-7-9-11-5-12 5Z" stroke="#6d5362" strokeWidth="3" fill="none"/></svg>
   }
