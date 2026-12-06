@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -41,12 +41,20 @@
     <footer><p id="instruction">Recoge las cinco estrellas de la constelación.</p><button id="reset" type="button">Reiniciar</button></footer>
   </main>
   <script type="module">
+    const english = new URLSearchParams(location.search).get('lang') !== 'es'
+    document.documentElement.lang = english ? 'en' : 'es'
+    if (english) {
+      document.querySelector('h1').textContent = 'Paper Orbit'
+      document.querySelector('#instruction').textContent = 'Collect all five stars in the constellation.'
+      document.querySelector('#reset').textContent = 'Restart'
+    }
     const stars = document.querySelector('.stars')
     const sky = document.querySelector('.sky')
     const score = document.querySelector('#score')
     const instruction = document.querySelector('#instruction')
     const positions = [[13, 65], [33, 37], [52, 59], [70, 25], [86, 50]]
     const starShape = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/></svg>'
+    if (english) score.textContent = '0 / 5 stars'
     const buttons = positions.map(([x, y], index) => {
       const star = document.createElement('button')
       star.type = 'button'
@@ -60,10 +68,10 @@
         star.dataset.collected = ''
         star.setAttribute('aria-pressed', 'true')
         const collected = buttons.filter(button => 'collected' in button.dataset).length
-        score.textContent = `${collected} / ${positions.length} estrellas`
+        score.textContent = `${collected} / ${positions.length} ${english ? 'stars' : 'estrellas'}`
         if (collected === positions.length) {
           sky.dataset.complete = ''
-          instruction.textContent = '¡Constelación completa!'
+          instruction.textContent = english ? 'Constellation complete!' : '¡Constelación completa!'
         }
       })
       stars.append(star)
@@ -75,10 +83,11 @@
         star.setAttribute('aria-pressed', 'false')
       }
       delete sky.dataset.complete
-      score.textContent = `0 / ${positions.length} estrellas`
-      instruction.textContent = 'Recoge las cinco estrellas de la constelación.'
+      score.textContent = `0 / ${positions.length} ${english ? 'stars' : 'estrellas'}`
+      instruction.textContent = english ? 'Collect all five stars in the constellation.' : 'Recoge las cinco estrellas de la constelación.'
       buttons[0].focus()
     })
   </script>
 </body>
 </html>
+

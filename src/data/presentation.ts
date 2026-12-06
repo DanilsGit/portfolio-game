@@ -10,6 +10,7 @@ export function contentHeading(panel: Panel): { title: string; section: string; 
     case 'map': return { title: 'Mapa regional', section: 'Atlas de Paper Trails', icon: 'map' }
     case 'index': return { title: 'Modo rápido', section: 'Pergamino', icon: 'book' }
     case 'welcome': return { title: 'Bienvenido a mi mundo', section: 'Paper Trails', icon: 'compass' }
+    case 'settings': return { title: 'Ajustes', section: 'Paper Trails', icon: 'compass' }
     case 'controls': return { title: 'Controles', section: 'Paper Trails', icon: 'game' }
     case 'personal': return { title: personal[panel.id].title, section: panel.id === 'interests' ? 'Sendero de intereses' : 'Casa de la costa', icon: 'house' }
     case 'profile': return { title: profile.name, section: 'Isla de bienvenida', icon: 'house' }

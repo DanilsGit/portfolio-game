@@ -28,7 +28,7 @@ export type Action =
   | { type: 'experience'; id: string }
   | { type: 'project'; id: string }
   | { type: 'contact'; id: string }
-  | { type: 'personal'; id: 'dog' | 'cat' | 'kitchen' | 'interests' }
+  | { type: 'personal'; id: 'dog' | 'cat' | 'kitchen' | 'interests' | 'anime' | 'travel' | 'food' }
   | { type: 'route'; region: string }
 
 export interface InteractiveObject extends Scenery {

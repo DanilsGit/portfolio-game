@@ -17,10 +17,6 @@ function Placeholder() {
       <path d="m28 57 2 20 12 4-17 2-4-18Z" stroke="none" fill="#41404a"/>
       <path d="m19 105 10 1 6-3m11 2 12 2" stroke="#f2e5cf" strokeWidth="2"/>
     </g>
-    <g className="player-back">
-      <path d="M34 58q4-4 7 1l1 6 4 5-2 5-6-1-5 1-3-5 4-5Z" fill="#db4d55"/>
-      <path d="m33 65-7-5-2-6m9 14-8-2-4-4m13 9-9 2-3 5m18-13 6-5 2-6m-7 14 8-2 4-4m-12 9 8 2 4 5" stroke="#ed545e" strokeWidth="1.8" strokeLinecap="round" fill="none"/>
-    </g>
     <image className="player-front" href={front} x="9" y="0" width="62" height="60"/>
     <image className="player-back" href={back} x="8" y="0" width="61" height="59"/>
   </svg>

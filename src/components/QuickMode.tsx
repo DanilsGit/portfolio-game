@@ -3,6 +3,7 @@ import { regionIcons } from '../data/presentation'
 import type { Action, InteractiveObject } from '../types/world'
 import { regions } from '../world/regions'
 import { Icon } from './Icon'
+import { translate, useLanguage } from '../data/language'
 
 function excerpt(action: Action) {
   switch (action.type) {
@@ -19,16 +20,18 @@ function excerpt(action: Action) {
 const stops = regions.map((region, index) => ({ region, index }))
 
 export function QuickMode({ onVisit }: { onVisit: (object: InteractiveObject, index: number) => void }) {
+  const { language } = useLanguage()
+  const t = (value: string) => translate(language, value)
   return <nav className="quick-scroll" aria-label="Contenido del portafolio">
-    <p>Elige una tarjeta para ir directamente a su lugar en el mundo.</p>
+    <p>{t('Elige una tarjeta para ir directamente a su lugar en el mundo.')}</p>
     {stops.map(({ region, index }) => {
       const items = region.objects.filter(object => object.action.type !== 'route' && !object.id.endsWith('-exit'))
       if (!items.length) return null
       return <section key={region.id}>
-        <h3><span className="destination-icon" style={{ backgroundColor: region.color }}><Icon name={regionIcons[region.theme]} size={17}/></span>{region.name}</h3>
+        <h3><span className="destination-icon" style={{ backgroundColor: region.color }}><Icon name={regionIcons[region.theme]} size={17}/></span>{t(region.name)}</h3>
         <ul>{items.map(object => <li key={object.id}>
           <button type="button" onClick={() => onVisit(object, index)}>
-            <span><strong>{object.label}</strong><small>{excerpt(object.action)}</small></span>
+            <span><strong>{t(object.label)}</strong><small>{t(excerpt(object.action) ?? '')}</small></span>
             <Icon name="arrow" size={17}/>
           </button>
         </li>)}</ul>
@@ -36,3 +39,4 @@ export function QuickMode({ onVisit }: { onVisit: (object: InteractiveObject, in
     })}
   </nav>
 }
+

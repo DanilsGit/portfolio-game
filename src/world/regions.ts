@@ -47,8 +47,8 @@ const buildingWalls = [
 ]
 const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
-  object(scenery('about', 'sign', 521, 402, 104, 84, '#edbe87', 'SOBRE MÍ'), 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
-  object(scenery('dog', 'dog', 351, 450, 151, 79), 'Mi perro salchicha', 'Conoce al salchicha', { type: 'personal', id: 'dog' }, 24),
+  object({ ...scenery('about', 'sign', 521, 402, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}portrait-frame.svg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
+  object(scenery('dog', 'dog', 351, 450, 151, 79), 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
   object(scenery('cat', 'cat', 741, 361, 80, 84), 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 29),
   object(scenery('kitchen', 'kitchen', 1021, 388, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26),
 ]
@@ -76,14 +76,19 @@ const maps: Region[] = [
   },
   {
     id: 'interests', name: 'Sendero de intereses', section: 'Intereses', theme: 'trail', color: '#dbb374', map: { x: 137, y: 181 },
-    connector: true, description: 'Sigue las curvas hacia la aldea. Busca el cartel de intereses.', landing: { x: 619, y: 494 },
+    connector: true, description: 'Descubre mis intereses mientras recorres el sendero.', landing: { x: 619, y: 494 },
     path: points(interestsPath), walkable: [connectorGround], obstacles: [],
-    objects: [object(scenery('interests-board', 'sign', 469, 385, 120, 98, '#e9bc78', 'AFICIONES'), 'Mis intereses', 'Lee el cartel del sendero', { type: 'personal', id: 'interests' }, 24)],
+    objects: [
+      ...(['anime', 'travel', 'food'] as const).map((id, i) => ({
+        ...object(scenery(id, 'sign', [355, 845, 1015][i], [415, 572, 500][i], 170, 155), ['Anime', 'Viajes', 'Comida'][i], 'Descubre más', { type: 'personal', id }, 28),
+        graphic: { src: `${import.meta.env.BASE_URL}interests/${id}.svg` },
+      })),
+    ],
     props: [
       scenery('friends', 'sign', 175, 506, 106, 78, '#e3bc83', 'AMIGOS'),
       scenery('gym', 'sign', 716, 573, 105, 78, '#dba893', 'GIMNASIO'),
       scenery('trips', 'sign', 1107, 449, 105, 78, '#e3bc83', 'VIAJES'),
-      ...[[128, 443], [262, 412], [401, 364], [548, 418], [714, 543], [874, 541], [1037, 412], [1280, 447]].map(([x, y], i) => scenery(`c-pine-${i}`, 'pine', x, y, 136, 184, '#829362')),
+      ...[[128, 443], [262, 412], [401, 364], [548, 418], [1037, 412], [1280, 447]].map(([x, y], i) => scenery(`c-pine-${i}`, 'pine', x, y, 136, 184, '#829362')),
       ...[[300, 486], [544, 518], [806, 664], [1007, 589], [1222, 501]].map(([x, y], i) => scenery(`c-flowers-${i}`, 'flowers', x, y, 91, 48, '#ed9e75')),
     ],
   },
@@ -163,6 +168,6 @@ export const destinations = regions.flatMap((region, index) => region.connector 
 export const worldHeight = WORLD_HEIGHT * regions.length
 export const regionAt = (y: number) => Math.max(0, Math.min(regions.length - 1, Math.floor(y / WORLD_HEIGHT)))
 export const toWorld = (point: Point, regionIndex: number): Point => ({ x: point.x, y: point.y + regionIndex * WORLD_HEIGHT })
-export const spawn = toWorld(regions[0].landing, 0)
+export const spawn = toWorld({ x: 720, y: 480 }, 0)
 
 

@@ -42,10 +42,6 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
       <path d="M224 437 1216 437v101l-20 9H244l-20-11Z" fill={wall} stroke={trim} strokeWidth="5"/>
       <path d="M318 465h129v48H318Zm677 0h129v48H995Z" fill={home ? '#629595' : '#4e446a'} stroke={home ? '#edce9d' : '#d2a6b8'} strokeWidth="6"/>
       <path d="M382 465v48m677-48v48" stroke={home ? '#edce9d' : '#d2a6b8'} strokeWidth="4"/>
-      {home ? null : <g>
-        <path d="m595 448 252-5 16 12-14 32H597l-14-18Z" fill="#483a5d" stroke="#dfabb8" strokeWidth="3"/>
-        <text x="720" y="474" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="23" letterSpacing="6" fill="#ffe2ba">ARCADE</text>
-      </g>}
       <g className="building-roof">
         <path d="m202 429 145-225 759-17 133 233-23 37-989 14Z" fill={roofShade}/>
         <path d="m203 429 145-225 392-91-14 324Z" fill={roofLight}/>
@@ -54,6 +50,10 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
         <path d="m327 238 406-88 390 75m-826 60 433-84 419 71m-879 64 458-82 451 67m-944 69 491-79 480 65" stroke={roofShade} strokeWidth="3" fill="none" opacity=".55"/>
         <path d="m740 113-14 324" stroke={roofLight} strokeWidth="5" fill="none"/>
       </g>
+      {home ? null : <g>
+        <path d="m595 444 252-5 16 12-14 32H597l-14-18Z" fill="#483a5d" stroke="#dfabb8" strokeWidth="3"/>
+        <text x="720" y="470" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="23" letterSpacing="6" fill="#ffe2ba">ARCADE</text>
+      </g>}
     </g>
     <g className="building-gate">
       <path d="M660 546v-57q60-40 120 0v57Z" fill={home ? '#65443e' : '#3e3552'}/>

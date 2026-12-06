@@ -75,3 +75,5 @@ El CV descargable es el PDF configurado en `profile.cv`. El perfil recoge inform
 
 
 
+
+Las imágenes temporales del sendero están en `public/interests/`. Puedes sustituir `anime.svg`, `travel.svg` y `food.svg` o cambiar sus rutas en `src/world/regions.ts`. El retrato de la casa se configura en `public/portrait-frame.svg`.

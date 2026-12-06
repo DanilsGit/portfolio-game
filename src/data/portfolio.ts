@@ -22,7 +22,7 @@ export const profile = {
 }
 
 export const skills = [
-  { id: 'frontend', title: 'Frontend', summary: 'Interfaces web y móviles, desde editores visuales hasta productos en producción.', technologies: ['Angular', 'React', 'Next.js', 'React Native', 'Tailwind CSS'] },
+  { id: 'frontend', title: 'Frontend', summary: 'Interfaces web y móviles, desde editores visuales hasta productos en producción.', technologies: ['JavaScript', 'TypeScript', 'Angular', 'React', 'Next.js', 'React Native'] },
   { id: 'backend', title: 'Backend', summary: 'Servicios web, autenticación y comunicación en tiempo real.', technologies: ['Spring Boot', 'NestJS', 'Express.js', 'GraphQL', 'WebSockets'] },
   { id: 'database', title: 'Datos', summary: 'Persistencia de aplicaciones y gestión de archivos.', technologies: ['SQL', 'Firebase'] },
   { id: 'ai', title: 'Inteligencia artificial', summary: 'Extracción de datos estructurados de CV para Oxfolio y generación de imágenes para Liryca.', technologies: ['DeepSeek', 'Firebase Genkit'] },
@@ -52,8 +52,11 @@ export const contacts = [
 ]
 
 export const personal = {
-  dog: { title: 'Mi perro salchicha', text: 'Es un salchicha beige. Aquí está acostado en su rincón de la sala.', kind: 'dog' },
+  dog: { title: 'Mi perro', text: 'Mi perro es de color beige y le encanta descansar en su rincón de la sala.', kind: 'dog' },
   cat: { title: 'Mi gata', text: 'Mi gata es negra y tiene el pecho blanco. En la casa de papel la encuentras junto a la ventana.', kind: 'cat' },
   kitchen: { title: 'Mi cocina', text: 'Me gusta cocinar espaguetis y preparar comida de mar.', kind: 'kitchen' },
   interests: { title: 'Mis intereses', text: 'Me gusta el anime, viajar y descubrir comida. El sendero reúne estos intereses junto a espacios para los amigos y el gimnasio.', kind: 'sign' },
+  anime: { title: 'Anime', text: 'Me gusta disfrutar historias de anime y explorar sus mundos y personajes.', kind: 'sign' },
+  travel: { title: 'Viajes', text: 'Me gusta viajar, descubrir lugares y conocer nuevas experiencias.', kind: 'sign' },
+  food: { title: 'Comida', text: 'Me gusta conocer sabores nuevos y cocinar espaguetis y comida de mar.', kind: 'sign' },
 } as const

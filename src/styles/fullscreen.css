@@ -12,6 +12,8 @@
 .route-arrow:disabled { opacity: .4; }
 .hud-button, .quick-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 7px 13px; border: 1px solid #916e5b; border-radius: 7px; background: #fff1d3; color: #453736; box-shadow: 0 3px #6250476b; font: 750 .86rem system-ui, sans-serif; }
 .hud-button:hover:not(:disabled) { background: #fffae9; }
+.hud-button[data-highlight='true'] { outline: 3px solid #fff3c6; outline-offset: 3px; }
+.map-divider { border: 0; border-top: 1px solid #d2bea0; margin: 22px 0; }
 .hud-button:disabled, .quick-button:disabled { opacity: .78; }
 .field-hint { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 6px; border: 1px solid #94755d; background: #fff3d8; color: #4a3a3a; font: 650 .82rem system-ui, sans-serif; box-shadow: 0 2px #62504752; }
 .field-hint svg { color: #9c633f; fill: #f7d78d; }
@@ -36,6 +38,15 @@
 .personal-illustration svg { width: min(100%, 225px); max-height: 155px; }
 .player-lift { width: 74px; height: 113px; }
 .player-back { display: none; }
+.skill-sign { position: absolute; left: 50%; top: 86%; transform: translateX(-50%); width: 158px; padding: 5px 7px; border: 2px solid #f9e9c7; border-radius: 5px; background: #715666; box-shadow: 1px 3px #493f4470; text-align: center; color: #fff5dc; pointer-events: none; }
+.skill-sign strong, .skill-sign span { display: block; }
+.skill-sign strong { font: 700 13px system-ui, sans-serif; }
+.skill-sign span { font: 600 10px/1.25 system-ui, sans-serif; }
+.interest-label { position: absolute; top: 64%; left: 50%; transform: translateX(-50%); color: #61434e; font: 800 15px system-ui, sans-serif; text-transform: uppercase; pointer-events: none; }
+.object-dot { display: none; }
+.world-region[data-active='true'] .object .prop-visual { animation: discovery-pulse 1.7s ease-in-out 2; }
+.world-region[data-active='true'] .object:has(.object-hit:is(:hover, :focus-visible)) .prop-visual { animation: none; }
+@keyframes discovery-pulse { 35% { transform: translateY(-4px) scale(1.045) rotate(-1deg); } }
 .player[data-facing='up'] .player-back { display: inline; }
 .player[data-facing='up'] .player-front { display: none; }
 .building-art { position: absolute; inset: 0; pointer-events: none; }

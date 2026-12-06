@@ -1,7 +1,7 @@
 import { distance, findPath, isWalkable } from './navigation'
 import { WorldCamera } from './camera'
 import type { Facing, PlayerState, Point } from '../types/world'
-import { regionAt, regions, spawn, toWorld, WORLD_HEIGHT } from '../world/regions'
+import { buildingPresence, regionAt, regions, spawn, toWorld, WORLD_HEIGHT } from '../world/regions'
 
 interface EngineEvents {
   frame: (engine: WorldEngine) => void
@@ -65,9 +65,14 @@ export class WorldEngine {
   get locked() { return this.hopping || this.state === 'flying' || this.state === 'landing' || this.state === 'interacting' }
 
   hop(direction: -1 | 1) {
-    const index = this.region + direction
+    const local = { x: this.player.x, y: this.player.y - this.region * WORLD_HEIGHT }
+    const inside = regions[this.region].building && buildingPresence(local) === 'inside'
+    const enter = direction < 0 && regions[this.region].building && !inside
+    const exit = direction > 0 && inside
+    const index = enter || exit ? this.region : this.region + direction
     if (this.paused || this.locked || !regions[index]) return false
-    const destination = toWorld(regions[index].landing, index)
+    const enteringNext = index !== this.region && regions[index].building && direction > 0
+    const destination = toWorld(enter || enteringNext ? { x: 720, y: 480 } : regions[index].landing, index)
     this.cancelMovement()
     this.camera.focus = null
     this.height = 0

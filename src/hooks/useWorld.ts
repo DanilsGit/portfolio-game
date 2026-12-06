@@ -5,7 +5,7 @@ import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 import { buildingPresence, regions, toWorld, WORLD_HEIGHT, worldHeight } from '../world/regions'
 
-export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | Exclude<Action, { type: 'route' }>
+export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | Exclude<Action, { type: 'route' }>
 
 const movementKeys: Record<string, string> = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', shift: 'shift' }
 
@@ -56,10 +56,9 @@ export function useWorld() {
   const step = useCallback((direction: -1 | 1) => {
     const engine = engineRef.current
     if (!engine || panelRef.current) return false
-    const destination = regions[engine.region + direction]
-    if (!destination || !engine.hop(direction)) return false
+    if (!engine.hop(direction)) return false
     setTargetObject(null)
-    setNotice(destination.name)
+    setNotice('')
     return true
   }, [])
 
@@ -236,19 +235,10 @@ export function useWorld() {
     else { setTargetObject(objectKey); setNotice('') }
   }, [openPanel])
 
-  const visit = useCallback((object: InteractiveObject, index: number) => {
-    const engine = engineRef.current
-    const action = object.action
-    if (!engine || engine.locked || action.type === 'route') return
-    closePanel()
-    engine.teleport(toWorld(object.approach, index))
-    openPanel(action)
-  }, [closePanel, openPanel])
-
-  const travel = useCallback((index: number) => {
+  const travel = useCallback((index: number, object?: InteractiveObject) => {
     const engine = engineRef.current
     const curtain = curtainRef.current
-    if (!engine || !curtain || engine.locked || index === engine.region) return
+    if (!engine || !curtain || engine.locked || (index === engine.region && !object)) return
     flightCleanup.current?.()
     setFlying(true)
     setNotice(`En vuelo hacia ${regions[index].name}.`)
@@ -256,13 +246,14 @@ export function useWorld() {
     panelRef.current = null
     engine.setPaused(true)
     engine.stage('flying')
-    const relocate = () => { engine.stage('landing', engine.reduced ? 0 : 170); engine.teleport(toWorld(regions[index].landing, index)) }
+    const relocate = () => { engine.stage('landing', engine.reduced ? 0 : 170); engine.teleport(toWorld(object?.approach ?? regions[index].landing, index)) }
     const finish = () => {
       engine.stage('idle')
       engine.setPaused(false)
       setFlying(false)
       setNotice(`Llegaste a ${regions[index].name}.`)
       viewportRef.current?.focus({ preventScroll: true })
+      if (object && object.action.type !== 'route') openPanel(object.action)
     }
     void import('../effects/flightAnimation').then(({ playFlight }) => {
       if (engineRef.current !== engine) return
@@ -270,7 +261,11 @@ export function useWorld() {
     }).catch(() => {
       if (engineRef.current === engine) { relocate(); finish() }
     })
-  }, [])
+  }, [openPanel])
+
+  const visit = useCallback((object: InteractiveObject, index: number) => {
+    if (object.action.type !== 'route') travel(index, object)
+  }, [travel])
 
   return { shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, region, presence, panel, flying, activating, targetObject, notice, openPanel, closePanel, step, travel, visit, onGroundClick, onObjectClick }
 }
