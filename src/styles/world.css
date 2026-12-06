@@ -1,0 +1,145 @@
+.game-frame { border: 1px solid #867768; border-radius: 13px; background: #f8f0df; box-shadow: 0 5px #c5b69d, 0 9px 19px #6f56461c; }
+.game-viewport { position: relative; height: clamp(410px, calc(100svh - 229px), 950px); overflow: clip; border-radius: 12px 12px 0 0; border-bottom: 1px solid #867768; background: #9bced4; isolation: isolate; }
+.world-input, .world-grain { position: absolute; inset: 0; }
+.world-input { cursor: crosshair; touch-action: manipulation; user-select: none; }
+.world-camera { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.world-region { position: absolute; top: 0; --camera-drift: clamp(-420px, calc(var(--camera-x, 0px) - var(--region-start, 0px)), 420px); }
+.scene-background, .scene-layer { position: absolute; inset: 0; pointer-events: none; }
+.scene-layer { transform: translateX(calc(var(--camera-drift, 0px) * var(--parallax, 0))); }
+.distant-art { transform: translateX(calc(var(--camera-drift, 0px) * .12)); }
+.world-grain { z-index: 1000; pointer-events: none; background: var(--grain) 0 0/145px; opacity: .24; mix-blend-mode: multiply; }
+.sea-waves { animation: sea-swell 6s ease-in-out infinite alternate; }
+@keyframes sea-swell { to { transform: translate(7px, 2px); opacity: .43; } }
+
+.prop { position: absolute; transform: translate(-50%, -100%); }
+.scenery { pointer-events: none; }
+.prop-visual, .prop-visual > svg, .sprite { display: block; width: 100%; height: 100%; }
+.prop-visual { transform-origin: center bottom; filter: drop-shadow(2px 3px 1px #503c3e24); transition: transform .2s ease, filter .2s ease; pointer-events: none; }
+.object { pointer-events: none; }
+.object-hit { position: absolute; inset: 14% 8% 7%; padding: 0; border: 0; background: transparent; pointer-events: auto; }
+.object-hit:focus-visible { outline: 3px dashed #fff2ce; outline-offset: 4px; border-radius: 14px; }
+.object[data-hover='lift']:has(.object-hit:is(:hover, :focus-visible)) .prop-visual { transform: translateY(-4px) scale(1.035) rotate(-1deg); }
+.object[data-hover='glow']:has(.object-hit:is(:hover, :focus-visible)) .prop-visual { transform: translateY(-5px) scale(1.045); filter: drop-shadow(0 0 9px var(--prop-color)); }
+.object-dot { position: absolute; top: 4%; left: 50%; display: grid; place-items: center; transform: translate(-50%, -50%); width: 24px; height: 24px; border-radius: 50%; border: 1px solid #895c50; background: #fff0ca; box-shadow: 0 2px 0 #684c4f48; pointer-events: none; }
+.object-dot i { width: 7px; height: 7px; background: #d67961; border: 1px solid #ad6855; border-radius: 1px; transform: rotate(45deg); }
+.object-house .object-dot { top: 7%; }
+.object-sign .object-dot, .object-direction .object-dot { top: 0; }
+.object-tip { position: absolute; z-index: 1; bottom: 104%; left: 50%; transform: translate(-50%, 5px); opacity: 0; visibility: hidden; pointer-events: none; min-width: max-content; padding: 7px 10px; background: #fff5df; border: 1px solid #957365; border-radius: 6px; box-shadow: 0 3px #533e434d; text-align: center; color: var(--ink); transition: transform .16s ease, opacity .16s ease; }
+.object-tip strong, .object-tip small { display: block; }
+.object-tip strong { font-size: 14px; }
+.object-tip small { color: #65504e; font-size: 12px; }
+.object:hover, .object:focus-within { z-index: 850 !important; }
+.object:has(.object-hit:is(:hover, :focus-visible)) .object-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.object-cabinet .cabinet-screen { transition: fill .18s ease; }
+.object-cabinet:has(.object-hit:is(:hover, :focus-visible)) .cabinet-screen, .object-cabinet[data-activation='true'] .cabinet-screen { fill: #d6b5e9; }
+.object-cabinet[data-activation='true'] .prop-visual { transform: scale(1.05); }
+.rune-ring, .rune-sparks, .magic-particles { opacity: 0; transition: opacity .18s ease; }
+.object-rune:has(.object-hit:is(:hover, :focus-visible)) :is(.rune-ring, .rune-sparks, .magic-particles), .object-rune[data-activation='true'] :is(.rune-ring, .rune-sparks, .magic-particles) { opacity: 1; }
+.object-rune[data-activation='true'] .prop-visual { animation: rune-activate .62s ease-out both; }
+@keyframes rune-activate { 45% { transform: translateY(-14px) scale(1.13); filter: drop-shadow(0 0 14px var(--prop-color)); } }
+.magic-particles { position: absolute; inset: 26% 7% 20%; pointer-events: none; }
+.magic-particles i { position: absolute; display: block; width: 5px; height: 5px; background: var(--prop-color); box-shadow: 0 0 6px var(--prop-color); rotate: 45deg; animation: scatter 1.55s ease-in-out infinite both; }
+.magic-particles i:nth-child(1) { left: 8%; top: 62%; }
+.magic-particles i:nth-child(2) { left: 24%; top: 36%; animation-delay: -.2s; }
+.magic-particles i:nth-child(3) { left: 86%; top: 64%; animation-delay: -.85s; }
+.magic-particles i:nth-child(4) { left: 90%; top: 36%; animation-delay: -.4s; }
+.magic-particles i:nth-child(5) { left: 64%; top: 20%; animation-delay: -1s; }
+.magic-particles i:nth-child(6) { left: 34%; top: 17%; animation-delay: -.7s; }
+@keyframes scatter { from { opacity: 0; translate: 0 9px; } 45% { opacity: 1; } to { opacity: 0; translate: 0 -17px; } }
+.sprite { overflow: hidden; }
+.sprite img { width: 100%; height: 100%; display: block; object-fit: contain; }
+.scene-background .sprite img, .scene-layer .sprite img { object-fit: fill; }
+.sprite-sheet img { max-width: none; width: calc(100% * var(--frames)); object-fit: fill; animation: sprite-frames var(--sprite-duration) steps(var(--frames)) infinite; }
+@keyframes sprite-frames { to { translate: -100% 0; } }
+
+.player { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.player-shadow { position: absolute; width: 43px; height: 14px; border-radius: 50%; background: #54444b54; transform: translate(-50%, -50%); }
+.player-lift { position: absolute; width: 64px; height: 84px; transform: translate(-50%, calc(-100% + 5px + var(--lift, 0px))); }
+.player-art { width: 100%; height: 100%; transform-origin: center bottom; animation: idle-bob 1.9s ease-in-out infinite alternate; filter: drop-shadow(1px 2px #44354642); }
+.player[data-facing='left'] .player-placeholder { transform: scaleX(-1); }
+.player[data-facing='up'] .player-face { display: none; }
+.player:not([data-facing='up']) .player-pack { opacity: 0; }
+.player:is([data-state='walking'], [data-state='running']) .player-art { animation: walk-bob .26s ease-in-out infinite alternate; }
+.player:is([data-state='walking'], [data-state='running']) .player-leg { animation: step .26s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+.player:is([data-state='walking'], [data-state='running']) .player-leg.right { animation-direction: alternate-reverse; }
+.player[data-state='running'] :is(.player-art, .player-leg) { animation-duration: .16s; }
+.player[data-state='flying'] .player-art { animation: none; transform: rotate(-15deg); }
+.player[data-state='interacting'] .player-art { animation: interact-bob .35s ease-in-out both; }
+.player-sprite { position: absolute; inset: 0; }
+.player-sprite:not([data-pose-current]) { display: none; }
+@keyframes idle-bob { to { transform: translateY(-2px); } }
+@keyframes walk-bob { from { transform: translateY(-1px) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
+@keyframes step { from { transform: translateY(1px) rotate(-11deg); } to { transform: translateY(-3px) rotate(12deg); } }
+@keyframes interact-bob { 50% { transform: rotate(-6deg) translateY(-5px); } }
+.ground-marker { pointer-events: none; opacity: 0; position: absolute; z-index: 390; width: 0; height: 0; }
+.ground-marker::before { position: absolute; content: ''; width: 26px; height: 15px; border: 2px solid #fff5d1; border-radius: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 1px #936e54; }
+
+.region-label, .minimap, .field-note { position: absolute; z-index: 1001; background: #fff2d7; border: 1px solid #a48b70; box-shadow: 0 3px #4e4d4940, 1px 4px 13px #33343822; }
+.region-label { top: 22px; left: 22px; padding: 10px 15px 11px 10px; display: flex; align-items: center; gap: 10px; border-radius: 8px; pointer-events: none; }
+.region-label-icon { width: 43px; height: 43px; border: 1px solid #aa805f; border-radius: 6px; display: grid; place-items: center; color: #563c36; }
+.region-label h2 { margin-top: 4px; font: 700 clamp(17px, 2.15vw, 29px)/1 var(--heading); letter-spacing: -.032em; }
+.field-note { bottom: 19px; left: 22px; padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-radius: 6px; font-size: .87rem; font-weight: 650; pointer-events: none; max-width: calc(100% - 44px); }
+.field-note svg { color: #9c633f; fill: #f7d78d; }
+.minimap { top: 21px; right: 22px; border-radius: 10px; display: grid; gap: 7px; padding: 8px; width: clamp(146px, 17vw, 222px); text-align: left; }
+.minimap:hover:not(:disabled) { background: #fff8e6; }
+.minimap-title { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 1px 2px; font-weight: 800; font-size: .84rem; }
+.minimap-title > span { display: flex; align-items: center; gap: 6px; }
+.minimap-title > svg { color: #6e5b5a; }
+.atlas { position: relative; display: block; overflow: hidden; border: 1px solid #687f78; border-radius: 4px; aspect-ratio: 530/285; background: #8cbbc1; }
+.atlas-art { width: 100%; height: 100%; }
+.atlas-player { position: absolute; z-index: 3; left: var(--atlas-x, 21.89%); top: var(--atlas-y, 79.65%); width: 9px; height: 9px; border: 2px solid #fff7e3; border-radius: 50%; background: #de664e; box-shadow: 0 0 0 1px #713f40; transform: translate(-50%, -50%); pointer-events: none; }
+.minimap-command { display: flex; align-items: center; gap: 5px; padding: 0 2px 1px; font: 700 10px var(--mono); color: #6b5147; text-transform: uppercase; letter-spacing: .035em; }
+.minimap-command kbd { margin-left: auto; min-width: 21px; }
+kbd { display: inline-flex; align-items: center; justify-content: center; min-height: 20px; min-width: 20px; padding: 1px 4px; font: 700 11px var(--mono); border: 1px solid #baab96; border-radius: 4px; background: #fff9ec; color: #5e5148; box-shadow: 0 1px #c5b59e; }
+.control-strip { display: flex; justify-content: space-between; align-items: center; min-height: 59px; gap: 12px; padding: 7px 16px; color: #584d46; }
+.control-hints, .control-hints > span { display: flex; align-items: center; gap: 8px; }
+.control-hints { gap: 20px; font-size: .83rem; }
+.control-hints .key-controls kbd { margin-inline-end: 3px; }
+.world-map-shortcut { color: #594747; font-size: .84rem; white-space: nowrap; }
+.world-map-shortcut > svg:last-child { margin-left: 2px; }
+
+.flight-curtain { position: absolute; z-index: 1100; inset: 0; visibility: hidden; opacity: 0; overflow: hidden; pointer-events: none; }
+.flight-cloud { position: absolute; inset-inline: -5%; height: 58%; background: #fff6df; box-shadow: 0 0 28px #fff8e5; }
+.flight-cloud::after { position: absolute; inset-inline: 0; height: 88px; content: ''; background: radial-gradient(ellipse at center, #fff6df 66%, transparent 68%) 0 0 / 149px 88px repeat-x; }
+.flight-cloud-top { top: -2%; }
+.flight-cloud-top::after { bottom: -43px; }
+.flight-cloud-bottom { bottom: -2%; background-color: #f4ebd4; }
+.flight-cloud-bottom::after { top: -43px; background-image: radial-gradient(ellipse at center, #f4ebd4 66%, transparent 68%); }
+.flight-message { display: flex; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); gap: 10px; align-items: center; padding: 10px 14px; font: 700 23px var(--heading); border: 1px solid #a79176; border-radius: 8px; color: #78524e; background: #fff9e9; }
+
+@media (max-width: 890px) {
+  .control-hints { gap: 14px; }
+  .control-hints .optional-control:last-child { display: none; }
+}
+@media (max-width: 720px) {
+  .control-hints .optional-control { display: none; }
+  .minimap { right: 12px; top: 12px; }
+  .region-label { left: 12px; top: 12px; }
+  .field-note { left: 12px; bottom: 13px; }
+}
+@media (max-width: 550px) {
+  .game-viewport { height: clamp(380px, calc(100svh - 176px), 720px); }
+  .region-label { max-width: calc(100% - 142px); padding: 7px; gap: 6px; }
+  .region-label-icon { width: 29px; height: 29px; flex: none; }
+  .region-label-icon svg { width: 17px; height: 17px; }
+  .region-label .eyebrow { font-size: 8px; }
+  .region-label h2 { font-size: 17px; }
+  .minimap { width: 110px; padding: 5px; gap: 4px; }
+  .minimap-title { font-size: .61rem; padding: 0; }
+  .minimap-title > span { gap: 3px; }
+  .minimap-title svg { width: 10px; height: 10px; }
+  .minimap-command { font-size: 8px; padding: 1px 0 0; }
+  .minimap-command svg { width: 11px; height: 11px; }
+  .minimap-command kbd { display: none; }
+  .field-note { font-size: .75rem; padding: 6px 8px; max-width: calc(100% - 24px); }
+  .control-strip { min-height: 46px; padding: 3px 8px; gap: 5px; }
+  .control-hints, .world-map-shortcut { font-size: .73rem; }
+  .control-hints .key-controls, .world-map-shortcut > svg:last-child { display: none; }
+}
+@media (hover: none) {
+  .object[data-targeted='true'] .object-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .object-rune[data-targeted='true'] :is(.rune-ring, .rune-sparks, .magic-particles) { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-layer, .distant-art { transform: none; }
+}

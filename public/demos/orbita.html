@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Órbita de papel</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #29263f; color: #fff0d0; font: 14px system-ui, sans-serif }
+    main { width: min(100%, 720px); min-height: max(290px, 100svh); margin: auto; padding: 12px 15px; display: grid; grid-template-rows: auto minmax(172px, 1fr) auto; gap: 7px }
+    header, footer { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+    h1, p { margin: 0 }
+    h1 { font: 700 clamp(19px, 5vw, 29px) Georgia, serif }
+    p { color: #e0cbe5 }
+    .sky { position: relative; min-height: 172px; border: 1px solid #9a83b0; border-radius: 6px; overflow: hidden; background: #393453 }
+    .sky > svg { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none }
+    .stars { position: absolute; inset: 0 }
+    button { cursor: pointer; font: inherit; color: inherit }
+    button:focus-visible { outline: 2px solid #fff0d0; outline-offset: 2px }
+    .star { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid #b497b1; border-radius: 50%; transform: translate(-50%, -50%); background: #54466d; color: #ffe2a2 }
+    .star:hover { background: #70577a }
+    .star[data-collected] { background: #f2bd83; color: #4a3652; border-color: #ffe2ad }
+    .star svg { width: 18px; height: 18px; fill: currentColor }
+    #reset { padding: 4px 8px; border: 1px solid #9a83b0; border-radius: 4px; background: #423951 }
+    .orbit { stroke: #a18db3 }
+    [data-complete] .orbit { stroke: #ffe2a2; stroke-dasharray: none }
+  </style>
+</head>
+<body>
+  <main>
+    <header><h1>Órbita de papel</h1><strong id="score" aria-live="polite">0 / 5 estrellas</strong></header>
+    <div class="sky" aria-label="Constelación">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 81 28 71 51 89l31-19 18 6v24H0Z" fill="#514267"/>
+        <path d="M0 92 27 81l31 16 30-13 12 7v9H0Z" fill="#665173"/>
+        <path class="orbit" d="m13 65 20-28 19 22 18-34 16 25" fill="none" stroke-dasharray="1.2 1.4" vector-effect="non-scaling-stroke"/>
+        <g fill="#f3d2b6" opacity=".63"><circle cx="8" cy="20" r=".35"/><circle cx="25" cy="61" r=".35"/><circle cx="40" cy="14" r=".45"/><circle cx="56" cy="26" r=".33"/><circle cx="82" cy="11" r=".4"/><circle cx="97" cy="57" r=".42"/><circle cx="65" cy="70" r=".37"/></g>
+      </svg>
+      <div class="stars"></div>
+    </div>
+    <footer><p id="instruction">Recoge las cinco estrellas de la constelación.</p><button id="reset" type="button">Reiniciar</button></footer>
+  </main>
+  <script type="module">
+    const stars = document.querySelector('.stars')
+    const sky = document.querySelector('.sky')
+    const score = document.querySelector('#score')
+    const instruction = document.querySelector('#instruction')
+    const positions = [[13, 65], [33, 37], [52, 59], [70, 25], [86, 50]]
+    const starShape = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/></svg>'
+    const buttons = positions.map(([x, y], index) => {
+      const star = document.createElement('button')
+      star.type = 'button'
+      star.className = 'star'
+      star.setAttribute('aria-label', `Estrella ${index + 1}`)
+      star.setAttribute('aria-pressed', 'false')
+      star.style.setProperty('--x', `${x}%`)
+      star.style.setProperty('--y', `${y}%`)
+      star.innerHTML = starShape
+      star.addEventListener('click', () => {
+        star.dataset.collected = ''
+        star.setAttribute('aria-pressed', 'true')
+        const collected = buttons.filter(button => 'collected' in button.dataset).length
+        score.textContent = `${collected} / ${positions.length} estrellas`
+        if (collected === positions.length) {
+          sky.dataset.complete = ''
+          instruction.textContent = '¡Constelación completa!'
+        }
+      })
+      stars.append(star)
+      return star
+    })
+    document.querySelector('#reset').addEventListener('click', () => {
+      for (const star of buttons) {
+        delete star.dataset.collected
+        star.setAttribute('aria-pressed', 'false')
+      }
+      delete sky.dataset.complete
+      score.textContent = `0 / ${positions.length} estrellas`
+      instruction.textContent = 'Recoge las cinco estrellas de la constelación.'
+      buttons[0].focus()
+    })
+  </script>
+</body>
+</html>
