@@ -123,7 +123,7 @@ const en: Record<string, string> = {
   'Órbita de papel': 'Paper Orbit',
   'Aplicación móvil de música que combina reproducción, listas personalizadas y una red social para descubrir y compartir música.': 'A mobile music app combining playback, custom playlists and a social network to discover and share music.',
   'Juego de estrategia de tablero en Python para enfrentarse a una IA que evalúa jugadas posibles mediante un árbol de juego.': 'A Python board strategy game where you face an AI that evaluates possible moves through a game tree.',
-  'Hay una demo interactiva planeada para el futuro.': 'An interactive demo is planned for the future.',
+  'La demo interactiva está disponible para jugar contra la IA.': 'The interactive demo is available to play against the AI.',
   'Pantallas de bienvenida, inicio de sesión y registro de Liryca': 'Liryca welcome, sign-in and registration screens',
   'Publicaciones e interacciones de la comunidad de Liryca': 'Liryca community posts and interactions',
   'Perfiles de usuario y artista en Liryca': 'User and artist profiles in Liryca',

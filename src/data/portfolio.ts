@@ -62,7 +62,7 @@ export const projects: Project[] = [
     { src: local('projects/liryca/social.png'), alt: 'Publicaciones e interacciones de la comunidad de Liryca' },
     { src: local('projects/liryca/profiles.png'), alt: 'Perfiles de usuario y artista en Liryca' },
   ] },
-  { cover: local('projects/arimaa/board.png'), id: 'arimaa', demoComingSoon: true, title: 'Arimaa AI', description: 'Juego de estrategia de tablero en Python para enfrentarse a una IA que evalúa jugadas posibles mediante un árbol de juego.', technologies: ['Python', 'Pygame', 'NumPy', 'Minimax'], note: 'Hay una demo interactiva planeada para el futuro.', repository: 'https://github.com/DanilsGit/Arimaa-ai', screenshots: [
+  { cover: local('projects/arimaa/board.png'), id: 'arimaa', demo: 'https://arimaa.danmarquez.dev/', title: 'Arimaa AI', description: 'Juego de estrategia de tablero en Python para enfrentarse a una IA que evalúa jugadas posibles mediante un árbol de juego.', technologies: ['Python', 'Pygame', 'NumPy', 'Minimax'], note: 'La demo interactiva está disponible para jugar contra la IA.', repository: 'https://github.com/DanilsGit/Arimaa-ai', screenshots: [
     { src: local('projects/arimaa/board.png'), alt: 'Tablero inicial de Arimaa con las piezas y las cuatro casillas trampa' },
     { src: local('projects/arimaa/ai-turn.png'), alt: 'Mensaje mientras la inteligencia artificial calcula su turno' },
     { src: local('projects/arimaa/push-pull.png'), alt: 'Casillas rojas para empujar y azules para jalar una pieza rival' },
