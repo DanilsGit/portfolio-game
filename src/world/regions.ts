@@ -89,7 +89,7 @@ const maps: Region[] = [
     path: [], walkable: [islandGround], obstacles: [],
     objects: [
       ...skills.map((skill, i) => object(scenery(skill.id, 'garden', skillPositions[i][0], skillPositions[i][1], 135, 130, ['#c86165', '#af736f', '#cc835f', '#a6749f', '#c76b78', '#ad8263'][i], skill.id), skill.title, 'Ver tecnologías', { type: 'skill', id: skill.id }, 35)),
-      object(scenery('cv-newspaper', 'newspaper', 475, 795, 145, 103), 'Descargar CV', 'Descarga mi CV', { type: 'download-cv' }, 25),
+      object(scenery('cv-newspaper', 'newspaper', 990, 795, 145, 103), 'Descargar CV', 'Descarga mi CV', { type: 'download-cv' }, 25),
       ...experiences.map((experience, i) => object({ ...scenery(experience.id, 'station', experiencePositions[i][0], experiencePositions[i][1], 205, 160, ['#ba775b', '#a8746b', '#8b8662'][i]), screen: experience.image }, experience.company, 'Ver experiencia', { type: 'experience', id: experience.id }, 35)),
     ],
     props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
@@ -193,7 +193,7 @@ const mobileRegions = desktopRegions.map(region => {
   if (region.id === 'village') return {
     ...region,
     objects: region.objects.map(item => {
-      const x = item.action.type === 'download-cv' ? 570 : item.action.type === 'experience' ? 850 : item.at.x < 500 ? 515 : 625
+      const x = item.action.type === 'download-cv' ? 850 : item.action.type === 'experience' ? 850 : item.at.x < 500 ? 515 : 625
       return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'download-cv' ? [140, 100] as const : item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
     }),
   }
