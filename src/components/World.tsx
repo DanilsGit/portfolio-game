@@ -1,6 +1,7 @@
 ﻿import { memo, type CSSProperties, type MouseEvent, type RefObject } from 'react'
 import { PropArt } from '../assets/PropArt'
 import { SceneArt } from '../assets/SceneArt'
+import { CampArt } from '../assets/CampArt'
 import { BuildingArt } from '../assets/RoomArt'
 import { Player } from '../characters/Player'
 import type { InteractiveObject as ObjectDefinition, Region, Scenery } from '../types/world'
@@ -67,6 +68,7 @@ const WorldRegion = memo(function WorldRegion({ region, index, enabled, presence
   return <div className="world-region" style={{ top: start, width: REGION_WIDTH, height: regions[index].height, '--region-depth': start, '--building-front': region.building === 'home' ? 525 : 1050, '--region-height': regions[index].height, '--region-start': `${start}px` } as CSSProperties} data-region={region.id} data-active={enabled} data-building-presence={region.building ? presence : undefined}>
     <div className="scene-background"><Sprite graphic={region.background} fallback={<SceneArt region={region} index={index}/>}/></div>
     {region.layers?.map((layer, layerIndex) => <div key={layerIndex} className="scene-layer" style={{ zIndex: layer.foreground ? 900 : 1, '--parallax': layer.parallax ?? 0 } as CSSProperties}><Sprite graphic={layer.graphic}/></div>)}
+    {region.id === 'arcade' ? <CampArt/> : null}
     {region.building ? <BuildingArt kind={region.building} layer="floor"/> : null}
     {region.props.filter(prop => !region.building || buildingPresence(prop.at, region.building) !== 'inside').map(prop => <div className={`prop scenery scenery-${prop.kind}`} style={propStyle(prop, index)} key={prop.id}><div className="prop-visual"><Sprite graphic={prop.graphic} fallback={<PropArt {...prop} detail={language === 'en' ? englishSigns[prop.detail ?? ''] ?? prop.detail : prop.detail}/>}/></div></div>)}
     {region.objects.filter(object => !region.building || presence === 'inside' || buildingPresence(object.approach, region.building) !== 'inside').map(object => <InteractiveObject key={object.id} object={object} index={index} enabled={enabled} activating={activating === `${index}-${object.id}`} targeted={targetObject === `${index}-${object.id}`} nearby={nearbyObject === `${index}-${object.id}`} onChoose={onChoose}/>)}

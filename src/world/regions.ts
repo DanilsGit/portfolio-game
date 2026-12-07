@@ -95,11 +95,11 @@ const maps: Region[] = [
     props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
   },
   {
-    id: 'arcade', name: 'Invernadero de proyectos', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
-    description: 'Un invernadero de ideas y proyectos entre los árboles.', landing: { x: 720, y: 1120 }, building: 'arcade',
+    id: 'arcade', name: 'Campamento de inventos', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
+    description: 'Explora mis proyectos en un campamento de inventos entre los árboles.', landing: { x: 720, y: 1120 },
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
     walkable: [islandGround, buildingFloor, buildingEntry],
-    obstacles: [...buildingWalls, ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
+    obstacles: projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56)),
     objects: [...projects].sort((a, b) => Number(Boolean(b.demo)) - Number(Boolean(a.demo)) || Number(Boolean(b.demoComingSoon)) - Number(Boolean(a.demoComingSoon))).map((project, i) => object({ ...scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 180, 215, ['#8ca9e9', '#e47b88', '#8ec9bc', '#cfa0e2', '#dba776', '#e5bb68'][i], project.title.toUpperCase()), screen: project.cover }, project.title, 'Ver proyecto', { type: 'project', id: project.id })),
     props: [scenery('a-west', 'palm', 125, 470, 145, 195), scenery('a-east', 'palm', 1320, 480, 145, 195), scenery('a-flowers', 'flowers', 215, 625, 80, 42, '#e99a89'), scenery('a-rock', 'rock', 1230, 650, 80, 48)],
   },
@@ -171,13 +171,13 @@ const desktopRegions = orderedMaps.map((region, index) => {
   return {
     ...region,
     height: heights[index],
-    landing: region.building === 'home' ? scalePoint(region.landing, .5) : region.building ? region.landing : scalePoint(region.landing, factor),
+    landing: region.id === 'arcade' ? region.landing : region.building === 'home' ? scalePoint(region.landing, .5) : region.building ? region.landing : scalePoint(region.landing, factor),
     props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, sceneryFactor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, sceneryFactor) }))],
-    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .5 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .5 : objectFactor) : undefined })),
+    objects: region.objects.map(item => region.id === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .5 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .5 : objectFactor) : undefined })),
     transit,
     path: [],
     walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building === 'home' ? polygon.map(point => scalePoint(point, .5)) : region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
-    obstacles: region.building === 'home' ? region.obstacles.map(polygon => polygon.map(point => scalePoint(point, .6))) : region.building ? region.obstacles : region.obstacles.map(scalePolygon),
+    obstacles: region.id === 'arcade' ? region.obstacles : region.building === 'home' ? region.obstacles.map(polygon => polygon.map(point => scalePoint(point, .6))) : region.building ? region.obstacles : region.obstacles.map(scalePolygon),
   }
 })
 
@@ -207,7 +207,7 @@ const mobileRegions = desktopRegions.map(region => {
       const x = index % 2 ? 850 : 590
       return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, cameraFocus: item.cameraFocus ? { ...item.cameraFocus, x } : undefined, size: [150, 180] as const }
     })
-    return { ...region, objects, obstacles: [...buildingWalls, ...objects.map(item => rectangle(item.at.x - 32, item.at.y - 60, 64, 56))] }
+    return { ...region, objects, obstacles: objects.map(item => rectangle(item.at.x - 32, item.at.y - 60, 64, 56)) }
   }
   if (region.id === 'shrine') {
     const objects = region.objects.map((item, index) => {
