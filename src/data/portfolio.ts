@@ -1,3 +1,6 @@
+import catTree from '../assets/photos/cat-tree.jpg'
+import catHome from '../assets/photos/cat-home.jpg'
+
 ﻿export interface Project {
   id: string
   title: string
@@ -78,7 +81,7 @@ export const contacts = [
 
 export const personal = {
   dog: { image: local('memories/27.jpg'), title: 'Mi perro', text: 'Mi perro es de color beige y le encanta descansar en su rincón de la sala.', kind: 'dog' },
-  cat: { title: 'Mi gata', text: 'Mi gata es negra con el pecho blanco y le gusta explorar los árboles.', kind: 'cat', images: [local('memories/cat-tree.jpg'), local('memories/cat-home.jpg')] },
+  cat: { title: 'Mi gata', text: 'Mi gata es negra con el pecho blanco y le gusta explorar los árboles.', kind: 'cat', images: [catTree, catHome] },
   kitchen: { title: 'Mi cocina', text: 'Me gusta cocinar en general: desde empanadas hasta espaguetis y comida de mar.', kind: 'kitchen', image: local('memories/01.jpg') },
   interests: { title: 'Mis intereses', text: 'Me gusta el anime, viajar y descubrir comida. El sendero reúne estos intereses junto a espacios para los amigos y el gimnasio.', kind: 'sign' },
   friends: { title: 'Amigos', text: 'Momentos compartidos con amigos y personas importantes.', kind: 'sign', photos: [3, 9, 14, 20] },
