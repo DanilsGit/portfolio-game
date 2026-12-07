@@ -1,8 +1,7 @@
 ﻿.fullscreen-game { position: fixed; inset: 0; isolation: isolate; }
 .fullscreen-game .game-viewport { width: 100%; height: 100%; border: 0; border-radius: 0; outline: none; }
-.game-tools, .field-tools { position: absolute; z-index: 1001; display: flex; gap: 9px; }
+.game-tools { position: absolute; z-index: 1001; display: flex; gap: 9px; }
 .game-tools { top: max(17px, env(safe-area-inset-top)); left: max(19px, env(safe-area-inset-left)); }
-.field-tools { bottom: max(20px, env(safe-area-inset-bottom)); left: max(19px, env(safe-area-inset-left)); flex-direction: column; align-items: flex-start; max-width: calc(100% - 38px); pointer-events: none; }
 .route-tools { position: absolute; z-index: 1001; right: max(19px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; gap: 6px; align-items: center; background: #fff1d3; color: #594440; padding: 5px; border: 1px solid #916e5b; border-radius: 7px; box-shadow: 0 3px #6250476b; }
 .route-wheel { display: flex; align-items: center; gap: 5px; padding: 0 5px; font-weight: 750; font-size: .8rem; }
 .route-touch { display: none; }
@@ -15,8 +14,6 @@
 .hud-button[data-highlight='true'] { outline: 3px solid #fff3c6; outline-offset: 3px; }
 .map-divider { border: 0; border-top: 1px solid #d2bea0; margin: 22px 0; }
 .hud-button:disabled, .quick-button:disabled { opacity: .78; }
-.field-hint { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 6px; border: 1px solid #94755d; background: #fff3d8; color: #4a3a3a; font: 650 .82rem system-ui, sans-serif; box-shadow: 0 2px #62504752; }
-.field-hint svg { color: #9c633f; fill: #f7d78d; }
 .quick-button { pointer-events: auto; min-height: 51px; padding-inline: 13px; background: #f2b777; color: #45312d; font: 700 1.12rem var(--heading); }
 .quick-button:hover { background: #ffd29c; }
 .quick-button[data-highlight='true'] { outline: 3px solid #fff3c6; outline-offset: 4px; box-shadow: 0 0 0 7px #74554d66; animation: show-scroll .75s ease-out; }
@@ -74,7 +71,6 @@
 
 @media (max-width: 500px) {
   .game-tools { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); gap: 6px; }
-  .field-tools { left: max(10px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); max-width: calc(100% - 20px); }
   .route-tools { right: max(10px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
   .route-wheel { padding: 0 2px; font-size: .72rem; }
   .route-wheel > svg { display: none; }

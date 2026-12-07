@@ -35,7 +35,6 @@ function App() {
     try { localStorage.setItem('paper-language', language) } catch { /* Storage can be unavailable. */ }
   }, [language])
   const t = (value: string) => translate(language, value)
-  const region = regions[active]
   const busy = flying || Boolean(activating)
   const dismiss = () => {
     closePanel()
@@ -56,9 +55,6 @@ function App() {
         <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'theme' })}><Icon name="star" size={17}/> {language === 'en' ? 'Theme' : 'Tema'}</button>
         <button ref={mapRef} className="hud-button" type="button" data-highlight={highlight} disabled={busy} onClick={openMap}><Icon name="map" size={19}/> {t('Mapa')}</button>
       </nav>
-      <div className="field-tools">
-        <p className="field-hint"><Icon name="star" size={16}/>{presence === 'inside' ? (region.building === 'home' ? (language === 'en' ? 'Explore the house and meet my pets.' : 'Explora la casa y saluda a mis mascotas.') : (language === 'en' ? 'Explore the arcade machines.' : 'Explora las máquinas arcade.')) : t(region.description)}</p>
-      </div>
       <nav className="route-tools" aria-label={language === 'en' ? 'Journey stops' : 'Paradas del recorrido'}>
         <span className="route-wheel"><Icon name="mouse" size={17}/> <span className="route-desktop">Scroll</span><span className="route-touch">{t('Desliza')}</span></span>
         <button className="hud-button route-arrow" type="button" aria-label={t('Parada anterior')} disabled={busy || (active === 0 && presence === 'inside')} onClick={() => step(-1)}><Icon name="arrow" size={18}/></button>
