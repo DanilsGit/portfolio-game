@@ -45,7 +45,7 @@ const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
   object({ ...scenery('about', 'sign', 450, 820, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
   object({ ...scenery('dog', 'dog', 450, 400, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
-  object({ ...scenery('cat', 'cat', 900, 1500, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat/tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
+  object({ ...scenery('cat', 'cat', 900, 1500, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat-tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
   { ...object(scenery('kitchen', 'kitchen', 990, 820, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26), hitArea: { x: 0, y: -20, width: 290, height: 125 } },
 ]
 

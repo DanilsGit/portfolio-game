@@ -1,7 +1,6 @@
 ﻿import { useRef, useState, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { contacts, experiences, personal, profile, projects, skills, type Project } from '../data/portfolio'
-import { PropArt } from '../assets/PropArt'
 import type { Panel } from '../hooks/useWorld'
 import { Icon } from './Icon'
 import { translate, useLanguage } from '../data/language'
@@ -92,7 +91,7 @@ export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map
   if (panel.type === 'personal') {
     const item = personal[panel.id]
     return <div className="dialog-content">
-      {'image' in item ? <img className={panel.id === 'kitchen' ? 'kitchen-dialog-photo' : 'profile-photo'} src={item.image} alt={t(item.title)}/> : item.kind !== 'sign' ? <div className="personal-illustration" role="img" aria-label={t(item.title)}><PropArt kind={item.kind}/></div> : null}
+      {'image' in item ? <img className={panel.id === 'kitchen' ? 'kitchen-dialog-photo' : 'profile-photo'} src={item.image} alt={t(item.title)}/> : null}
       <p>{t(item.text)}</p>
       {'images' in item ? <div className="memory-gallery">{item.images.map((src, index) => <button key={src} type="button" onClick={() => setSelectedImage(src)} aria-label={t(item.title) + ' ' + (index + 1)}><img src={src} alt="" loading="lazy" decoding="async"/></button>)}</div> : null}
       {'photos' in item ? <MemoryGallery key={panel.id} title={t(item.title)} photos={item.photos} onSelect={setSelectedImage}/> : null}
