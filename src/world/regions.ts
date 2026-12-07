@@ -56,8 +56,8 @@ export function buildingPresence(local: Point): 'inside' | 'near' | 'outside' {
 
 const maps: Region[] = [
   {
-    id: 'island', name: 'Isla de bienvenida', section: 'Inicio', theme: 'island', color: '#f3a45f', map: { x: 116, y: 227 },
-    description: 'Camina por la puerta de la casa o cruza el puente hacia el sendero.', landing: { x: 720, y: 626 }, building: 'home',
+    id: 'island', name: 'Claro de bienvenida', section: 'Inicio', theme: 'island', color: '#f3a45f', map: { x: 116, y: 227 },
+    description: 'Explora la casa y sigue el sendero del bosque.', landing: { x: 720, y: 626 }, building: 'home',
     path: points([[92, 612], [240, 595], [466, 599], [720, 626], [960, 615], [1162, 602], [1245, 511], [1440, 511]]),
     walkable: [coast, buildingFloor, buildingEntry, rectangle(924, 559, 360, 75), rectangle(1202, 491, 83, 114), rectangle(1170, 479, 270, 64)],
     obstacles: [...buildingWalls, rectangle(283, 328, 169, 87), rectangle(920, 288, 200, 78), rectangle(887, 444, 162, 49)],
@@ -94,8 +94,8 @@ const maps: Region[] = [
     props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
   },
   {
-    id: 'arcade', name: 'Arcade', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
-    description: 'Camina por la puerta para entrar al arcade tropical.', landing: { x: 720, y: 626 }, building: 'arcade',
+    id: 'arcade', name: 'Arcade del bosque', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
+    description: 'Una antigua sala arcade descansa entre los árboles.', landing: { x: 720, y: 626 }, building: 'arcade',
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
     walkable: [islandGround, buildingFloor, buildingEntry],
     obstacles: [...buildingWalls, ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
@@ -138,6 +138,18 @@ function transitAreas(path: readonly Point[]) {
 
 const orderedMaps = [maps[0], maps[2], maps[3], maps[1], maps[4]]
 
+function woodlandScenery(regionId: string) {
+  const trees = [[72, 245], [158, 420], [70, 660], [1370, 235], [1275, 420], [1380, 650]] as const
+  const shrubs = [[55, 340], [190, 570], [280, 690], [1380, 330], [1240, 570], [1150, 695]] as const
+  return [
+    ...trees.map(([x, y], i) => scenery('forest-tree-' + i, i % 3 === 0 ? 'pine' : 'tree', x, y, 155 + i % 2 * 35, 210 + i % 2 * 35, regionId === 'shrine' ? '#5d6c64' : i % 2 ? '#668e60' : '#527a55')),
+    ...shrubs.map(([x, y], i) => scenery('forest-bush-' + i, 'bush', x, y, 115, 72, regionId === 'shrine' ? '#627361' : undefined)),
+    scenery('forest-mushrooms-a', 'mushrooms', 285, 480, 63, 55),
+    scenery('forest-mushrooms-b', 'mushrooms', 1160, 610, 54, 48),
+    scenery('forest-stump', 'stump', 195, 680, 80, 58),
+  ]
+}
+
 const heights = [720, 900, 1008, 1224, 720] as const
 export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
 const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
@@ -150,11 +162,11 @@ const desktopRegions = orderedMaps.map((region, index) => {
     ...region,
     height: heights[index],
     landing: region.building ? region.landing : scalePoint(region.landing, factor),
-    props: region.props.map(prop => ({ ...prop, at: scalePoint(prop.at, factor) })),
+    props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, factor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, factor) }))],
     objects: region.objects.map(item => region.building ? item : ({ ...item, at: scalePoint(item.at, factor), approach: scalePoint(item.approach, factor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, factor) : undefined })),
     transit,
     path: [],
-    walkable: [...region.walkable.map((polygon, i) => region.building && i > 0 ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
+    walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
     obstacles: region.building ? region.obstacles : region.obstacles.map(scalePolygon),
   }
 })

@@ -1,48 +1,40 @@
-﻿import type { Point, Region } from '../types/world'
+﻿import type { Region } from '../types/world'
 import { REGION_WIDTH, TRANSIT_WIDTH, WORLD_HEIGHT, regions } from '../world/regions'
 
-const islandColors = {
-  island: { land: '#a8bd77', rim: '#e9cf99', shadow: '#718f75' },
-  village: { land: '#b7bf87', rim: '#ebd4a6', shadow: '#899d7c' },
-  trail: { land: '#b6bd83', rim: '#e9d2a2', shadow: '#81977c' },
-  arcade: { land: '#b5bb84', rim: '#e6cfa1', shadow: '#82967a' },
-  shrine: { land: '#817b94', rim: '#b4a0a4', shadow: '#646c82' },
-}
-
-function roundedCoast(points: readonly Point[]) {
-  const mid = (a: Point, b: Point) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
-  const start = mid(points[points.length - 1], points[0])
-  return `M ${start.x} ${start.y} ` + points.map((point, i) => {
-    const next = mid(point, points[(i + 1) % points.length])
-    return `Q ${point.x} ${point.y} ${next.x} ${next.y}`
-  }).join(' ') + ' Z'
-}
+// A shared ground color at both ends keeps neighboring clearings seamless.
+const forestFloor = '#8fa778'
+const grass = Array.from({ length: 70 }, (_, i) => ({
+  x: 35 + ((i * 271 + 83) % 1360),
+  y: 22 + ((i * 179 + 47) % 680),
+  size: 0.65 + (i % 4) * 0.18,
+  light: i % 5 === 0,
+}))
 
 export function SceneArt({ region, index }: { region: Region; index: number }) {
-  const palette = islandColors[region.theme]
-  const coast = roundedCoast(region.walkable[0])
   const height = regions[index].height
   const factor = height / WORLD_HEIGHT
-  const ritual = region.theme === 'shrine'
+  const shrine = region.theme === 'shrine'
   return <svg className="scene-art" width={REGION_WIDTH} height={height} viewBox={`0 0 ${REGION_WIDTH} ${height}`} aria-hidden="true">
     <defs>
-      <linearGradient id="ritual-arrival" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#85c5ca"/><stop offset=".32" stopColor="#514d6e"/><stop offset="1" stopColor="#282339"/></linearGradient>
-      <radialGradient id="ritual-glow"><stop stopColor="#bd98e1" stopOpacity=".55"/><stop offset="1" stopColor="#6b4d87" stopOpacity="0"/></radialGradient>
+      <linearGradient id="forest-to-shrine" x1="0" y1="0" x2="0" y2="1"><stop stopColor={forestFloor}/><stop offset=".42" stopColor="#59685c"/><stop offset="1" stopColor="#343c3e"/></linearGradient>
+      <radialGradient id="forest-magic"><stop stopColor="#af92cf" stopOpacity=".42"/><stop offset="1" stopColor="#665875" stopOpacity="0"/></radialGradient>
     </defs>
-    <rect width="1440" height={height} fill={ritual ? 'url(#ritual-arrival)' : '#85c5ca'}/>
-    {!ritual ? <g fill="none" stroke="#cbe6d8" strokeWidth="3" strokeLinecap="round" opacity=".55">
-      {[70, 270, 470, 670].map(baseY => baseY * factor).map((y, i) => <g key={y}><path d={`M45 ${y}q30 6 65 0m-20 13q22 4 43 0`}/><path d={`M${1240 + (i % 2) * 50} ${y + 40}q35 6 72 0m-20 14q17 3 34 0`}/></g>)}
-    </g> : <ellipse cx="720" cy="440" rx="720" ry="400" fill="url(#ritual-glow)"/>}
-    {!ritual ? <g><path d={coast} fill={palette.shadow} transform="translate(0 18)"/><path d={coast} fill={palette.land} stroke={palette.rim} strokeWidth="23" strokeLinejoin="round"/><path d={coast} fill="none" stroke="#f4e5bd" strokeWidth="4" opacity=".8"/></g> : null}
-    {ritual ? <g fill="none" stroke="#d5b8ee" opacity=".52"><circle cx="720" cy="425" r="270" strokeWidth="4" strokeDasharray="5 18"/><circle cx="720" cy="425" r="205" strokeWidth="3"/><circle cx="720" cy="425" r="155" strokeWidth="2" strokeDasharray="15 12"/><path d="M465 425h510M720 175v500m-180-430 360 360m0-360L540 605" strokeWidth="2"/></g> : <g fill="#e8d8a5" opacity=".25"><ellipse cx="360" cy="350" rx="110" ry="25"/><ellipse cx="1090" cy="480" rx="95" ry="22"/></g>}
+    <rect width={REGION_WIDTH} height={height} fill={shrine ? 'url(#forest-to-shrine)' : forestFloor}/>
+    {!shrine ? <g fill="#a7b88b" opacity=".37">
+      <path d={`M0 ${height * .21} Q280 ${height * .13} 520 ${height * .24}T1020 ${height * .21}T1440 ${height * .19}v${height * .16}Q1180 ${height * .31} 970 ${height * .36}T470 ${height * .34}T0 ${height * .39}Z`}/>
+      <path d={`M0 ${height * .72} Q250 ${height * .62} 430 ${height * .72}T930 ${height * .71}T1440 ${height * .7}v${height * .12}Q1120 ${height * .76} 900 ${height * .83}T400 ${height * .8}T0 ${height * .84}Z`}/>
+    </g> : <ellipse cx="720" cy="440" rx="720" ry="400" fill="url(#forest-magic)"/>}
+    <g opacity={shrine ? '.25' : '.46'}>{grass.map((tuft, i) => <g key={i} transform={`translate(${tuft.x} ${tuft.y * factor}) scale(${tuft.size})`} fill="none" stroke={tuft.light ? '#d6c995' : '#607f5a'} strokeWidth="2" strokeLinecap="round"><path d="M-8 3q2-7 5-8m3 9q-1-8 2-12m2 12q1-6 6-9"/>{i % 4 === 0 ? <circle cx="10" cy="-4" r="2" fill="#dfc67c" stroke="none"/> : null}</g>)}</g>
     {regions[index].transit.map((path, i) => {
       const route = path.map(({ x, y }) => `${x},${y}`).join(' ')
       return <g key={i} fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points={route} stroke={ritual ? '#5f526f' : '#a28268'} strokeWidth={TRANSIT_WIDTH + 12}/>
-        <polyline points={route} stroke={ritual ? '#9985a6' : '#e5c99a'} strokeWidth={TRANSIT_WIDTH}/>
-        <polyline points={route} stroke={ritual ? '#d9bfdf' : '#b89972'} strokeWidth="3" strokeDasharray="5 13"/>
+        <polyline points={route} stroke="#788965" strokeWidth={TRANSIT_WIDTH + 18}/>
+        <polyline points={route} stroke="#c5ad83" strokeWidth={TRANSIT_WIDTH}/>
+        <polyline points={route} stroke="#e3cda1" strokeWidth={TRANSIT_WIDTH - 18} opacity=".54"/>
+        <polyline points={route} stroke="#a28d6c" strokeWidth="3" strokeDasharray="5 13"/>
       </g>
     })}
-    {ritual ? <g fill="#e8d6f1" opacity=".75">{[[100,190],[250,300],[420,155],[1120,200],[1220,390],[270,520],[1350,620]].map(([x,y]) => <path key={x} transform={`translate(${x} ${y})`} d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>)}</g> : null}
+    {shrine ? <g fill="none" stroke="#dac4e9" opacity=".46"><circle cx="720" cy="425" r="270" strokeWidth="4" strokeDasharray="5 18"/><circle cx="720" cy="425" r="205" strokeWidth="3"/><circle cx="720" cy="425" r="155" strokeWidth="2" strokeDasharray="15 12"/><path d="M465 425h510M720 175v500m-180-430 360 360m0-360L540 605" strokeWidth="2"/></g> : null}
+    {shrine ? <g fill="#e8d6f1" opacity=".75">{[[100,190],[250,300],[420,155],[1120,200],[1220,390],[270,520],[1350,620]].map(([x,y]) => <path key={x} transform={`translate(${x} ${y})`} d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z"/>)}</g> : null}
   </svg>
 }

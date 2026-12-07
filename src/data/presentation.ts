@@ -12,8 +12,8 @@ export function contentHeading(panel: Panel): { title: string; section: string; 
     case 'welcome': return { title: 'Bienvenido a mi mundo', section: 'Paper Trails', icon: 'compass' }
     case 'settings': return { title: 'Idioma', section: 'Paper Trails', icon: 'compass' }
     case 'controls': return { title: 'Controles', section: 'Paper Trails', icon: 'game' }
-    case 'personal': return { title: personal[panel.id].title, section: ['interests', 'anime', 'travel', 'food', 'friends', 'events', 'sports'].includes(panel.id) ? 'Sendero de intereses' : 'Casa de la costa', icon: 'house' }
-    case 'profile': return { title: profile.name, section: 'Isla de bienvenida', icon: 'house' }
+    case 'personal': return { title: personal[panel.id].title, section: ['interests', 'anime', 'travel', 'food', 'friends', 'events', 'sports'].includes(panel.id) ? 'Sendero de intereses' : 'Casa del bosque', icon: 'house' }
+    case 'profile': return { title: profile.name, section: 'Claro de bienvenida', icon: 'house' }
     case 'skill': return { title: skills.find(skill => skill.id === panel.id)?.title ?? 'Habilidades', section: 'Pergamino de habilidades', icon: 'pagoda' }
     case 'experience': return { title: experiences.find(experience => experience.id === panel.id)?.company ?? 'Experiencia', section: 'Bitácora profesional', icon: 'flag' }
     case 'project': return { title: projects.find(project => project.id === panel.id)?.title ?? 'Proyectos', section: 'Sala arcade', icon: 'game' }

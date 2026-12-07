@@ -1,5 +1,5 @@
 ﻿.game-frame { border: 1px solid #867768; border-radius: 13px; background: #f8f0df; box-shadow: 0 5px #c5b69d, 0 9px 19px #6f56461c; }
-.game-viewport { position: relative; height: clamp(410px, calc(100svh - 229px), 950px); overflow: clip; border-radius: 12px 12px 0 0; border-bottom: 1px solid #867768; background: #9bced4; isolation: isolate; }
+.game-viewport { position: relative; height: clamp(410px, calc(100svh - 229px), 950px); overflow: clip; border-radius: 12px 12px 0 0; border-bottom: 1px solid #867768; background: #8fa778; isolation: isolate; }
 .world-input, .world-grain { position: absolute; inset: 0; }
 .world-input { cursor: crosshair; touch-action: pinch-zoom; user-select: none; }
 .world-camera { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }

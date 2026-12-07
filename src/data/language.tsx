@@ -5,6 +5,11 @@ export const LanguageContext = createContext<{ language: Language; setLanguage: 
 export const useLanguage = () => useContext(LanguageContext)
 
 const en: Record<string, string> = {
+  'Claro de bienvenida': 'Welcome clearing',
+  'Casa del bosque': 'Forest home',
+  'Arcade del bosque': 'Forest arcade',
+  'Explora la casa y sigue el sendero del bosque.': 'Explore the house and follow the forest trail.',
+  'Una antigua sala arcade descansa entre los árboles.': 'An old arcade rests among the trees.',
   'Mapa regional': 'World map', 'Modo rápido': 'Quick access', 'Pergamino': 'Journal',
   'Bienvenido a mi mundo': 'Welcome to my world', 'Controles': 'Controls', 'Ajustes': 'Settings',
   'Isla de bienvenida': 'Welcome island', 'Sendero de intereses': 'Interests trail',

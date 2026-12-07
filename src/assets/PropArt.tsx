@@ -56,6 +56,18 @@ export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 
       <path d="M51 170h14l-2 13-9 1Z" fill="#b75e51"/><path d="m57 171-9-17 10 6 4-12 3 9 8-3-12 17Z" fill="#708f57"/>
       <path d="m76 157 24-3-2 7-20 3Z" fill="#ab6a57"/><path d="m78 156 1-5 5 3 4-5 2 4 7-4-1 5Z" fill="#789154"/>
     </svg>
+    case 'tree': return <svg viewBox="0 0 190 240" aria-hidden="true">
+      <ellipse cx="95" cy="220" rx="68" ry="13" fill="#405b40" opacity=".28"/>
+      <path d="M78 218q12-37 10-101h25q-2 58 11 98l-10 10-13-8-12 9Z" fill="#78563e" stroke="#f1dfb9" strokeWidth="3"/>
+      <path d="M99 206q-3-34 1-70m-13 35-17-15m37 0 18-16" fill="none" stroke="#a27b55" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M20 113q-9-22 12-35Q27 53 55 47q10-31 39-20 23-22 46 5 30-3 34 27 22 15 6 37 10 31-20 38-12 24-37 11-22 16-45 1-29 13-42-8-22-3-16-25Z" fill={color ?? '#577e58'} stroke="#e8dfb3" strokeWidth="4"/>
+      <path d="M32 79q6-25 28-27 11-25 34-14 20-17 38 3 25-3 31 21-22-7-33 8-20-9-35 7-21-8-34 9-20-6-29-7Z" fill="#80a366"/>
+      <path d="M24 112q18-10 31 3 13-13 31 0m22-19q17-12 31 0 12-8 26 3" fill="none" stroke="#aec48a" strokeWidth="3" strokeLinecap="round" opacity=".7"/>
+      <circle cx="67" cy="61" r="4" fill="#c8cf8c"/><circle cx="143" cy="80" r="3" fill="#c8cf8c"/>
+    </svg>
+    case 'bush': return <svg viewBox="0 0 110 65" aria-hidden="true"><ellipse cx="55" cy="56" rx="51" ry="7" fill="#425d3b" opacity=".24"/><path d="M8 50Q2 33 18 28q-2-18 19-17Q48-3 60 13q22-10 28 10 20 2 15 23-4 12-22 11H27Q12 59 8 50Z" fill={color ?? '#638d5f'} stroke="#dce6b3" strokeWidth="3"/><path d="M17 33q10-8 19 0m12-11q10-7 18 1m6 13q10-7 19 0" fill="none" stroke="#9bbf7a" strokeWidth="3" strokeLinecap="round"/></svg>
+    case 'mushrooms': return <svg viewBox="0 0 75 65" aria-hidden="true"><ellipse cx="38" cy="57" rx="33" ry="6" fill="#536e49" opacity=".25"/><path d="M22 31h12l-2 22H20Zm25 9h9v16H46Z" fill="#f2e5c8" stroke="#b59775" strokeWidth="2"/><path d="M7 33q4-23 22-23t21 23Z" fill="#bc6c60" stroke="#f4d3a8" strokeWidth="3"/><path d="M38 41q2-15 13-15t15 15Z" fill="#d19572" stroke="#f4d3a8" strokeWidth="2"/><circle cx="24" cy="19" r="3" fill="#fae8c9"/><circle cx="37" cy="26" r="2" fill="#fae8c9"/><circle cx="51" cy="33" r="2" fill="#fae8c9"/></svg>
+    case 'stump': return <svg viewBox="0 0 95 65" aria-hidden="true"><ellipse cx="48" cy="55" rx="40" ry="7" fill="#405b40" opacity=".25"/><path d="M16 23h63l-4 29q-25 10-55 0Z" fill="#987052" stroke="#e8d3aa" strokeWidth="3"/><ellipse cx="47" cy="23" rx="32" ry="12" fill="#d2ae7d" stroke="#e8d3aa" strokeWidth="3"/><ellipse cx="47" cy="23" rx="18" ry="6" fill="none" stroke="#a27b58" strokeWidth="2"/><path d="M24 37v10m12-11v15m24-14v13m9-14v10" stroke="#755440" strokeWidth="2"/></svg>
     case 'palm': return <svg viewBox="0 0 180 230" aria-hidden="true">
       <ellipse cx="104" cy="216" rx="51" ry="10" fill="#4f6840" opacity=".28"/>
       <path d="M87 220c12-53 12-102-9-162l13-6c32 68 31 115 19 168l-11 5Z" fill="#a1704d"/><path d="M88 217c13-49 13-107-10-160l6-4c28 61 28 108 17 168Z" fill="#d5a371"/>

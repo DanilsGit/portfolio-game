@@ -4,12 +4,12 @@ const { left, right, top, front, doorLeft, doorRight } = buildingBounds
 
 export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: 'floor' | 'cover' }) {
   const home = kind === 'home'
-  const wall = home ? '#ce9c70' : '#d4ad7b'
-  const trim = home ? '#a66b53' : '#85664b'
-  const roof = home ? '#c56854' : '#71965d'
-  const roofLight = home ? '#e3866b' : '#a5bb70'
-  const roofShade = home ? '#9b4c48' : '#55784e'
-  const floor = home ? '#e2bf88' : '#d9b984'
+  const wall = home ? '#ce9c70' : '#a89978'
+  const trim = home ? '#a66b53' : '#6c6654'
+  const roof = home ? '#c56854' : '#596d56'
+  const roofLight = home ? '#e3866b' : '#829174'
+  const roofShade = home ? '#9b4c48' : '#465947'
+  const floor = home ? '#e2bf88' : '#aa9c7c'
 
   return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 720" width="1440" height="720" aria-hidden="true">
     {layer === 'floor' ? <><g className="building-interior">
@@ -31,6 +31,8 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
       </g> : <g>
         <path d="M515 192h410l26 22-25 43H513l-25-27Z" fill="#443653" stroke="#cea3be" strokeWidth="4"/>
         <text x="720" y="236" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="31" letterSpacing="10" fill="#f8d9a8">SALA ARCADE</text>
+        <path d="M235 237q35-16 46 14t32 11m606-45q14 23 38 18t29 26" fill="none" stroke="#638060" strokeWidth="5" strokeLinecap="round"/>
+        <path d="m283 235-12-12m22 26 15-9m635-10 11-13m14 22 11-5" fill="none" stroke="#9cb481" strokeWidth="5" strokeLinecap="round"/>
         <path d="M303 216h102m632 0h102" stroke="#e6a39e" strokeWidth="5" strokeLinecap="round"/>
         <path d="m714 479 6-15 6 15 15 6-15 6-6 15-6-15-15-6Z" fill="#b991b8"/>
       </g>}
@@ -49,6 +51,7 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
         <path d="m203 429 523 8 513-17-23 25-488 21-501 3Z" fill={roofShade}/>
         <path d="m327 238 406-88 390 75m-826 60 433-84 419 71m-879 64 458-82 451 67m-944 69 491-79 480 65" stroke={roofShade} strokeWidth="3" fill="none" opacity=".55"/>
         <path d="m740 113-14 324" stroke={roofLight} strokeWidth="5" fill="none"/>
+        {!home ? <g fill="none" strokeLinecap="round"><path d="M329 247q30 6 35 34t31 32q24 4 22 34m571-127q-23 17-13 42t-7 43q-14 16-3 37" stroke="#4f7651" strokeWidth="7"/><path d="m357 273-16-10m27 28 17-9m-3 25 15-9m587-65 15-12m-21 35-16-8m6 32 16-8" stroke="#9ab77b" strokeWidth="7"/><path d="m824 282 24 9-8 14 25 9m-371-19 22 5-5 12" stroke="#d0c399" strokeWidth="3" opacity=".7"/></g> : null}
       </g>
       {home ? null : <g>
         <path d="m595 444 252-5 16 12-14 32H597l-14-18Z" fill="#483a5d" stroke="#dfabb8" strokeWidth="3"/>
