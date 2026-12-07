@@ -55,14 +55,14 @@
 .skill-sign span { font: 600 10px/1.25 system-ui, sans-serif; }
 .interest-label { position: absolute; top: 64%; left: 50%; transform: translateX(-50%); color: #61434e; font: 800 15px system-ui, sans-serif; text-transform: uppercase; pointer-events: none; }
 .object-dot { display: none; }
-.world-region[data-active='true'] .object .prop-visual { animation: discovery-pulse 1.7s ease-in-out 2; }
+.world-region[data-active='true'] .object .prop-visual { animation: discovery-pulse 1.7s ease-in-out 1; }
 .world-region[data-active='true'] .object:has(.object-hit:is(:hover, :focus-visible)) .prop-visual { animation: none; }
 @keyframes discovery-pulse { 35% { transform: translateY(-4px) scale(1.045) rotate(-1deg); } }
 .player[data-facing='up'] .player-back { display: inline; }
 .player[data-facing='up'] .player-front { display: none; }
 .building-art { position: absolute; inset: 0; pointer-events: none; }
 .building-floor { z-index: 1; }
-.building-cover { z-index: calc(var(--region-depth, 0) + 546); }
+.building-cover { z-index: calc(var(--region-depth, 0) + 1050); }
 .building-interior { opacity: 0; }
 .building-interior, .building-facade, .building-roof, .building-gate, .building-door { transition: opacity .24s ease, transform .33s ease; }
 [data-building-presence='inside'] .building-interior { opacity: 1; }
@@ -144,3 +144,29 @@
 .game-viewport[data-mobile-layout='true'] .object-garden .skill-sign { width: 105px; }
 .game-viewport[data-mobile-layout='true'] .object-garden .skill-sign strong { font-size: 10px; }
 .game-viewport[data-mobile-layout='true'] .object-garden .skill-sign span { font-size: 7px; }
+
+/* The atmosphere sits over the world while keeping the HUD clear and clickable. */
+.forest-atmosphere { position: absolute; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; }
+.forest-sunset, .forest-night { position: absolute; inset: 0; pointer-events: none; }
+.forest-sunset { background: linear-gradient(160deg, #d86432, #a84336 65%, #74475e); mix-blend-mode: multiply; opacity: calc(var(--dusk, 0) * .28); }
+.forest-night { background: linear-gradient(160deg, #536985, #354864); mix-blend-mode: multiply; opacity: calc(var(--night, 0) * .32); }
+.forest-fireflies { position: absolute; inset: 0; z-index: calc(var(--region-depth, 0) + var(--region-height, 720) + 1); opacity: var(--night, 0); pointer-events: none; }
+.forest-fireflies i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #fff6a5; box-shadow: 0 0 8px 3px #fbe977; animation: firefly-drift 4s ease-in-out infinite alternate; }
+.scenery-lantern::before { content: ''; position: absolute; pointer-events: none; left: 50%; bottom: -42px; width: 250px; height: 170px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(255, 220, 128, .7) 0%, rgba(255, 200, 92, .32) 30%, rgba(255, 206, 112, 0) 70%); opacity: var(--night, 0); mix-blend-mode: screen; }
+.lantern-glow { opacity: calc(var(--night, 0) * .48); filter: blur(5px); }
+.lantern-light { opacity: var(--night, 0); filter: drop-shadow(0 0 5px #ffdf84); }
+@keyframes firefly-drift { from { transform: translate(-5px, 5px); opacity: .4; } to { transform: translate(9px, -12px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .forest-fireflies i { animation: none; } }
+@media (max-width: 500px) { .game-tools { gap: 4px; } .game-tools .hud-button { font-size: .68rem; padding-inline: 7px; } }
+.theme-options button[aria-pressed='true'] { background: #705b45; border-color: #5b4939; color: #fff7e7; box-shadow: 0 0 0 2px #e4c68c; }
+
+/* A single clickable display for each collection of memories. */
+.interest-display { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; }
+.interest-photos { box-sizing: border-box; width: 100%; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 7px; background: #e9d5ad; border: 3px solid #8b674e; border-radius: 7px; box-shadow: 3px 4px #4c393e55; }
+.interest-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border: 3px solid #fff6df; box-sizing: border-box; border-radius: 2px; }
+.interest-board { box-sizing: border-box; width: 94%; min-height: 58px; margin-top: -2px; padding: 6px 9px; position: relative; border: 2px solid #f5e2bd; border-radius: 5px; background: #725c58; box-shadow: 2px 3px #4f443b55; text-align: center; color: #fff7e6; font: 600 10px/1.2 system-ui, sans-serif; }
+.interest-board strong, .interest-board span { display: block; }
+.interest-board strong { font-size: 12px; margin-bottom: 3px; }
+.game-viewport[data-mobile-layout='true'] .interest-photos { gap: 3px; padding: 5px; }
+.game-viewport[data-mobile-layout='true'] .interest-board { width: 100%; min-height: 66px; padding: 5px; font-size: 9px; }
+.game-viewport[data-mobile-layout='true'] .interest-board strong { font-size: 11px; }

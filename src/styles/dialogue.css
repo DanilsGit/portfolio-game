@@ -100,7 +100,7 @@
 .experience-link { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: #6f4d4c; }
 .experience-sign { top: 88%; width: 175px; background: #705a65; }
 .profile-photo { display: block; max-width: 100%; width: min(100%, 420px); max-height: 280px; object-fit: cover; object-position: center; border-radius: 8px; margin-bottom: 16px; }
-.memory-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 18px; }
+.memory-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .memory-gallery a { display: block; padding: 6px 6px 17px; background: #fffaf0; box-shadow: 0 2px 7px #513d3025; border-radius: 3px; }
 .memory-gallery img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
 .memory-gallery button { display: block; width: 100%; padding: 6px 6px 17px; border: 0; background: #fffaf0; box-shadow: 0 2px 7px #513d3025; border-radius: 3px; cursor: pointer; }

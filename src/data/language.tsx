@@ -61,7 +61,7 @@ const en: Record<string, string> = {
   'Desliza': 'Swipe', 'Tecnologías': 'Technologies', 'Responsabilidades': 'Responsibilities', 'Logros': 'Achievements',
   'Repositorio': 'Repository', 'Sitio del proyecto': 'Project website', 'Abrir demo': 'Open demo',
   'Ver presentación': 'View presentation', 'Volver a la demo': 'Back to demo', 'Reducir demo': 'Shrink demo', 'Ampliar demo': 'Expand demo',
-  'Destino de la runa': 'Rune destination', 'Sala arcade': 'Arcade room', 'Bitácora profesional': 'Career journal',
+  'Destino de la runa': 'Rune destination', 'Sala arcade': 'Sala arcade', 'Bitácora profesional': 'Career journal',
   'Pergamino de habilidades': 'Skills scroll', 'Runa de contacto': 'Contact rune', 'Atlas de Paper Trails': 'Paper Trails atlas',
   'En vuelo': 'Flying', 'Enviar mensaje a Daniel': 'Message Daniel',
   'Camina por la puerta de la casa o cruza el puente hacia el sendero.': 'Walk through the door or cross the bridge to the trail.',

@@ -6,7 +6,7 @@ import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 import { buildingPresence, regions, toWorld, regionStarts, setMobileLayout, worldHeight } from '../world/regions'
 
-export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | Exclude<Action, { type: 'route' }>
+export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | { type: 'theme' } | Exclude<Action, { type: 'route' }>
 
 const movementKeys: Record<string, string> = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', shift: 'shift' }
 
@@ -81,7 +81,7 @@ export function useWorld() {
       region: setRegion,
       frame: ({ camera, player: point, state, facing, height, region: index, cloud }) => {
         const nextPresence = regions[index].building && state !== 'flying'
-          ? buildingPresence({ x: point.x, y: point.y - regionStarts[index] })
+          ? buildingPresence({ x: point.x, y: point.y - regionStarts[index] }, regions[index].building)
           : 'outside'
         if (nextPresence !== lastPresence) {
           lastPresence = nextPresence
@@ -91,7 +91,7 @@ export function useWorld() {
         let closest = 105
         if (!cloud && !panelRef.current && state !== 'flying' && state !== 'landing' && state !== 'interacting') {
           for (const object of regions[index].objects) {
-            if (regions[index].building && nextPresence !== 'inside' && buildingPresence(object.approach) === 'inside') continue
+            if (regions[index].building && nextPresence !== 'inside' && buildingPresence(object.approach, regions[index].building) === 'inside') continue
             const target = toWorld(object.approach, index)
             const distance = Math.hypot(target.x - point.x, target.y - point.y)
             if (distance < closest) { closest = distance; nearest = { object, index } }

@@ -32,19 +32,31 @@ function InteractiveObject({ object, index, enabled, activating, targeted, nearb
   const action = object.action
   const group = action.type === 'skill' ? skills.find(skill => skill.id === action.id) : undefined
   const experience = action.type === 'experience' ? experiences.find(item => item.id === action.id) : undefined
+  const personalItem = action.type === 'personal' ? personal[action.id] : null
+  const interest = personalItem && 'photos' in personalItem ? personalItem : null
   const id = `${index}-${object.id}`
   const hitArea = object.hitArea
   const hitStyle = hitArea ? { left: hitArea.x, top: hitArea.y, width: hitArea.width, height: hitArea.height, right: 'auto', bottom: 'auto' } : undefined
   return <div className={`prop object object-${object.kind} object-id-${object.id}`} data-activation={activating} data-targeted={targeted} data-nearby={nearby} data-hover={object.hover ?? 'lift'} style={propStyle(object, index)}>
-    <div className="prop-visual"><Sprite graphic={object.graphic} fallback={<PropArt {...object} detail={language === 'en' ? englishSigns[object.detail ?? ''] ?? object.detail : object.detail}/>}/>{action.type === 'personal' && action.id === 'kitchen' ? <img className="kitchen-memory" src={personal.kitchen.image} alt="" aria-hidden="true"/> : null}</div>
-    <button className="object-hit" type="button" style={hitStyle} data-object={object.id} tabIndex={-1} data-enabled={enabled} aria-label={t(object.label)} aria-describedby={`hint-${id}`} onClick={event => { event.stopPropagation(); onChoose(object, index) }}/>
+    <div className="prop-visual">{interest ? <div className="interest-display" aria-hidden="true"><div className="interest-photos">{interest.photos.slice(0, 4).map(photo => <img key={photo} src={import.meta.env.BASE_URL + 'memories/' + String(photo).padStart(2, '0') + '.jpg'} alt="" loading="lazy" decoding="async"/>)}</div><div className="interest-board"><strong>{t(interest.title)}</strong><span>{t(interest.text)}</span></div></div> : <Sprite graphic={object.graphic} fallback={<PropArt {...object} detail={language === 'en' ? englishSigns[object.detail ?? ''] ?? object.detail : object.detail}/>}/>} {action.type === 'personal' && action.id === 'kitchen' ? <img className="kitchen-memory" src={personal.kitchen.image} alt="" aria-hidden="true"/> : null}</div>
+    <button className="object-hit" type="button" style={interest ? { inset: 0 } : hitStyle} data-object={object.id} tabIndex={-1} data-enabled={enabled} aria-label={t(object.label)} aria-describedby={`hint-${id}`} onClick={event => { event.stopPropagation(); onChoose(object, index) }}/>
     <span className="object-dot" aria-hidden="true"><i/></span>
     <span className="object-tip" id={`hint-${id}`}><strong>{t(object.label)}</strong><small>{t(object.hint)}</small></span>
     {experience ? <div className="experience-sign"><strong>{experience.company}{experience.product ? ' · ' + experience.product : ''}</strong><span className="experience-sign-period">{t(experience.period)}</span><span>{t(experience.achievements[0])}</span></div> : null}
     {group ? <div className="skill-sign" aria-hidden="true"><strong>{t(group.title)}</strong><span>{group.technologies.slice(0, 3).map(t).join(' · ')}</span></div> : null}
-    {action.type === 'personal' && ['anime', 'travel', 'food', 'friends', 'events', 'sports'].includes(action.id) ? <span className="interest-label" aria-hidden="true"><strong>{t(object.label)}</strong><small>{t(personal[action.id].text)}</small></span> : null}
     {object.kind === 'rune' ? <div className="magic-particles" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div> : null}
   </div>
+}
+
+function ForestFireflies({ region, index }: { region: Region; index: number }) {
+  const count = region.building ? 8 : 14
+  return <div className="forest-fireflies" aria-hidden="true">{Array.from({ length: count }, (_, i) => {
+    const x = 460 + ((i * 137 + index * 71) % 520)
+    // Keep the fireflies outdoors when the buildings are uncovered.
+    const y = region.building ? (i % 2 ? regions[index].height - 55 - (i % 3) * 18 : 55 + (i % 3) * 25) : 60 + ((i * 173 + index * 43) % Math.max(1, regions[index].height - 120))
+    const style = { left: x, top: y, animationDelay: (i * -.37) + 's', animationDuration: (3 + i % 4) + 's' } as CSSProperties
+    return <i key={i} style={style}/>
+  })}</div>
 }
 
 const WorldRegion = memo(function WorldRegion({ region, index, enabled, presence, activating, targetObject, nearbyObject, onChoose }: { region: Region; index: number; enabled: boolean; presence: WorldProps['presence']; activating: string | null; targetObject: string | null; nearbyObject: string | null; onChoose: WorldProps['onObjectClick'] }) {
@@ -54,9 +66,10 @@ const WorldRegion = memo(function WorldRegion({ region, index, enabled, presence
     <div className="scene-background"><Sprite graphic={region.background} fallback={<SceneArt region={region} index={index}/>}/></div>
     {region.layers?.map((layer, layerIndex) => <div key={layerIndex} className="scene-layer" style={{ zIndex: layer.foreground ? 900 : 1, '--parallax': layer.parallax ?? 0 } as CSSProperties}><Sprite graphic={layer.graphic}/></div>)}
     {region.building ? <BuildingArt kind={region.building} layer="floor"/> : null}
-    {region.props.filter(prop => !region.building || buildingPresence(prop.at) !== 'inside').map(prop => <div className={`prop scenery scenery-${prop.kind}`} style={propStyle(prop, index)} key={prop.id}><div className="prop-visual"><Sprite graphic={prop.graphic} fallback={<PropArt {...prop} detail={language === 'en' ? englishSigns[prop.detail ?? ''] ?? prop.detail : prop.detail}/>}/></div></div>)}
-    {region.objects.filter(object => !region.building || presence === 'inside' || buildingPresence(object.approach) !== 'inside').map(object => <InteractiveObject key={object.id} object={object} index={index} enabled={enabled} activating={activating === `${index}-${object.id}`} targeted={targetObject === `${index}-${object.id}`} nearby={nearbyObject === `${index}-${object.id}`} onChoose={onChoose}/>)}
+    {region.props.filter(prop => !region.building || buildingPresence(prop.at, region.building) !== 'inside').map(prop => <div className={`prop scenery scenery-${prop.kind}`} style={propStyle(prop, index)} key={prop.id}><div className="prop-visual"><Sprite graphic={prop.graphic} fallback={<PropArt {...prop} detail={language === 'en' ? englishSigns[prop.detail ?? ''] ?? prop.detail : prop.detail}/>}/></div></div>)}
+    {region.objects.filter(object => !region.building || presence === 'inside' || buildingPresence(object.approach, region.building) !== 'inside').map(object => <InteractiveObject key={object.id} object={object} index={index} enabled={enabled} activating={activating === `${index}-${object.id}`} targeted={targetObject === `${index}-${object.id}`} nearby={nearbyObject === `${index}-${object.id}`} onChoose={onChoose}/>)}
     {region.building ? <BuildingArt kind={region.building} layer="cover"/> : null}
+    <ForestFireflies region={region} index={index}/>
   </div>
 })
 

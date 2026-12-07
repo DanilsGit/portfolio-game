@@ -82,7 +82,7 @@ function MemoryGallery({ title, photos, onSelect }: { title: string; photos: rea
   return <div className="memory-gallery">{photos.map((photo, index) => <button key={photo} type="button" onClick={() => onSelect(src(photo))} aria-label={title + ' ' + (index + 1)}><img src={src(photo)} loading="lazy" decoding="async" alt=""/></button>)}</div>
 }
 
-export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map' | 'index' | 'welcome' | 'controls' | 'settings' }> }) {
+export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map' | 'index' | 'welcome' | 'controls' | 'settings' | 'theme' }> }) {
   const { language } = useLanguage()
   const t = (value: string) => translate(language, value)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)

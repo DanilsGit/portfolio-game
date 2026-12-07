@@ -1,4 +1,5 @@
 ﻿import { useEffect, useRef, useState } from 'react'
+import { ForestAtmosphere, type ForestTheme } from './components/ForestAtmosphere'
 import { Dialogue } from './components/Dialogue'
 import { Icon } from './components/Icon'
 import { WorldMap } from './components/Map'
@@ -21,6 +22,10 @@ function RegionalMap({ active, onTravel }: { active: number; onTravel: (index: n
 function App() {
   const { mobile, shellRef, viewportRef, sceneRef, playerRef, markerRef, curtainRef, notice, onGroundClick, onObjectClick, panel, flying, activating, targetObject, nearby, openPanel, closePanel, step, travel, visit, moveStick, interactNearby, presence, region: active } = useWorld()
   const mapRef = useRef<HTMLButtonElement>(null)
+  const [theme, setTheme] = useState<ForestTheme>(() => {
+    try { const saved = localStorage.getItem('paper-theme'); return saved === 'day' || saved === 'sunset' || saved === 'night' ? saved : 'cycle' } catch { return 'cycle' }
+  })
+  useEffect(() => { try { localStorage.setItem('paper-theme', theme) } catch { /* Storage can be unavailable. */ } }, [theme])
   const [highlight, setHighlight] = useState(false)
   const [language, setLanguage] = useState<Language>(() => {
     try { return localStorage.getItem('paper-language') === 'es' ? 'es' : 'en' } catch { return 'en' }
@@ -44,9 +49,11 @@ function App() {
   return <LanguageContext.Provider value={{ language, setLanguage }}><main className="fullscreen-game" ref={shellRef}>
     <div className="game-viewport" data-mobile-layout={mobile} ref={viewportRef} role="region" tabIndex={-1} aria-label={language === 'en' ? 'Explorable world' : 'Mundo explorable'}>
       <World active={active} presence={presence} busy={busy || Boolean(panel)} activating={activating} targetObject={targetObject} nearbyObject={!panel && !busy && nearby ? `${nearby.index}-${nearby.object.id}` : null} sceneRef={sceneRef} playerRef={playerRef} markerRef={markerRef} onGroundClick={onGroundClick} onObjectClick={onObjectClick}/>
+      <ForestAtmosphere theme={theme} viewportRef={viewportRef}/>
       <nav className="game-tools" aria-label={language === 'en' ? 'Game tools' : 'Herramientas del juego'}>
         <a className="hud-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={19}/> <span>{t('Descargar CV')}</span></a>
         <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'settings' })}>🌐 {t('Idioma')}</button>
+        <button className="hud-button" type="button" disabled={busy} onClick={() => openPanel({ type: 'theme' })}>? {language === 'en' ? 'Theme' : 'Tema'}</button>
         <button ref={mapRef} className="hud-button" type="button" data-highlight={highlight} disabled={busy} onClick={openMap}><Icon name="map" size={19}/> {t('Mapa')}</button>
       </nav>
       <div className="field-tools">
@@ -66,6 +73,7 @@ function App() {
         <p>{language === 'en' ? 'I’m Daniel, a systems engineer and full-stack developer. Scroll or swipe to fly on a cloud. Use WASD or the arrow keys to walk, and Space to interact. On mobile, use the joystick or tap an object.' : 'Soy Daniel, ingeniero de sistemas y desarrollador full stack. Usa el scroll o desliza para volar en una nube. Camina con WASD o las flechas e interactúa con Espacio. En celular, usa el control o toca un objeto.'}</p>
         <div className="dialog-actions"><button className="primary-button" onClick={dismiss}><Icon name="compass" size={18}/> {t('Explorar')}</button><button className="secondary-button" onClick={openMap}><Icon name="map" size={18}/> {t('Modo rápido')}</button></div>
       </div> : panel.type === 'settings' ? <div className="dialog-content"><h3>{t('Idioma')}</h3><div className="dialog-actions"><button className="secondary-button" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button><button className="secondary-button" aria-pressed={language === 'es'} onClick={() => setLanguage('es')}>Español</button></div></div>
+      : panel.type === 'theme' ? <div className="dialog-content"><p>{language === 'en' ? 'Choose a fixed light or let the forest change throughout the day.' : 'Elige una luz fija o deja que el bosque cambie a lo largo del d?a.'}</p><div className="dialog-actions theme-options">{([['cycle', language === 'en' ? 'Automatic' : 'Autom?tico'], ['day', language === 'en' ? 'Day' : 'D?a'], ['sunset', language === 'en' ? 'Sunset' : 'Atardecer'], ['night', language === 'en' ? 'Night' : 'Noche']] as const).map(([value, label]) => <button key={value} className="secondary-button" aria-pressed={theme === value} onClick={() => setTheme(value)}>{label}</button>)}</div></div>
       : panel.type === 'controls' ? <dl className="controls-list">
         <dt>{language === 'en' ? 'Fly on the cloud' : 'Volar en la nube'}</dt><dd>{language === 'en' ? 'Scroll, swipe, Page Up or Page Down' : 'Rueda, desliza, Re Pág o Av Pág'}</dd>
         <dt>{language === 'en' ? 'Walk' : 'Explorar a pie'}</dt><dd>{language === 'en' ? 'Click, tap, arrows or WASD' : 'Clic, toque, flechas o WASD'}</dd>
