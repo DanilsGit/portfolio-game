@@ -192,9 +192,11 @@ const mobileRegions = desktopRegions.map(region => {
   }
   if (region.id === 'village') return {
     ...region,
+    props: region.props.map(prop => prop.id === 'forest-lantern-1' ? { ...prop, at: { ...prop.at, y: 1020 } } : prop),
     objects: region.objects.map(item => {
       const x = item.action.type === 'download-cv' ? 850 : item.action.type === 'experience' ? 850 : item.at.x < 500 ? 515 : 625
-      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'download-cv' ? [140, 100] as const : item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
+      const offsetY = item.action.type === 'download-cv' ? 900 - item.at.y : 0
+      return { ...item, at: { x, y: item.at.y + offsetY }, approach: { x, y: item.approach.y + offsetY }, size: item.action.type === 'download-cv' ? [140, 100] as const : item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
     }),
   }
   if (region.id === 'island') return { ...region, objects: region.objects.map(item => {
