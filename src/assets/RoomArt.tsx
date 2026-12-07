@@ -12,6 +12,8 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
   return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 1200" preserveAspectRatio="none" width="1440" height={home ? 600 : 1200} aria-hidden="true">
     {layer === 'floor' ? <g className="building-interior">
       <path d={`M${left} ${top}H${right}V${front}H${left}Z`} fill={home ? '#e2bf88' : '#aa9c7c'} stroke={trim} strokeWidth="5"/>
+      <path d={`M${left} ${top}H${doorLeft}v36H${left}Z M${doorRight} ${top}H${right}v36H${doorRight}Z`} fill={wall} stroke={trim} strokeWidth="4"/>
+      <path d={`M${left} ${top}h18v${front-top}h-18Z M${right-18} ${top}h18v${front-top}h-18Z`} fill={wall} stroke={trim} strokeWidth="3"/>
       {Array.from({ length: 15 }, (_, i) => <path key={i} d={`M${left} ${top + 55 * (i + 1)}H${right}`} stroke={trim} strokeWidth="2" opacity=".3"/>)}
       <path d={`M${left} ${top}H${doorLeft}m${doorRight-doorLeft} 0H${right}M${left} ${front}H${doorLeft}m${doorRight-doorLeft} 0H${right}M${left} ${top}V${front}M${right} ${top}V${front}`} fill="none" stroke={wall} strokeWidth="18"/>
       <path d="M642 235h156v750H642Z" fill={home ? '#d8ab7e' : '#8b806c'} opacity=".25"/>
@@ -30,10 +32,13 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
     </g> : <>
       <g className="building-facade">
         <path d={`M${left} ${top}H${right}V${front}H${left}Z`} fill={wall} stroke={trim} strokeWidth="5"/>
+        <path d={`M${left} ${front-130}H${right}V${front}H${left}Z`} fill={wall} stroke={trim} strokeWidth="5"/>
+        <path d={`M${left+80} ${front-100}h130v60h-130Z M${right-210} ${front-100}h130v60h-130Z`} fill={home ? '#7da5a1' : '#615b70'} stroke="#efdbb6" strokeWidth="6"/>
+        <path d={`M${left+145} ${front-100}v60 M${right-145} ${front-100}v60`} fill="none" stroke="#efdbb6" strokeWidth="4"/>
         <g className="building-roof">
-          <path d={`M${left-25} ${front-30}L${left+100} ${top+25} 720 ${top-80} ${right-100} ${top+25} ${right+25} ${front-30} ${right} ${front+5} ${left} ${front+5}Z`} fill={roofShade}/>
-          <path d={`M${left-25} ${front-30}L${left+100} ${top+25} 720 ${top-80} 720 ${front-15}Z`} fill={roofLight}/>
-          <path d={`M720 ${top-80} ${right-100} ${top+25} ${right+25} ${front-30} 720 ${front-15}Z`} fill={roof}/>
+          <path d={`M${left-25} ${front-130}L${left+100} ${top+25} 720 ${top-80} ${right-100} ${top+25} ${right+25} ${front-130} ${right} ${front-105} ${left} ${front-105}Z`} fill={roofShade}/>
+          <path d={`M${left-25} ${front-130}L${left+100} ${top+25} 720 ${top-80} 720 ${front-115}Z`} fill={roofLight}/>
+          <path d={`M720 ${top-80} ${right-100} ${top+25} ${right+25} ${front-130} 720 ${front-115}Z`} fill={roof}/>
           {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${left+18} ${top+80+i*72} Q720 ${top+45+i*72} ${right-18} ${top+80+i*72}`} fill="none" stroke={roofShade} strokeWidth="3" opacity=".45"/>)}
           {!home && <path d="M340 245q35 15 40 60t45 50m560-110q-35 15-40 60t-45 50" fill="none" stroke="#9ab77b" strokeWidth="8"/>}
         </g>

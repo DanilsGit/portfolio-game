@@ -59,7 +59,7 @@
 .player[data-facing='up'] .player-front { display: none; }
 .building-art { position: absolute; inset: 0; pointer-events: none; }
 .building-floor { z-index: 1; }
-.building-cover { z-index: calc(var(--region-depth, 0) + 1050); }
+.building-cover { z-index: calc(var(--region-depth, 0) + var(--building-front, 1050)); }
 .building-interior { opacity: 0; }
 .building-interior, .building-facade, .building-roof, .building-gate, .building-door { transition: opacity .24s ease, transform .33s ease; }
 [data-building-presence='inside'] .building-interior { opacity: 1; }

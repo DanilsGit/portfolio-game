@@ -64,7 +64,7 @@ function ForestFireflies({ region, index }: { region: Region; index: number }) {
 const WorldRegion = memo(function WorldRegion({ region, index, enabled, presence, activating, targetObject, nearbyObject, onChoose }: { region: Region; index: number; enabled: boolean; presence: WorldProps['presence']; activating: string | null; targetObject: string | null; nearbyObject: string | null; onChoose: WorldProps['onObjectClick'] }) {
   const { language } = useLanguage()
   const start = regionStarts[index]
-  return <div className="world-region" style={{ top: start, width: REGION_WIDTH, height: regions[index].height, '--region-depth': start, '--region-height': regions[index].height, '--region-start': `${start}px` } as CSSProperties} data-region={region.id} data-active={enabled} data-building-presence={region.building ? presence : undefined}>
+  return <div className="world-region" style={{ top: start, width: REGION_WIDTH, height: regions[index].height, '--region-depth': start, '--building-front': region.building === 'home' ? 525 : 1050, '--region-height': regions[index].height, '--region-start': `${start}px` } as CSSProperties} data-region={region.id} data-active={enabled} data-building-presence={region.building ? presence : undefined}>
     <div className="scene-background"><Sprite graphic={region.background} fallback={<SceneArt region={region} index={index}/>}/></div>
     {region.layers?.map((layer, layerIndex) => <div key={layerIndex} className="scene-layer" style={{ zIndex: layer.foreground ? 900 : 1, '--parallax': layer.parallax ?? 0 } as CSSProperties}><Sprite graphic={layer.graphic}/></div>)}
     {region.building ? <BuildingArt kind={region.building} layer="floor"/> : null}

@@ -45,7 +45,7 @@ const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
   object({ ...scenery('about', 'sign', 450, 820, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
   object({ ...scenery('dog', 'dog', 450, 400, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
-  object({ ...scenery('cat', 'cat', 900, 1300, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat/tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
+  object({ ...scenery('cat', 'cat', 900, 1500, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat/tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
   { ...object(scenery('kitchen', 'kitchen', 990, 820, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26), hitArea: { x: 0, y: -20, width: 290, height: 125 } },
 ]
 
@@ -160,7 +160,7 @@ function woodlandScenery(regionId: string) {
   ]
 }
 
-const heights = [720, 1040, 1200, 1224, 1200] as const
+const heights = [840, 1040, 1200, 1224, 1200] as const
 export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
 const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
 
@@ -174,7 +174,7 @@ const desktopRegions = orderedMaps.map((region, index) => {
     height: heights[index],
     landing: region.building === 'home' ? scalePoint(region.landing, .5) : region.building ? region.landing : scalePoint(region.landing, factor),
     props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, factor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, factor) }))],
-    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .6 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .6 : objectFactor) : undefined })),
+    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .5 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .5 : objectFactor) : undefined })),
     transit,
     path: [],
     walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building === 'home' ? polygon.map(point => scalePoint(point, .5)) : region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
