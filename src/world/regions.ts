@@ -25,7 +25,7 @@ const coast = points([[45, 544], [137, 462], [285, 401], [408, 353], [599, 364],
 const villageGate = object(scenery('south-sign', 'direction', 939, 1105, 98, 76, '#f4c676', 'RUTA'), 'Aldea de habilidades y experiencia', 'Sigue el sendero hacia abajo', { type: 'route', region: 'village' })
 
 const skillPositions = [[390, 250], [560, 250], [390, 420], [560, 420], [390, 590], [560, 590]] as const
-const experiencePositions = [[1030, 245], [1030, 420], [1030, 590]] as const
+const experiencePositions = [[900, 245], [900, 420], [900, 590]] as const
 const projectPositions = [[450, 400], [990, 400], [450, 690], [990, 690], [450, 980], [990, 980]] as const
 const runePositions = [[383, 479], [602, 431], [823, 431], [1047, 479]] as const
 const islandGround = points([[180, 180], [340, 100], [615, 76], [850, 85], [1120, 115], [1260, 205], [1320, 390], [1240, 590], [1075, 655], [760, 670], [430, 650], [210, 575], [120, 395]])
@@ -194,7 +194,7 @@ const mobileRegions = desktopRegions.map(region => {
   if (region.id === 'village') return {
     ...region,
     objects: region.objects.map(item => {
-      const x = item.action.type === 'download-cv' ? 570 : item.action.type === 'experience' ? 860 : item.at.x < 500 ? 515 : 625
+      const x = item.action.type === 'download-cv' ? 570 : item.action.type === 'experience' ? 850 : item.at.x < 500 ? 515 : 625
       return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'download-cv' ? [140, 100] as const : item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
     }),
   }

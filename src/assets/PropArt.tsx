@@ -110,13 +110,19 @@ export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 
     }
     case 'chest': return <svg viewBox="0 0 130 110" aria-hidden="true"><ellipse cx="65" cy="99" rx="58" ry="8" fill="#4e6047" opacity=".25"/><path d="M15 52h100v42H15z" fill="#925f46" stroke="#f4d5a5" strokeWidth="5"/><path d="M15 52Q16 16 65 16t50 36Z" fill="#d99a5f" stroke="#f4d5a5" strokeWidth="5"/><path d="M27 36h76M15 58h100M33 24v67M97 24v67" stroke="#684d47" strokeWidth="5"/><rect x="55" y="50" width="20" height="25" rx="3" fill="#f4d37d" stroke="#78543d" strokeWidth="3"/><circle cx="65" cy="61" r="3" fill="#684d47"/></svg>
     case 'station': return <svg viewBox="0 0 250 180" aria-hidden="true">
-      <ellipse cx="125" cy="166" rx="105" ry="9" fill="#745744" opacity=".3"/>
-      <path d="M36 77 125 25l89 52v80H36Z" fill="#f2d6a8" stroke="#956b5f" strokeWidth="5"/>
-      <path d="M20 78 125 15l106 63-11 13-95-49-93 49Z" fill={color} stroke="#fff0d4" strokeWidth="4" strokeLinejoin="round"/>
-      <path d="M45 86h91v58H45Z" fill="#755764" stroke="#c59572" strokeWidth="4"/>
-      {screen ? <image href={screen} x="49" y="90" width="83" height="50" preserveAspectRatio="xMidYMid slice"/> : null}
-      <path d="M157 105q0-17 17-17t17 17v52h-34Z" fill="#8a605a"/><circle cx="183" cy="131" r="2.5" fill="#f5d68d"/>
-      <path d="M25 158h200v10H25Z" fill="#aa8c78"/><circle cx="125" cy="61" r="10" fill="#9bb2a2" stroke="#fff1d6" strokeWidth="3"/>
+      <ellipse cx="125" cy="166" rx="97" ry="10" fill="#344f3c" opacity=".25"/>
+      <ellipse cx="125" cy="145" rx="77" ry="20" fill="#c4bc92" stroke="#f6e6c1" strokeWidth="4"/>
+      <path d="M62 140h126l-10 19H72Z" fill="#9b8e73" stroke="#f4e1b9" strokeWidth="4"/>
+      <path d="M78 130h94l-6 13H84Z" fill="#d6c5a0" stroke="#f4e1b9" strokeWidth="3"/>
+      <path d="M105 130v-13q20-11 40 0v13" fill="#a9997e" stroke="#f3e0bb" strokeWidth="3"/>
+      <ellipse cx="125" cy="117" rx="39" ry="8" fill={color ?? '#bb9278'} stroke="#f5e4bd" strokeWidth="3"/>
+      <path d="M45 155q4-17 13-20m-7 17q-6-12-13-10m166 13q-4-17-13-20m7 17q6-12 13-10" fill="none" stroke="#6f965d" strokeWidth="5" strokeLinecap="round"/>
+      <g className="altar-floating-image">
+        <rect x="55" y="13" width="140" height="91" rx="8" fill={color ?? '#a67970'} stroke="#fff1d2" strokeWidth="5"/>
+        <rect x="61" y="19" width="128" height="79" rx="4" fill="#ede3cc"/>
+        {screen ? <image href={screen} x="63" y="21" width="124" height="75" preserveAspectRatio="xMidYMid slice"/> : null}
+        <path d="M40 38l2-6 2 6 6 2-6 2-2 6-2-6-6-2Zm169 36 2-6 2 6 6 2-6 2-2 6-2-6-6-2Z" fill="#ffe6a3"/>
+      </g>
     </svg>
     case 'cabinet': return <svg viewBox="0 0 170 220" aria-hidden="true">
       <ellipse cx="85" cy="207" rx="72" ry="11" fill="#191f38" opacity=".5"/>

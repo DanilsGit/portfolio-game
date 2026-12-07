@@ -186,3 +186,6 @@
 .welcome-space { min-width: 62px; min-height: 25px; }
 .welcome-mobile-hint { display: none; margin-top: 12px; font-size: .86rem; }
 @media (pointer: coarse) { .welcome-mobile-hint { display: block; } }
+.altar-floating-image { animation: altar-float 3.4s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes altar-float { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .altar-floating-image { animation: none; } }
