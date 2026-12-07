@@ -14,6 +14,8 @@ const en: Record<string, string> = {
   'Recogida del pedido en Zibbox': 'Order pickup in Zibbox',
   'Seguimiento de la entrega en Zibbox': 'Delivery tracking in Zibbox',
   'Pedido entregado en Zibbox': 'Completed delivery in Zibbox',
+  'Invernadero de proyectos': 'Project greenhouse',
+  'Un invernadero de ideas y proyectos entre los árboles.': 'A greenhouse of ideas and projects among the trees.',
   'Descarga mi CV': 'Download my CV',
   'Ver tecnologías': 'View technologies',
   'Ver experiencia': 'View experience',

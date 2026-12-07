@@ -117,14 +117,17 @@ export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 
       </g>
     </svg>
     case 'cabinet': return <svg viewBox="0 0 170 220" aria-hidden="true">
-      <ellipse cx="85" cy="207" rx="72" ry="11" fill="#191f38" opacity=".5"/>
-      <path d="M16 20 32 10h111l12 13v172l-22 14H17Z" fill="#332d4d"/>
-      <path d="M25 22h120v174H25Z" fill={color}/><path d="M31 28h108v23H31Z" fill="#3e3457"/>
-      <text x="85" y="44" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="12" fill="#fff0ce">{detail}</text>
-      <rect x="30" y="56" width="110" height="88" rx="4" fill="#29263e"/>
-      {screen ? <image href={screen} x="35" y="61" width="100" height="78" preserveAspectRatio="xMidYMid slice"/> : <rect x="35" y="61" width="100" height="78" fill="#7792ae"/>}
-      <path d="m20 149 127 0 9 17H14Z" fill="#f1b58e"/><path d="m45 153 2-8m56 11h12m-25 0h6" stroke="#68435d" strokeWidth="4" strokeLinecap="round"/><circle cx="47" cy="143" r="5" fill="#e26477"/>
-      <path d="M42 171h86v25H42Z" fill="#4f4266"/><path d="M72 180h26m-26 5h26" stroke="#c99ecb" strokeWidth="2"/>
+      <ellipse cx="85" cy="204" rx="69" ry="10" fill="#405d42" opacity=".3"/>
+      <path d="M26 137h118v54H26Z" fill="#ad7958" stroke="#f3deba" strokeWidth="4"/>
+      <path d="M18 132h134v15H18Z M30 190h110v11H30Z" fill="#805c48" stroke="#f3deba" strokeWidth="3"/>
+      <path d="M34 23h102v104H34Z" fill="#a8cbb0" stroke="#66886f" strokeWidth="6"/>
+      <path d="M40 29h90v18H40Z" fill="#536f5a"/>
+      <text x="85" y="42" textAnchor="middle" fontFamily="monospace" fontWeight="bold" fontSize="11" fill="#fff4d7">{detail}</text>
+      <rect x="40" y="52" width="90" height="67" rx="3" fill="#344b43"/>
+      {screen ? <image href={screen} x="44" y="56" width="82" height="59" preserveAspectRatio="xMidYMid slice"/> : <rect x="44" y="56" width="82" height="59" fill="#a7c9ae"/>}
+      <path d="M55 130q-14-17-25-9 4 14 23 16m63-7q14-19 25-9-4 14-23 16M55 134q-1-30 4-39m57 39q2-28-3-38" fill="none" stroke="#638d59" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M30 166h110m-94 13h24m32 0h22" fill="none" stroke="#d9b58c" strokeWidth="3"/>
+      <circle cx="58" cy="98" r="6" fill="#f1bd82"/><circle cx="111" cy="101" r="6" fill="#f0b6aa"/>
     </svg>
     case 'rune': return <svg viewBox="0 0 128 158" aria-hidden="true"><ellipse cx="65" cy="142" rx="52" ry="12" fill="#342951" opacity=".55"/><ellipse className="rune-ring" cx="64" cy="134" rx="56" ry="16" fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 3"/><path d="m22 123 31-15 42 5 16 17-27 14-46-4Z" fill="#50436f"/><path d="m22 123 31-15 42 5 16 17-34 4-43-3Z" fill="#8c7aaa"/><path className="rune-gem" d="m63 9 39 33-8 42-31 23-32-23-8-42Z" fill={color} stroke="#fbe3ff" strokeWidth="2"/><path d="m63 9 39 33-8 42-31 23 11-42Z" fill="#302646" opacity=".21"/><g transform="translate(46 41) scale(1.45)" color="#302845"><Icon name={platforms[detail ?? ''] ?? 'gem'} size={24}/></g><path d="m21 63-6 8-4-8 4-9Zm92 13-5 6-4-6 4-7ZM105 27l-5 5-4-5 4-7Z" className="rune-sparks" fill={color}/></svg>
     case 'lantern': return <svg viewBox="0 0 55 85" aria-hidden="true"><ellipse cx="27" cy="78" rx="23" ry="6" fill="#55465c" opacity=".35"/><path d="M22 45h12v33H22Z" fill="#755a59"/><path d="m11 19 6-10 24 1 6 10-7 31H16Z" fill={color ?? '#e59a83'}/><ellipse className="lantern-glow" cx="27" cy="32" rx="25" ry="27" fill="#ffdf84"/><path d="m16 23 24-1-4 22H19Z" fill="#8d8879"/><path className="lantern-light" d="m16 23 24-1-4 22H19Z" fill="#ffdfac"/><path d="M27 24v20m-16 6 33-1M9 20l38-1-7-9-11-5-12 5Z" stroke="#6d5362" strokeWidth="3" fill="none"/></svg>

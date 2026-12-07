@@ -17,7 +17,7 @@ export function contentHeading(panel: Panel): { title: string; section: string; 
     case 'profile': return { title: profile.name, section: 'Claro de bienvenida', icon: 'house' }
     case 'skill': return { title: skills.find(skill => skill.id === panel.id)?.title ?? 'Habilidades', section: 'Jardín de tecnologías', icon: 'pagoda' }
     case 'experience': return { title: experiences.find(experience => experience.id === panel.id)?.company ?? 'Experiencia', section: 'Experiencia profesional', icon: 'flag' }
-    case 'project': return { title: projects.find(project => project.id === panel.id)?.title ?? 'Proyectos', section: 'Sala arcade', icon: 'game' }
+    case 'project': return { title: projects.find(project => project.id === panel.id)?.title ?? 'Proyectos', section: 'Invernadero de proyectos', icon: 'house' }
     case 'contact': return { title: contacts.find(contact => contact.id === panel.id)?.platform ?? 'Contacto', section: 'Runa de contacto', icon: 'gem' }
   }
 }

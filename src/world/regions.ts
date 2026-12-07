@@ -22,8 +22,6 @@ function object(prop: Scenery, label: string, hint: string, action: InteractiveO
 
 const coast = points([[45, 544], [137, 462], [285, 401], [408, 353], [599, 364], [752, 393], [905, 380], [1036, 427], [1138, 495], [1124, 571], [1064, 659], [1000, 720], [55, 720], [23, 625]])
 
-const villageGate = object(scenery('south-sign', 'direction', 939, 1105, 98, 76, '#f4c676', 'RUTA'), 'Aldea de habilidades y experiencia', 'Sigue el sendero hacia abajo', { type: 'route', region: 'village' })
-
 const skillPositions = [[390, 250], [560, 250], [390, 420], [560, 420], [390, 590], [560, 590]] as const
 const experiencePositions = [[900, 245], [900, 420], [900, 590]] as const
 const projectPositions = [[450, 400], [990, 400], [450, 690], [990, 690], [450, 980], [990, 980]] as const
@@ -45,7 +43,7 @@ const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
   object({ ...scenery('about', 'sign', 450, 820, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
   object({ ...scenery('dog', 'dog', 450, 400, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
-  object({ ...scenery('cat', 'cat', 900, 1500, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat-tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
+  object({ ...scenery('cat', 'cat', 900, 2060, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat-tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
   { ...object(scenery('kitchen', 'kitchen', 990, 820, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26), hitArea: { x: 0, y: -20, width: 290, height: 125 } },
 ]
 
@@ -63,7 +61,7 @@ const maps: Region[] = [
     path: points([[92, 612], [240, 595], [466, 599], [720, 626], [960, 615], [1162, 602], [1245, 511], [1440, 511]]),
     walkable: [coast, buildingFloor, buildingEntry, rectangle(924, 559, 360, 75), rectangle(1202, 491, 83, 114), rectangle(1170, 479, 270, 64)],
     obstacles: [...buildingWalls],
-    objects: [villageGate, ...homeObjects],
+    objects: homeObjects,
     props: [
       scenery('palm-west', 'palm', 190, 540, 150, 196), scenery('palm-north', 'palm', 1275, 469, 151, 190),
       scenery('palm-east', 'palm', 1156, 645, 170, 225, '#839a4d'), scenery('palm-right-small', 'palm', 1111, 619, 138, 161, '#b0b45e'), scenery('palm-south', 'palm', 59, 753, 256, 280, '#768b47'),
@@ -97,8 +95,8 @@ const maps: Region[] = [
     props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
   },
   {
-    id: 'arcade', name: 'Sala arcade', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
-    description: 'Una antigua sala arcade descansa entre los árboles.', landing: { x: 720, y: 1120 }, building: 'arcade',
+    id: 'arcade', name: 'Invernadero de proyectos', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
+    description: 'Un invernadero de ideas y proyectos entre los árboles.', landing: { x: 720, y: 1120 }, building: 'arcade',
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
     walkable: [islandGround, buildingFloor, buildingEntry],
     obstacles: [...buildingWalls, ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
@@ -160,12 +158,13 @@ function woodlandScenery(regionId: string) {
   ]
 }
 
-const heights = [840, 1040, 1200, 1224, 1200] as const
+const heights = [1120, 1040, 1200, 1224, 1200] as const
 export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
 const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
 
 const desktopRegions = orderedMaps.map((region, index) => {
   const factor = heights[index] / WORLD_HEIGHT
+  const sceneryFactor = region.building === 'home' ? 840 / WORLD_HEIGHT : factor
   const objectFactor = region.id === 'village' ? 900 / WORLD_HEIGHT : factor
   const scalePolygon = (polygon: readonly Point[]) => polygon.map(point => scalePoint(point, factor))
   const transit = trails[index].map(points).map(scalePolygon)
@@ -173,7 +172,7 @@ const desktopRegions = orderedMaps.map((region, index) => {
     ...region,
     height: heights[index],
     landing: region.building === 'home' ? scalePoint(region.landing, .5) : region.building ? region.landing : scalePoint(region.landing, factor),
-    props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, factor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, factor) }))],
+    props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, sceneryFactor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, sceneryFactor) }))],
     objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .5 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .5 : objectFactor) : undefined })),
     transit,
     path: [],
