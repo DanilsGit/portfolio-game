@@ -191,3 +191,4 @@
 /* Keep the nearby lamppost in front of the cat tree when it is highlighted. */
 .object-id-cat:hover, .object-id-cat:focus-within { z-index: calc(var(--region-depth, 0) + 740) !important; }
 .camp-art { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; }
+.object-cabinet .object-tip { z-index: 3; }
