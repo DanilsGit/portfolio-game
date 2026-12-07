@@ -24,7 +24,7 @@ const coast = points([[45, 544], [137, 462], [285, 401], [408, 353], [599, 364],
 
 const skillPositions = [[390, 250], [560, 250], [390, 420], [560, 420], [390, 590], [560, 590]] as const
 const experiencePositions = [[900, 245], [900, 420], [900, 590]] as const
-const projectPositions = [[450, 400], [990, 400], [450, 690], [990, 690], [450, 980], [990, 980]] as const
+const projectPositions = [[520, 400], [920, 400], [520, 690], [920, 690], [520, 980], [920, 980]] as const
 const runePositions = [[383, 479], [602, 431], [823, 431], [1047, 479]] as const
 const islandGround = points([[180, 180], [340, 100], [615, 76], [850, 85], [1120, 115], [1260, 205], [1320, 390], [1240, 590], [1075, 655], [760, 670], [430, 650], [210, 575], [120, 395]])
 
@@ -96,10 +96,10 @@ const maps: Region[] = [
   },
   {
     id: 'arcade', name: 'Campamento de inventos', section: 'Proyectos', theme: 'trail', color: '#ad9de4', map: { x: 275, y: 80 },
-    description: 'Explora mis proyectos en un campamento de inventos entre los árboles.', landing: { x: 720, y: 1120 },
+    description: 'Explora mis proyectos en un campamento de inventos entre los árboles.', landing: { x: 720, y: 1165 },
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
     walkable: [islandGround, buildingFloor, buildingEntry],
-    obstacles: projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56)),
+    obstacles: [rectangle(676, 1050, 88, 65), ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
     objects: [...projects].sort((a, b) => Number(Boolean(b.demo)) - Number(Boolean(a.demo)) || Number(Boolean(b.demoComingSoon)) - Number(Boolean(a.demoComingSoon))).map((project, i) => object({ ...scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 180, 215, ['#8ca9e9', '#e47b88', '#8ec9bc', '#cfa0e2', '#dba776', '#e5bb68'][i], project.title.toUpperCase()), screen: project.cover }, project.title, 'Ver proyecto', { type: 'project', id: project.id })),
     props: [scenery('a-west', 'palm', 125, 470, 145, 195), scenery('a-east', 'palm', 1320, 480, 145, 195), scenery('a-flowers', 'flowers', 215, 625, 80, 42, '#e99a89'), scenery('a-rock', 'rock', 1230, 650, 80, 48)],
   },
@@ -209,7 +209,7 @@ const mobileRegions = desktopRegions.map(region => {
       const x = index % 2 ? 850 : 590
       return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, cameraFocus: item.cameraFocus ? { ...item.cameraFocus, x } : undefined, size: [150, 180] as const }
     })
-    return { ...region, objects, obstacles: objects.map(item => rectangle(item.at.x - 32, item.at.y - 60, 64, 56)) }
+    return { ...region, objects, obstacles: [rectangle(676, 1050, 88, 65), ...objects.map(item => rectangle(item.at.x - 32, item.at.y - 60, 64, 56))] }
   }
   if (region.id === 'shrine') {
     const objects = region.objects.map((item, index) => {
