@@ -45,12 +45,12 @@ const buildingEntry = rectangle(doorLeft, front - 12, doorRight - doorLeft, 120)
 const homeObjects = [
   object({ ...scenery('about', 'sign', 450, 820, 104, 100), graphic: { src: `${import.meta.env.BASE_URL}memories/29.jpg` } }, 'Sobre mí', 'Conoce a Daniel', { type: 'profile' }, 28),
   object({ ...scenery('dog', 'dog', 450, 400, 151, 112), graphic: { src: `${import.meta.env.BASE_URL}memories/27.jpg` } }, 'Mi perro', 'Descubre más', { type: 'personal', id: 'dog' }, 24),
-  object(scenery('cat', 'cat', 990, 400, 80, 84), 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 29),
+  object({ ...scenery('cat', 'cat', 900, 1300, 190, 225), graphic: { src: `${import.meta.env.BASE_URL}memories/cat/tree.jpg` } }, 'Mi gata', 'Conoce a la gata', { type: 'personal', id: 'cat' }, 40),
   { ...object(scenery('kitchen', 'kitchen', 990, 820, 254, 103), 'Mi cocina', 'Descubre qué me gusta preparar', { type: 'personal', id: 'kitchen' }, 26), hitArea: { x: 0, y: -20, width: 290, height: 125 } },
 ]
 
 export function buildingPresence(point: Point, kind?: 'home' | 'arcade'): 'inside' | 'near' | 'outside' {
-  const local = kind === 'home' ? { x: point.x, y: point.y / .6 } : point
+  const local = kind === 'home' ? { x: point.x, y: point.y / .5 } : point
   if (local.x > left && local.x < right && local.y > top && local.y < front) return 'inside'
   if (local.x > doorLeft - 16 && local.x < doorRight + 16 && ((local.y >= front && local.y < front + 70) || (local.y <= top && local.y > top - 70))) return 'near'
   return 'outside'
@@ -172,12 +172,12 @@ const desktopRegions = orderedMaps.map((region, index) => {
   return {
     ...region,
     height: heights[index],
-    landing: region.building === 'home' ? scalePoint(region.landing, .6) : region.building ? region.landing : scalePoint(region.landing, factor),
+    landing: region.building === 'home' ? scalePoint(region.landing, .5) : region.building ? region.landing : scalePoint(region.landing, factor),
     props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, factor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, factor) }))],
-    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .6 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .6 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .6 : objectFactor) : undefined })),
+    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .5 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .6 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .6 : objectFactor) : undefined })),
     transit,
     path: [],
-    walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building === 'home' ? polygon.map(point => scalePoint(point, .6)) : region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
+    walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building === 'home' ? polygon.map(point => scalePoint(point, .5)) : region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
     obstacles: region.building === 'home' ? region.obstacles.map(polygon => polygon.map(point => scalePoint(point, .6))) : region.building ? region.obstacles : region.obstacles.map(scalePolygon),
   }
 })
@@ -200,7 +200,7 @@ const mobileRegions = desktopRegions.map(region => {
   }
   if (region.id === 'island') return { ...region, objects: region.objects.map(item => {
     if (item.action.type === 'route') return item
-    const x = item.at.x < 720 ? 590 : 850
+    const x = item.id === 'cat' ? 850 : item.at.x < 720 ? 590 : 850
     return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x } }
   }) }
   if (region.id === 'arcade') {
@@ -237,7 +237,7 @@ export const regionAt = (y: number) => {
   return 0
 }
 export const toWorld = (point: Point, regionIndex: number): Point => ({ x: point.x, y: point.y + regionStarts[regionIndex] })
-export const spawn = toWorld({ x: 720, y: 288 }, 0)
+export const spawn = toWorld({ x: 720, y: 240 }, 0)
 
 
 

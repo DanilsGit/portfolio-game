@@ -97,6 +97,7 @@ const en: Record<string, string> = {
   'Despliegues automatizados y gestión de infraestructura en la nube.': 'Automated deployments and cloud infrastructure.',
   'Control de versiones, pruebas y coordinación de entregas.': 'Version control, testing and delivery coordination.',
   'Es un salchicha beige. Aquí está acostado en su rincón de la sala.': 'My beige dachshund is resting in a cozy corner of the living room.',
+  'Mi gata es negra con el pecho blanco y le gusta explorar los árboles.': 'My cat is black with a white chest and enjoys exploring trees.',
   'Mi gata es negra y tiene el pecho blanco. En la casa de papel la encuentras junto a la ventana.': 'My cat is black with a white chest. In this paper house, she likes the window.',
   'Me gusta cocinar espaguetis y preparar comida de mar.': 'I enjoy cooking spaghetti and seafood.',
   'Me gusta el anime, viajar y descubrir comida. El sendero reúne estos intereses junto a espacios para los amigos y el gimnasio.': 'I enjoy anime, travelling and discovering food. This trail also celebrates friends and the gym.',

@@ -9,7 +9,7 @@ export function BuildingArt({ kind, layer }: { kind: 'home' | 'arcade'; layer: '
   const roof = home ? '#c56854' : '#596d56'
   const roofLight = home ? '#e3866b' : '#829174'
   const roofShade = home ? '#9b4c48' : '#465947'
-  return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 1200" preserveAspectRatio="none" width="1440" height={home ? 720 : 1200} aria-hidden="true">
+  return <svg className={`building-art building-${layer}`} viewBox="0 0 1440 1200" preserveAspectRatio="none" width="1440" height={home ? 600 : 1200} aria-hidden="true">
     {layer === 'floor' ? <g className="building-interior">
       <path d={`M${left} ${top}H${right}V${front}H${left}Z`} fill={home ? '#e2bf88' : '#aa9c7c'} stroke={trim} strokeWidth="5"/>
       {Array.from({ length: 15 }, (_, i) => <path key={i} d={`M${left} ${top + 55 * (i + 1)}H${right}`} stroke={trim} strokeWidth="2" opacity=".3"/>)}
