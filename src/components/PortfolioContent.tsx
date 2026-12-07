@@ -64,6 +64,7 @@ function ProjectViewer({ project }: { project: Project }) {
         <p>{language === 'en' ? 'The opponent explores possible turns with minimax and alpha-beta pruning, then evaluates the board using a heuristic that considers pieces, position and proximity to traps.' : 'El rival explora turnos posibles con minimax y poda alfa-beta. Después evalúa el tablero mediante una heurística que considera las piezas, la posición y la cercanía a las trampas.'}</p>
         <p>{t(project.note)}</p>
       </div> : <p>{t(project.note)}</p>}
+      {project.video ? <div className="project-video"><h3>{language === 'en' ? 'Product walkthrough' : 'Recorrido del producto'}</h3><video controls autoPlay muted loop playsInline preload="metadata" poster={project.cover}><source src={project.video} type="video/mp4"/></video></div> : null}
       {project.screenshots?.length ? <div className={`readme-gallery${project.id === 'liryca' ? ' mobile-screens' : ''}`}><h3>{language === 'en' ? 'Screenshots' : 'Capturas de pantalla'}</h3>{project.id === 'liryca' ? <p>{language === 'en' ? 'Select an image to see the mobile screens at full size.' : 'Selecciona una imagen para ver las pantallas móviles a tamaño completo.'}</p> : null}{project.screenshots.map(capture => <figure key={capture.src}><button className="image-button" type="button" onClick={() => setSelectedImage({ src: capture.src, alt: t(capture.alt) })} aria-label={t(capture.alt)}><img src={capture.src} alt="" loading="lazy" decoding="async"/></button><figcaption>{t(capture.alt)}</figcaption></figure>)}</div> : null}
     </section> : <section role="tabpanel" id="project-panel-demo" aria-labelledby="project-tab-demo" tabIndex={0} className="project-demo">
       {project.demo && project.embed !== false ? <iframe title={`Demo – ${project.title}`} src={project.demo} allowFullScreen/> : null}
@@ -87,7 +88,7 @@ export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map
   const t = (value: string) => translate(language, value)
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
   if (selectedImage) return <PhotoViewer src={selectedImage} alt={panel.type === 'personal' ? t(personal[panel.id].title) : panel.type === 'experience' ? (experiences.find(item => item.id === panel.id)?.company ?? '') : ''} onBack={() => setSelectedImage(null)}/>
-  if (panel.type === 'profile') return <div className="dialog-content"><img className="profile-photo" src={`${import.meta.env.BASE_URL}memories/29.jpg`} alt={profile.name}/><h3>{t(profile.role)}</h3><p>{t(profile.intro)}</p><a className="primary-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={17}/> Descargar CV</a></div>
+  if (panel.type === 'profile') return <div className="dialog-content"><img className="profile-photo" src={`${import.meta.env.BASE_URL}memories/29.jpg`} alt={profile.name}/><h3>{t(profile.role)}</h3><p>{t(profile.intro)}</p><a className="primary-button" href={profile.cv} download={profile.cvFilename}><Icon name="download" size={17}/> {t('Descargar CV')}</a></div>
   if (panel.type === 'personal') {
     const item = personal[panel.id]
     return <div className="dialog-content">
@@ -102,7 +103,7 @@ export function PortfolioContent({ panel }: { panel: Exclude<Panel, { type: 'map
   }
   if (panel.type === 'experience') {
     const item = experiences.find(experience => experience.id === panel.id)
-    return item ? <div className="dialog-content experience-content"><h3>{t(item.role)}</h3><p className="period">{t(item.period)}</p><button className="experience-image image-button" type="button" onClick={() => setSelectedImage(item.image)} aria-label={item.product || item.company}><img src={item.image} alt=""/></button><p><a className="experience-link" href={item.link} target="_blank" rel="noopener noreferrer">{item.product || item.company} <Icon name="external" size={14}/></a></p><h4>{t('Responsabilidades')}</h4><ul>{item.responsibilities.map(value => <li key={value}>{t(value)}</li>)}</ul><h4>{t('Logros')}</h4><ul>{item.achievements.map(value => <li key={value}>{t(value)}</li>)}</ul><Technologies items={item.technologies}/></div> : null
+    return item ? <div className="dialog-content experience-content"><h3>{t(item.role)}</h3><p className="period">{t(item.period)} · {t(item.location)}</p><button className="experience-image image-button" type="button" onClick={() => setSelectedImage(item.image)} aria-label={item.product || item.company}><img src={item.image} alt=""/></button><p><a className="experience-link" href={item.link} target="_blank" rel="noopener noreferrer">{item.product || item.company} <Icon name="external" size={14}/></a></p><h4>{t('Responsabilidades')}</h4><ul>{item.responsibilities.map(value => <li key={value}>{t(value)}</li>)}</ul><h4>{t('Logros')}</h4><ul>{item.achievements.map(value => <li key={value}>{t(value)}</li>)}</ul><Technologies items={item.technologies}/></div> : null
   }
   if (panel.type === 'project') {
     const item = projects.find(project => project.id === panel.id)

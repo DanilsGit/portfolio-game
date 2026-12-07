@@ -7,6 +7,7 @@ import { translate, useLanguage } from '../data/language'
 
 function excerpt(action: Action) {
   switch (action.type) {
+    case 'download-cv': return ''
     case 'profile': return profile.role
     case 'personal': return personal[action.id].text
     case 'skill': return skills.find(item => item.id === action.id)?.technologies.join(' · ')
@@ -24,7 +25,7 @@ export function QuickMode({ onVisit }: { onVisit: (object: InteractiveObject, in
   return <nav className="quick-scroll" aria-label="Contenido del portafolio">
     <p>{t('Elige una tarjeta para ir directamente a su lugar en el mundo.')}</p>
     {stops.map(({ region, index }) => {
-      const items = [{ region, index }].flatMap(entry => entry.region.objects.filter(object => object.action.type !== 'route' && !object.id.endsWith('-exit')).map(object => ({ object, index: entry.index })))
+      const items = [{ region, index }].flatMap(entry => entry.region.objects.filter(object => object.action.type !== 'route' && object.action.type !== 'download-cv' && !object.id.endsWith('-exit')).map(object => ({ object, index: entry.index })))
       if (!items.length) return null
       return <section key={region.id}>
         <h3><span className="destination-icon" style={{ backgroundColor: region.color }}><Icon name={regionIcons[region.theme]} size={17}/></span>{t(region.name)}</h3>

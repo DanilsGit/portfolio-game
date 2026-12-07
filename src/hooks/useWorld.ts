@@ -1,4 +1,5 @@
 ﻿import { useCallback, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
+import { profile } from '../data/portfolio'
 import { setPlayerPose } from '../characters/playerPose'
 import { WorldEngine } from '../engine/WorldEngine'
 import { clearNavigationCache } from '../engine/navigation'
@@ -6,7 +7,7 @@ import type { Action, InteractiveObject } from '../types/world'
 import { atlasPosition, ATLAS_HEIGHT, ATLAS_WIDTH } from '../world/atlas'
 import { buildingPresence, regions, toWorld, regionStarts, setMobileLayout, worldHeight } from '../world/regions'
 
-export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | { type: 'theme' } | Exclude<Action, { type: 'route' }>
+export type Panel = { type: 'map' } | { type: 'index' } | { type: 'welcome' } | { type: 'controls' } | { type: 'settings' } | { type: 'theme' } | Exclude<Action, { type: 'route' | 'download-cv' }>
 
 const movementKeys: Record<string, string> = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up', arrowdown: 'down', s: 'down', shift: 'shift' }
 
@@ -248,6 +249,13 @@ export function useWorld() {
         if (next !== -1) engine.walk(toWorld(regions[next].landing, next))
         return
       }
+      if (action.type === 'download-cv') {
+        const link = document.createElement('a')
+        link.href = profile.cv
+        link.download = profile.cvFilename
+        link.click()
+        return
+      }
       engine.stage('interacting')
       setActivating(objectKey)
       if (object.cameraFocus) engine.camera.focus = toWorld(object.cameraFocus, index)
@@ -292,7 +300,7 @@ export function useWorld() {
       setFlying(false)
       setNotice(`Llegaste a ${regions[index].name}.`)
       viewportRef.current?.focus({ preventScroll: true })
-      if (object && object.action.type !== 'route') openPanel(object.action)
+      if (object && object.action.type !== 'route' && object.action.type !== 'download-cv') openPanel(object.action)
     }
     void import('../effects/flightAnimation').then(({ playFlight }) => {
       if (engineRef.current !== engine) return

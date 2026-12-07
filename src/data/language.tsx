@@ -5,6 +5,21 @@ export const LanguageContext = createContext<{ language: Language; setLanguage: 
 export const useLanguage = () => useContext(LanguageContext)
 
 const en: Record<string, string> = {
+  'Canadá · Remoto': 'Canada · Remote',
+  'Colombia · Remoto': 'Colombia · Remote',
+  'Tuluá, Colombia': 'Tuluá, Colombia',
+  'Una plataforma de domicilios para conectar comercios locales con domiciliarios disponibles. El comerciante propone un precio y los conductores pueden aceptarlo o hacer una contraoferta.': 'A delivery platform connecting local businesses with available couriers. Merchants propose a price, and couriers can accept it or make a counteroffer.',
+  'Proyecto concebido para producción; repositorio privado.': 'A product intended for production; the repository is private.',
+  'Ofertas de domicilio en Zibbox': 'Delivery offers in Zibbox',
+  'Recogida del pedido en Zibbox': 'Order pickup in Zibbox',
+  'Seguimiento de la entrega en Zibbox': 'Delivery tracking in Zibbox',
+  'Pedido entregado en Zibbox': 'Completed delivery in Zibbox',
+  'Descarga mi CV': 'Download my CV',
+  'Ver tecnologías': 'View technologies',
+  'Ver experiencia': 'View experience',
+  'Ver proyecto': 'View project',
+  'Jardín de tecnologías': 'Technology garden',
+  'Acceso rápido': 'Quick access',
   'Claro de bienvenida': 'Welcome clearing',
   'Casa del bosque': 'Forest home',
   'Arcade del bosque': 'Forest arcade',

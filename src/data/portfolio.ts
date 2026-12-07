@@ -5,6 +5,8 @@
   technologies: string[]
   note: string
   demo?: string
+  demoComingSoon?: boolean
+  video?: string
   embed?: boolean
   screenshots?: { src: string; alt: string }[]
   repository?: string
@@ -23,21 +25,27 @@ export const profile = {
 }
 
 export const skills = [
-  { id: 'frontend', title: 'Frontend', summary: 'Interfaces web y móviles, desde editores visuales hasta productos en producción.', technologies: ['JavaScript', 'TypeScript', 'Angular', 'React', 'Next.js', 'React Native'] },
+  { id: 'frontend', title: 'Frontend', summary: 'Interfaces web y móviles, desde editores visuales hasta productos en producción.', technologies: ['JavaScript', 'TypeScript', 'Angular', 'React', 'Next.js', 'React Native', 'Flutter'] },
   { id: 'backend', title: 'Backend', summary: 'Servicios web, autenticación y comunicación en tiempo real.', technologies: ['Spring Boot', 'NestJS', 'Express.js', 'GraphQL', 'WebSockets'] },
-  { id: 'database', title: 'Datos', summary: 'Persistencia de aplicaciones y gestión de archivos.', technologies: ['SQL', 'Firebase'] },
+  { id: 'database', title: 'Datos', summary: 'Persistencia de aplicaciones y gestión de archivos.', technologies: ['SQL', 'PostgreSQL', 'Redis', 'Firebase'] },
   { id: 'ai', title: 'Inteligencia artificial', summary: 'Extracción de datos estructurados de CV para Oxfolio y generación de imágenes para Liryca.', technologies: ['LLMs', 'Embeddings', 'Agentes', 'Codex', 'Claude', 'OpenAI', 'Ollama', 'DeepSeek', 'Firebase Genkit'] },
   { id: 'cloud', title: 'Cloud y DevOps', summary: 'Despliegues automatizados y gestión de infraestructura en la nube.', technologies: ['GCP', 'AWS', 'Docker', 'GitHub Actions', 'GitLab CI'] },
   { id: 'tools', title: 'Herramientas', summary: 'Control de versiones, pruebas y coordinación de entregas.', technologies: ['Git', 'Cypress', 'Azure DevOps', 'Jira', 'Scrum'] },
 ]
 
 export const experiences = [
-  { image: local('experiences/eduxperia.png'), link: 'https://oxfolio.com/', product: 'Oxfolio', id: 'eduxperia', company: 'Eduxperia', role: 'Desarrollador full stack', period: 'Agosto de 2025 – presente', responsibilities: ['Diseñé la arquitectura frontend de Oxfolio y desarrollé editores de portafolio, CV y tarjeta de presentación.', 'Desarrollé servicios con Spring Boot e integré DeepSeek para estructurar el contenido de los CV.'], achievements: ['Llevé el MVP a producción y a sus primeros usuarios.', 'Automaticé los despliegues a los entornos de preproducción con GitLab CI.'], technologies: ['Angular', 'Spring Boot', 'DeepSeek', 'GitLab CI'] },
-  { image: local('experiences/webcloster.png'), link: 'https://invessoft.app/', product: 'Invessoft', id: 'webcloster', company: 'Webcloster', role: 'Desarrollador full stack a tiempo parcial', period: 'Enero de 2024 – abril de 2026', responsibilities: ['Construí un sistema QR para validar certificados e implementé el acceso con Google.', 'Diseñé un editor de pósteres y desarrollé páginas dinámicas con integraciones sociales.'], achievements: ['El editor redujo el uso de papel en eventos presenciales en un 80 %.'], technologies: ['Angular', 'NestJS'] },
-  { image: local('experiences/univalle.png'), link: 'https://www.univalle.edu.co/', product: '', id: 'univalle', company: 'Universidad del Valle', role: 'Ingeniería de Sistemas', period: 'Junio de 2026', responsibilities: ['Formación en Ingeniería de Sistemas en Tuluá, Colombia.'], achievements: ['Beca por mérito académico en cinco semestres.'], technologies: [] },
+  { image: local('experiences/eduxperia.png'), link: 'https://oxfolio.com/', product: 'Oxfolio', id: 'eduxperia', location: 'Canadá · Remoto', company: 'Eduxperia', role: 'Desarrollador full stack', period: 'Agosto de 2025 – presente', responsibilities: ['Diseñé la arquitectura frontend de Oxfolio y desarrollé editores de portafolio, CV y tarjeta de presentación.', 'Desarrollé servicios con Spring Boot e integré DeepSeek para estructurar el contenido de los CV.'], achievements: ['Llevé el MVP a producción y a sus primeros usuarios.', 'Automaticé los despliegues a los entornos de preproducción con GitLab CI.'], technologies: ['Angular', 'Spring Boot', 'DeepSeek', 'GitLab CI'] },
+  { image: local('experiences/webcloster.png'), link: 'https://invessoft.app/', product: 'Invessoft', id: 'webcloster', location: 'Colombia · Remoto', company: 'Webcloster', role: 'Desarrollador full stack a tiempo parcial', period: 'Enero de 2024 – abril de 2026', responsibilities: ['Construí un sistema QR para validar certificados e implementé el acceso con Google.', 'Diseñé un editor de pósteres y desarrollé páginas dinámicas con integraciones sociales.'], achievements: ['El editor redujo el uso de papel en eventos presenciales en un 80 %.'], technologies: ['Angular', 'NestJS'] },
+  { image: local('experiences/univalle.png'), link: 'https://www.univalle.edu.co/', product: '', id: 'univalle', location: 'Tuluá, Colombia', company: 'Universidad del Valle', role: 'Ingeniería de Sistemas', period: 'Junio de 2026', responsibilities: ['Formación en Ingeniería de Sistemas en Tuluá, Colombia.'], achievements: ['Beca por mérito académico en cinco semestres.'], technologies: [] },
 ]
 
 export const projects: Project[] = [
+  { id: 'zibbox', title: 'Zibbox', description: 'Una plataforma de domicilios para conectar comercios locales con domiciliarios disponibles. El comerciante propone un precio y los conductores pueden aceptarlo o hacer una contraoferta.', technologies: ['Flutter', 'Next.js', 'PostgreSQL', 'Redis'], note: 'Proyecto concebido para producción; repositorio privado.', cover: local('projects/zibbox/offers.png'), video: local('projects/zibbox/walkthrough.mp4'), screenshots: [
+    { src: local('projects/zibbox/offers.png'), alt: 'Ofertas de domicilio en Zibbox' },
+    { src: local('projects/zibbox/pickup.png'), alt: 'Recogida del pedido en Zibbox' },
+    { src: local('projects/zibbox/delivery.png'), alt: 'Seguimiento de la entrega en Zibbox' },
+    { src: local('projects/zibbox/complete.png'), alt: 'Pedido entregado en Zibbox' },
+  ] },
   { cover: local('projects/parchat/home.png'), screenshots: [{ src: local('projects/parchat/home.png'), alt: 'Página de inicio de Parchat' }, { src: local('projects/parchat/chats.png'), alt: 'Conversaciones y salas grupales de Parchat' }], repository: 'https://github.com/Parchat/frontend', id: 'parchat', title: 'Parchat', description: 'Salas de chat en tiempo real. Implementé la interfaz a partir de Figma y trabajé en la infraestructura y la entrega continua.', technologies: ['Next.js', 'Go', 'GCP', 'WebSockets'], note: 'Desarrollo frontend y DevOps.' },
   { id: 'gym-stats', title: 'GymStats', description: 'Una aplicación web para registrar el progreso en el gimnasio y crear y guardar rutinas de entrenamiento.', technologies: ['Vue.js', 'Go', 'PostgreSQL', 'Docker', 'AWS'], note: 'Permite personalizar ejercicios, series y notas, y explorar rutinas de la comunidad.', repository: 'https://github.com/DanilsGit/gym-stats', cover: local('projects/gym-stats/preview.png'), screenshots: [{ src: local('projects/gym-stats/preview.png'), alt: 'Vista de GymStats' }] },
   { cover: local('projects/rippio/a1.png'), id: 'rippio', title: 'Rippio Food', description: 'Una aplicación web que conecta personas con restaurantes y reúne sus comidas favoritas en un solo lugar.', technologies: ['React', 'Express.js', 'GraphQL', 'Firebase'], note: 'Desarrollo full stack y liderazgo del proyecto.', repository: 'https://github.com/DanilsGit/Rippio', demo: 'https://rippio.joanmj.com/', screenshots: [
@@ -54,7 +62,7 @@ export const projects: Project[] = [
     { src: local('projects/liryca/social.png'), alt: 'Publicaciones e interacciones de la comunidad de Liryca' },
     { src: local('projects/liryca/profiles.png'), alt: 'Perfiles de usuario y artista en Liryca' },
   ] },
-  { cover: local('projects/arimaa/board.png'), id: 'arimaa', title: 'Arimaa AI', description: 'Juego de estrategia de tablero en Python para enfrentarse a una IA que evalúa jugadas posibles mediante un árbol de juego.', technologies: ['Python', 'Pygame', 'NumPy', 'Minimax'], note: 'Hay una demo interactiva planeada para el futuro.', repository: 'https://github.com/DanilsGit/Arimaa-ai', screenshots: [
+  { cover: local('projects/arimaa/board.png'), id: 'arimaa', demoComingSoon: true, title: 'Arimaa AI', description: 'Juego de estrategia de tablero en Python para enfrentarse a una IA que evalúa jugadas posibles mediante un árbol de juego.', technologies: ['Python', 'Pygame', 'NumPy', 'Minimax'], note: 'Hay una demo interactiva planeada para el futuro.', repository: 'https://github.com/DanilsGit/Arimaa-ai', screenshots: [
     { src: local('projects/arimaa/board.png'), alt: 'Tablero inicial de Arimaa con las piezas y las cuatro casillas trampa' },
     { src: local('projects/arimaa/ai-turn.png'), alt: 'Mensaje mientras la inteligencia artificial calcula su turno' },
     { src: local('projects/arimaa/push-pull.png'), alt: 'Casillas rojas para empujar y azules para jalar una pieza rival' },

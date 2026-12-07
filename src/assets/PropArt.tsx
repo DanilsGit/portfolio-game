@@ -5,6 +5,14 @@ const platforms: Record<string, IconName> = { gmail: 'gmail', linkedin: 'linkedi
 
 export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 'color' | 'detail' | 'screen'>) {
   switch (kind) {
+    case 'newspaper': return <svg viewBox="0 0 150 105" aria-hidden="true">
+      <ellipse cx="75" cy="97" rx="65" ry="7" fill="#554738" opacity=".25"/>
+      <path d="M17 18 124 10l13 76-108 8Z" fill="#a77f5e" stroke="#f2dfb7" strokeWidth="4"/>
+      <path d="M12 12 120 5l12 76-108 8Z" fill="#f6e8c8" stroke="#96725b" strokeWidth="4"/>
+      <path d="m22 23 88-6 2 13-88 6Z" fill="#685348"/><text x="69" y="28" textAnchor="middle" transform="rotate(-4 69 28)" fill="#fff5df" fontFamily="serif" fontSize="10" fontWeight="bold">DANIEL'S CV</text>
+      <path d="m26 43 31-2 3 29-31 2Z" fill="#c39d77"/><path d="m65 42 48-3m-47 9 48-3m-47 9 48-3m-47 9 48-3m-46 9 46-3" stroke="#a58a72" strokeWidth="3" strokeLinecap="round"/>
+      <path d="M41 48v15m-7-6 7 7 7-7" fill="none" stroke="#fff4dc" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
     case 'dog': return <svg viewBox="0 0 165 92" aria-hidden="true">
       <ellipse cx="82" cy="73" rx="69" ry="12" fill="#9b7067" opacity=".3"/><path d="M122 59q23 0 32-17 3-4 5 1-4 22-32 26Z" fill="#bc8f65" stroke="#fff0d6" strokeWidth="3"/>
       <path d="M45 45q19-11 63-8 29 2 34 22 2 16-17 18l-56-3q-30 2-32-14Z" fill="#d7ac7d" stroke="#fff0d6" strokeWidth="4"/>
@@ -88,8 +96,8 @@ export function PropArt({ kind, color, detail, screen }: Pick<Scenery, 'kind' | 
     case 'pagoda': return <svg viewBox="0 0 150 176" aria-hidden="true"><ellipse cx="78" cy="161" rx="62" ry="11" fill="#5b5245" opacity=".29"/><path d="M29 84h94v71l-91 7Z" fill="#eed8ad"/><path d="m106 89 17-5v71l-17 2Z" fill="#b28573"/><path d="m17 151 109-4 14 9-116 12Z" fill="#a07b66"/><path d="M43 99h10v51H43Zm55-4h8v51h-8ZM62 104h24v47H62Z" fill="#69505b"/><path d="M66 108h16v33H66Z" fill="#aa7877"/><path d="m23 82 15-10 12-22 48-3 15 23 26 7-17 13-88 10-24-7Z" fill="#73555b"/><path d="m12 85 30-22 9-15 48-4 16 19 28 8-22 12-85 10Z" fill={color}/><path d="m33 51 18-11 22-32 24 26 25 11-22 9-50 8Z" fill="#765361"/><path d="m31 45 17-10 24-29 27 23 26 9-25 10-50 8Z" fill={color}/><path d="m34 44 33-11m-58 52 54-12m36-28 23-6" stroke="#f8c6a0" strokeWidth="2"/><circle cx="57" cy="120" r="5" fill="#ed9974"/><circle cx="91" cy="117" r="5" fill="#ed9974"/></svg>
     case 'garden': {
       const logos: Record<string, string[]> = {
-        frontend: ['javascript', 'typescript', 'react'], backend: ['springboot', 'nestjs', 'graphql'],
-        database: ['postgresql', 'firebase'], ai: [], cloud: ['docker', 'googlecloud', 'githubactions'], tools: ['git', 'jira'],
+        frontend: ['javascript', 'flutter', 'react'], backend: ['springboot', 'nestjs', 'graphql'],
+        database: ['postgresql', 'redis', 'firebase'], ai: [], cloud: ['docker', 'googlecloud', 'githubactions'], tools: ['git', 'jira'],
       }
       return <svg viewBox="0 0 150 145" aria-hidden="true">
         <ellipse cx="75" cy="132" rx="68" ry="10" fill="#59794e" opacity=".25"/>

@@ -170,3 +170,19 @@
 .game-viewport[data-mobile-layout='true'] .interest-photos { gap: 3px; padding: 5px; }
 .game-viewport[data-mobile-layout='true'] .interest-board { width: 100%; min-height: 66px; padding: 5px; font-size: 9px; }
 .game-viewport[data-mobile-layout='true'] .interest-board strong { font-size: 11px; }
+.experience-sign-location { display: block; margin-bottom: 3px; color: #f5e7ce; }
+.object-cabinet[data-demo='available'] .prop-visual { filter: drop-shadow(0 0 12px #ffe797) drop-shadow(0 0 4px #ffbd58); }
+.arcade-demo-sign { position: absolute; z-index: 2; top: -12%; left: 50%; transform: translateX(-50%) rotate(-3deg); width: max-content; max-width: 125%; padding: 5px 8px; border: 2px solid #fff2c9; border-radius: 5px; background: #e6a52e; color: #49321f; box-shadow: 0 3px #78523d88; font: 900 10px/1.1 system-ui, sans-serif; text-align: center; pointer-events: none; }
+.object-cabinet[data-demo='soon'] .arcade-demo-sign { background: #77668f; color: #fff7e8; border-color: #e7d9ee; }
+.project-video { margin-top: 25px; }
+.project-video video { display: block; width: 100%; max-height: 65svh; border-radius: 6px; background: #222; }
+.welcome-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.welcome-control { display: flex; min-height: 92px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding: 9px 4px; border: 1px solid #d1bea1; border-radius: 7px; background: #fff8e8; color: #685046; font: 700 .78rem system-ui, sans-serif; }
+.welcome-control-icon { position: relative; display: flex; align-items: center; justify-content: center; flex: 1; min-height: 45px; }
+.welcome-scroll-arrows { position: absolute; right: -12px; font-size: 20px; line-height: 1; }
+.welcome-keys { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.welcome-keys > span { display: flex; gap: 3px; }
+.welcome-keys kbd { min-width: 21px; min-height: 20px; }
+.welcome-space { min-width: 62px; min-height: 25px; }
+.welcome-mobile-hint { display: none; margin-top: 12px; font-size: .86rem; }
+@media (pointer: coarse) { .welcome-mobile-hint { display: block; } }

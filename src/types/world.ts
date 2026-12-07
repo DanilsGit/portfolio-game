@@ -1,7 +1,7 @@
 export type Point = Readonly<{ x: number; y: number }>
 export type Polygon = readonly Point[]
 export type RegionTheme = 'island' | 'village' | 'trail' | 'arcade' | 'shrine'
-export type PropKind = 'house' | 'garden' | 'chest' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'tree' | 'bush' | 'mushrooms' | 'stump' | 'rock' | 'lantern' | 'flowers' | 'direction' | 'dog' | 'cat' | 'kitchen'
+export type PropKind = 'house' | 'garden' | 'chest' | 'sign' | 'pagoda' | 'station' | 'cabinet' | 'rune' | 'palm' | 'pine' | 'tree' | 'bush' | 'mushrooms' | 'stump' | 'rock' | 'lantern' | 'flowers' | 'direction' | 'dog' | 'cat' | 'kitchen' | 'newspaper'
 export type PlayerState = 'idle' | 'walking' | 'running' | 'jumping' | 'interacting' | 'flying' | 'landing'
 export type Facing = 'left' | 'right' | 'up' | 'down'
 
@@ -24,6 +24,7 @@ export interface Scenery {
 }
 
 export type Action =
+  | { type: 'download-cv' }
   | { type: 'profile' }
   | { type: 'skill'; id: string }
   | { type: 'experience'; id: string }

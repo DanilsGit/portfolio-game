@@ -7,7 +7,7 @@ import type { InteractiveObject as ObjectDefinition, Region, Scenery } from '../
 import { buildingPresence, REGION_WIDTH, regionStarts, regions } from '../world/regions'
 import { Sprite } from './Sprite'
 import { translate, useLanguage } from '../data/language'
-import { experiences, personal, skills } from '../data/portfolio'
+import { experiences, personal, projects, skills } from '../data/portfolio'
 
 interface WorldProps {
   active: number
@@ -31,18 +31,20 @@ function InteractiveObject({ object, index, enabled, activating, targeted, nearb
   const t = (value: string) => translate(language, value)
   const action = object.action
   const group = action.type === 'skill' ? skills.find(skill => skill.id === action.id) : undefined
+  const project = action.type === 'project' ? projects.find(item => item.id === action.id) : undefined
   const experience = action.type === 'experience' ? experiences.find(item => item.id === action.id) : undefined
   const personalItem = action.type === 'personal' ? personal[action.id] : null
   const interest = personalItem && 'photos' in personalItem ? personalItem : null
   const id = `${index}-${object.id}`
   const hitArea = object.hitArea
   const hitStyle = hitArea ? { left: hitArea.x, top: hitArea.y, width: hitArea.width, height: hitArea.height, right: 'auto', bottom: 'auto' } : undefined
-  return <div className={`prop object object-${object.kind} object-id-${object.id}`} data-activation={activating} data-targeted={targeted} data-nearby={nearby} data-hover={object.hover ?? 'lift'} style={propStyle(object, index)}>
+  return <div className={`prop object object-${object.kind} object-id-${object.id}`} data-activation={activating} data-targeted={targeted} data-nearby={nearby} data-demo={project?.demo ? 'available' : project?.demoComingSoon ? 'soon' : undefined} data-hover={object.hover ?? 'lift'} style={propStyle(object, index)}>
     <div className="prop-visual">{interest ? <div className="interest-display" aria-hidden="true"><div className="interest-photos">{interest.photos.slice(0, 4).map(photo => <img key={photo} src={import.meta.env.BASE_URL + 'memories/' + String(photo).padStart(2, '0') + '.jpg'} alt="" loading="lazy" decoding="async"/>)}</div><div className="interest-board"><strong>{t(interest.title)}</strong><span>{t(interest.text)}</span></div></div> : <Sprite graphic={object.graphic} fallback={<PropArt {...object} detail={language === 'en' ? englishSigns[object.detail ?? ''] ?? object.detail : object.detail}/>}/>} {action.type === 'personal' && action.id === 'kitchen' ? <img className="kitchen-memory" src={personal.kitchen.image} alt="" aria-hidden="true"/> : null}</div>
     <button className="object-hit" type="button" style={interest ? { inset: 0 } : hitStyle} data-object={object.id} tabIndex={-1} data-enabled={enabled} aria-label={t(object.label)} aria-describedby={`hint-${id}`} onClick={event => { event.stopPropagation(); onChoose(object, index) }}/>
     <span className="object-dot" aria-hidden="true"><i/></span>
     <span className="object-tip" id={`hint-${id}`}><strong>{t(object.label)}</strong><small>{t(object.hint)}</small></span>
-    {experience ? <div className="experience-sign"><strong>{experience.company}{experience.product ? ' · ' + experience.product : ''}</strong><span className="experience-sign-period">{t(experience.period)}</span><span>{t(experience.achievements[0])}</span></div> : null}
+    {experience ? <div className="experience-sign"><strong>{experience.company}{experience.product ? ' · ' + experience.product : ''}</strong><span className="experience-sign-period">{t(experience.period)}</span><span className="experience-sign-location">{t(experience.location)}</span><span>{t(experience.achievements[0])}</span></div> : null}
+    {project?.demo || project?.demoComingSoon ? <span className="arcade-demo-sign" aria-hidden="true">{project.demo ? (language === 'en' ? 'DEMO AVAILABLE' : 'DEMO DISPONIBLE') : (language === 'en' ? 'DEMO COMING SOON' : 'DEMO PRÓXIMAMENTE')}</span> : null}
     {group ? <div className="skill-sign" aria-hidden="true"><strong>{t(group.title)}</strong><span>{group.technologies.slice(0, 3).map(t).join(' · ')}</span></div> : null}
     {object.kind === 'rune' ? <div className="magic-particles" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div> : null}
   </div>

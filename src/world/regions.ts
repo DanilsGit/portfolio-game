@@ -26,7 +26,7 @@ const villageGate = object(scenery('south-sign', 'direction', 939, 1105, 98, 76,
 
 const skillPositions = [[390, 250], [560, 250], [390, 420], [560, 420], [390, 590], [560, 590]] as const
 const experiencePositions = [[1030, 245], [1030, 420], [1030, 590]] as const
-const projectPositions = [[450, 400], [990, 400], [450, 690], [990, 690], [450, 980]] as const
+const projectPositions = [[450, 400], [990, 400], [450, 690], [990, 690], [450, 980], [990, 980]] as const
 const runePositions = [[383, 479], [602, 431], [823, 431], [1047, 479]] as const
 const islandGround = points([[180, 180], [340, 100], [615, 76], [850, 85], [1120, 115], [1260, 205], [1320, 390], [1240, 590], [1075, 655], [760, 670], [430, 650], [210, 575], [120, 395]])
 
@@ -90,8 +90,9 @@ const maps: Region[] = [
     description: 'Tecnologías y experiencias comparten un mismo camino.', landing: { x: 720, y: 390 },
     path: [], walkable: [islandGround], obstacles: [],
     objects: [
-      ...skills.map((skill, i) => object(scenery(skill.id, 'garden', skillPositions[i][0], skillPositions[i][1], 135, 130, ['#c86165', '#af736f', '#cc835f', '#a6749f', '#c76b78', '#ad8263'][i], skill.id), skill.title, 'Abre el pergamino', { type: 'skill', id: skill.id }, 35)),
-      ...experiences.map((experience, i) => object({ ...scenery(experience.id, 'station', experiencePositions[i][0], experiencePositions[i][1], 205, 160, ['#ba775b', '#a8746b', '#8b8662'][i]), screen: experience.image }, experience.company, 'Lee la bitácora', { type: 'experience', id: experience.id }, 35)),
+      ...skills.map((skill, i) => object(scenery(skill.id, 'garden', skillPositions[i][0], skillPositions[i][1], 135, 130, ['#c86165', '#af736f', '#cc835f', '#a6749f', '#c76b78', '#ad8263'][i], skill.id), skill.title, 'Ver tecnologías', { type: 'skill', id: skill.id }, 35)),
+      object(scenery('cv-newspaper', 'newspaper', 475, 795, 145, 103), 'Descargar CV', 'Descarga mi CV', { type: 'download-cv' }, 25),
+      ...experiences.map((experience, i) => object({ ...scenery(experience.id, 'station', experiencePositions[i][0], experiencePositions[i][1], 205, 160, ['#ba775b', '#a8746b', '#8b8662'][i]), screen: experience.image }, experience.company, 'Ver experiencia', { type: 'experience', id: experience.id }, 35)),
     ],
     props: [scenery('v-palm-left', 'palm', 170, 430, 120, 155), scenery('v-palm-right', 'palm', 1270, 470, 120, 155), scenery('v-flower-a', 'flowers', 230, 560, 75, 38, '#f2a892'), scenery('v-flower-b', 'flowers', 1180, 625, 75, 38, '#f4d48b'), scenery('v-rock', 'rock', 250, 650, 70, 43)],
   },
@@ -101,7 +102,7 @@ const maps: Region[] = [
     path: points([[0, 511], [148, 511], [278, 582], [492, 615], [720, 626], [1003, 608], [1220, 578], [1281, 511], [1440, 511]]),
     walkable: [islandGround, buildingFloor, buildingEntry],
     obstacles: [...buildingWalls, ...projectPositions.map(([x, y]) => rectangle(x - 45, y - 60, 90, 56))],
-    objects: projects.map((project, i) => object({ ...scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 180, 215, ['#8ca9e9', '#e47b88', '#8ec9bc', '#cfa0e2', '#dba776'][i], project.title.toUpperCase()), screen: project.cover }, project.title, 'Abre la máquina', { type: 'project', id: project.id })),
+    objects: [...projects].sort((a, b) => Number(Boolean(b.demo)) - Number(Boolean(a.demo)) || Number(Boolean(b.demoComingSoon)) - Number(Boolean(a.demoComingSoon))).map((project, i) => object({ ...scenery(project.id, 'cabinet', projectPositions[i][0], projectPositions[i][1], 180, 215, ['#8ca9e9', '#e47b88', '#8ec9bc', '#cfa0e2', '#dba776', '#e5bb68'][i], project.title.toUpperCase()), screen: project.cover }, project.title, 'Ver proyecto', { type: 'project', id: project.id })),
     props: [scenery('a-west', 'palm', 125, 470, 145, 195), scenery('a-east', 'palm', 1320, 480, 145, 195), scenery('a-flowers', 'flowers', 215, 625, 80, 42, '#e99a89'), scenery('a-rock', 'rock', 1230, 650, 80, 48)],
   },
   {
@@ -159,12 +160,13 @@ function woodlandScenery(regionId: string) {
   ]
 }
 
-const heights = [720, 900, 1200, 1224, 1200] as const
+const heights = [720, 1040, 1200, 1224, 1200] as const
 export const regionStarts = heights.map((_, index) => heights.slice(0, index).reduce<number>((sum, height) => sum + height, 0))
 const scalePoint = (point: Point, factor: number): Point => ({ x: point.x, y: point.y * factor })
 
 const desktopRegions = orderedMaps.map((region, index) => {
   const factor = heights[index] / WORLD_HEIGHT
+  const objectFactor = region.id === 'village' ? 900 / WORLD_HEIGHT : factor
   const scalePolygon = (polygon: readonly Point[]) => polygon.map(point => scalePoint(point, factor))
   const transit = trails[index].map(points).map(scalePolygon)
   return {
@@ -172,7 +174,7 @@ const desktopRegions = orderedMaps.map((region, index) => {
     height: heights[index],
     landing: region.building === 'home' ? scalePoint(region.landing, .6) : region.building ? region.landing : scalePoint(region.landing, factor),
     props: [...region.props.map(prop => ({ ...prop, kind: prop.kind === 'palm' ? 'tree' as const : prop.kind, at: scalePoint(prop.at, factor) })), ...woodlandScenery(region.id).map(prop => ({ ...prop, at: scalePoint(prop.at, factor) }))],
-    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .6 : factor), approach: scalePoint(item.approach, region.building === 'home' ? .6 : factor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .6 : factor) : undefined })),
+    objects: region.objects.map(item => region.building === 'arcade' ? item : ({ ...item, at: scalePoint(item.at, region.building === 'home' ? .6 : objectFactor), approach: scalePoint(item.approach, region.building === 'home' ? .6 : objectFactor), cameraFocus: item.cameraFocus ? scalePoint(item.cameraFocus, region.building === 'home' ? .6 : objectFactor) : undefined })),
     transit,
     path: [],
     walkable: [rectangle(0, 0, REGION_WIDTH, heights[index]), ...region.walkable.slice(1).map(polygon => region.building === 'home' ? polygon.map(point => scalePoint(point, .6)) : region.building ? polygon : scalePolygon(polygon)), ...transit.flatMap(transitAreas)],
@@ -192,8 +194,8 @@ const mobileRegions = desktopRegions.map(region => {
   if (region.id === 'village') return {
     ...region,
     objects: region.objects.map(item => {
-      const x = item.action.type === 'experience' ? 860 : item.at.x < 500 ? 515 : 625
-      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
+      const x = item.action.type === 'download-cv' ? 570 : item.action.type === 'experience' ? 860 : item.at.x < 500 ? 515 : 625
+      return { ...item, at: { ...item.at, x }, approach: { ...item.approach, x }, size: item.action.type === 'download-cv' ? [140, 100] as const : item.action.type === 'experience' ? [160, 160] as const : [100, 110] as const }
     }),
   }
   if (region.id === 'island') return { ...region, objects: region.objects.map(item => {
